@@ -379,7 +379,7 @@ class SettingsController {
 
         const result = await dialog.showSaveDialog(getCurrentWindow(), {
             filters: [
-                { name: "DB files", extensions: ["db"] },
+                { name: t("DB files"), extensions: ["db"] },
                 { name: "All Files", extensions: ["*"] }
             ],
             defaultPath: defaultPath ?? undefined
@@ -407,7 +407,7 @@ class SettingsController {
                 });
 
                 confirm(
-                    "Do you want to make this database active?",
+                    t("Do you want to make this database active?"),
                     undefined,
                     () => onFinish(true),
                     () => onFinish(false)
@@ -424,7 +424,7 @@ class SettingsController {
         const result = await dialog.showOpenDialog(getCurrentWindow(), {
             properties: ["openFile"],
             filters: [
-                { name: "DB files", extensions: ["db"] },
+                { name: t("DB files"), extensions: ["db"] },
                 { name: "All Files", extensions: ["*"] }
             ],
             defaultPath: defaultPath ?? undefined
@@ -449,7 +449,7 @@ class SettingsController {
             });
 
             confirm(
-                "Do you want to make this database active?",
+                t("Do you want to make this database active?"),
                 undefined,
                 () => onFinish(true),
                 () => onFinish(false)
@@ -464,8 +464,8 @@ class SettingsController {
                 instrumentDatabases.activeDatabasePath
         ) {
             confirm(
-                "Do you want to restart the application?",
-                "Restart is required to finish activation of new database.",
+                t("Do you want to restart the application?"),
+                t("Restart is required to finish activation of new database."),
                 this.restart
             );
         }
