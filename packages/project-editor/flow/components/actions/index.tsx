@@ -1047,7 +1047,7 @@ class SwitchTest extends EezObject {
 export class SwitchActionComponent extends ActionComponent {
     static classInfo = makeDerivedClassInfo(ActionComponent.classInfo, {
         flowComponentId: COMPONENT_TYPE_SWITCH_ACTION,
-        label: () => "SwitchCase",
+        label: () => translateProjectEditorLabel("SwitchCase"),
         componentPaletteLabel: translateProjectEditorLabel("SwitchCase"),
         properties: [
             {
@@ -1960,7 +1960,7 @@ export class WriteSettingsActionComponent extends ActionComponent {
                 typeof key != "string" ||
                 key.trim() == ""
             ) {
-                context.throwError(`Invalid key property`);
+                context.throwError(translateProjectEditorLabel("Invalid key property"));
                 return;
             }
 
@@ -3029,8 +3029,8 @@ export class OnEventActionComponent extends ActionComponent {
                         ];
                     }
                     return [
-                        { id: "page_open", label: "Page open" },
-                        { id: "page_close", label: "Page close" }
+                        { id: "page_open", label: translateProjectEditorLabel("Page open") },
+                        { id: "page_close", label: translateProjectEditorLabel("Page close") }
                     ];
                 },
                 propertyGridGroup: specificGroup
@@ -3691,8 +3691,8 @@ export class SetPageDirectionActionComponent extends ActionComponent {
                 name: "direction",
                 type: PropertyType.Enum,
                 enumItems: [
-                    { id: "LTR", label: "LTR" },
-                    { id: "RTL", label: "RTL" }
+                    { id: "LTR", label: translateProjectEditorLabel("Left to right (LTR)") },
+                    { id: "RTL", label: translateProjectEditorLabel("Right to left (RTL)") }
                 ],
                 propertyGridGroup: specificGroup
             }
@@ -4754,7 +4754,7 @@ export class LabelOutActionComponent extends ActionComponent {
                     />
                     <div className="title empty-content" style={titleStyle}>
                         <span className="title-text">
-                            {this.label ? this.label : "<No Label>"}
+                            {this.label ? this.label : translateProjectEditorLabel("<No Label>")}
                         </span>
                     </div>
                 </div>
@@ -4882,7 +4882,7 @@ export class LabelInActionComponent extends ActionComponent {
                 <div className="title-enclosure">
                     <div className="title empty-content" style={titleStyle}>
                         <span className="title-text">
-                            {this.label ? this.label : "<No Label>"}
+                            {this.label ? this.label : translateProjectEditorLabel("<No Label>")}
                         </span>
                     </div>
                     <svg
@@ -5048,7 +5048,7 @@ export class FocusWidgetActionComponent extends ActionComponent {
         execute: (context: IDashboardComponentContext) => {
             const widget = context.evalProperty<number>("widget");
             if (widget == undefined) {
-                context.throwError(`Invalid Widget property`);
+                context.throwError(translateProjectEditorLabel("Invalid Widget property"));
                 return;
             }
 
@@ -5056,7 +5056,7 @@ export class FocusWidgetActionComponent extends ActionComponent {
                 context.WasmFlowRuntime.getWidgetHandleInfo(widget);
 
             if (!widgetInfo) {
-                context.throwError(`Invalid Widget handle`);
+                context.throwError(translateProjectEditorLabel("Invalid Widget handle"));
                 return;
             }
 
@@ -5070,7 +5070,7 @@ export class FocusWidgetActionComponent extends ActionComponent {
                 widgetContext.getComponentExecutionState<any>();
 
             if (!executionState) {
-                context.throwError(`Widget not initialized`);
+                context.throwError(translateProjectEditorLabel("Widget not initialized"));
                 return;
             }
 
