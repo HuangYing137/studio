@@ -878,7 +878,7 @@ const PageZoomButton = observer(
                                         this.setDropDownOpen(false);
                                     }}
                                 >
-                                    Zoom to {zoom}%
+                                    {translateProjectEditorLabel("Zoom to {0}%").replace("{0}", zoom.toString())}
                                 </li>
                             )
                         )}
@@ -898,7 +898,7 @@ const PageZoomButton = observer(
                                     size={20}
                                 />
                             )}
-                            <span style={{ paddingLeft: 2 }}>Global zoom</span>
+                            <span style={{ paddingLeft: 2 }}>{translateProjectEditorLabel("Global zoom")}</span>
                         </li>
                     </ul>
                 </div>,

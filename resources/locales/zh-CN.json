@@ -880,5 +880,7 @@
     "Select for Compare": "选择以进行比较",
     "Refresh": "刷新",
     "Compare with other project": "与其他项目比较",
-    "Used in": "使用位置"
+    "Used in": "使用位置",
+    "Zoom to {0}%": "缩放至 {0}%",
+    "Global zoom": "全局缩放"
 }
