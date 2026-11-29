@@ -53,7 +53,7 @@ interface IStyleSection {
 // the name of the section property in the Style class -> the section
 export const STYLE_SECTIONS: { [name: string]: IStyleSection } = {
     textStyleSection: {
-        title: "Text",
+        title: t("Text"),
         rows: [
             { label: t("Font"), fields: [{ name: "font" }] },
             {
@@ -70,12 +70,12 @@ export const STYLE_SECTIONS: { [name: string]: IStyleSection } = {
                     {
                         name: "letterSpacing",
                         label: t("Letter"),
-                        title: "Letter spacing"
+                        title: t("Letter spacing")
                     },
                     {
                         name: "lineHeight",
                         label: t("Line"),
-                        title: "Line height (0: the line height of the font)"
+                        title: t("Line height (0: the line height of the font)")
                     }
                 ]
             },
@@ -83,14 +83,14 @@ export const STYLE_SECTIONS: { [name: string]: IStyleSection } = {
         ]
     },
     backgroundStyleSection: {
-        title: "Background",
+        title: t("Background"),
         rows: [
             { label: t("Color"), fields: [{ name: "backgroundColor" }] },
             { label: t("Image"), fields: [{ name: "backgroundImage" }] }
         ]
     },
     borderStyleSection: {
-        title: "Border and padding",
+        title: t("Border and padding"),
         rows: [
             {
                 label: t("Border size"),
@@ -108,14 +108,14 @@ export const STYLE_SECTIONS: { [name: string]: IStyleSection } = {
         ]
     },
     effectsStyleSection: {
-        title: "Effects",
+        title: t("Effects"),
         rows: [
             { label: t("Opacity"), fields: [{ name: "opacity" }] },
             { label: t("Blink"), fields: [{ name: "blink" }] }
         ]
     },
     shadowStyleSection: {
-        title: "Shadow",
+        title: t("Shadow"),
         rows: [
             {
                 label: t("Offset"),
@@ -135,7 +135,7 @@ export const STYLE_SECTIONS: { [name: string]: IStyleSection } = {
         ]
     },
     focusRingStyleSection: {
-        title: "Focus ring",
+        title: t("Focus ring"),
         rows: [
             {
                 label: t("Size"),
@@ -255,7 +255,7 @@ const ALIGN_ITEMS: {
         },
         {
             id: "center",
-            title: "Center",
+            title: t("Center"),
             icon: <path d="M2.5 4h11M4.5 8h7M3.5 12h9" />
         },
         {
@@ -543,12 +543,12 @@ const SidesToggle = observer(
             const what = kind == "corners" ? "corner" : "side";
 
             const title = isElliptical
-                ? "An elliptical radius (x radii / y radii) is edited as text"
+                ? t("An elliptical radius (x radii / y radii) is edited as text")
                 : values
-                ? `A value for each ${what}`
+                ? t("A value for each {0}").replace("{0}", what)
                 : this.props.objects.length > 1
-                ? "Different values in the selected objects"
-                : `Set a value first, then a value for each ${what}`;
+                ? t("Different values in the selected objects")
+                : t("Set a value first, then a value for each {0}").replace("{0}", what);
 
             return (
                 <button
