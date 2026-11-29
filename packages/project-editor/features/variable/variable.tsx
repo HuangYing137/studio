@@ -593,7 +593,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleField",
-                displayName: "BB3 module field",
+                displayName: t("BB3 module field"),
                 type: PropertyType.Enum,
                 enumItems: [
                     {
@@ -612,7 +612,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldUnit",
-                displayName: "BB3 module field unit",
+                displayName: t("BB3 module field unit"),
                 type: PropertyType.Enum,
                 enumItems: BB3_MODULE_FIELD_UNITS.map(unit => ({
                     id: unit.id,
@@ -626,7 +626,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldResolution",
-                displayName: "BB3 module field resolution",
+                displayName: t("BB3 module field resolution"),
                 type: PropertyType.Number,
                 isOptional: true,
                 disabled: (variable: Variable) =>
@@ -637,7 +637,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldMaxSampleRate",
-                displayName: "BB3 module field max sample rate (S/s)",
+                displayName: t("BB3 module field max sample rate (S/s)"),
                 type: PropertyType.Number,
                 isOptional: true,
                 disabled: (variable: Variable) =>
@@ -649,7 +649,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldMeasurement",
-                displayName: "BB3 module field measurement",
+                displayName: t("BB3 module field measurement"),
                 type: PropertyType.Enum,
                 enumItems: BB3_MODULE_FIELD_MEASUREMENTS.map(measurement => ({
                     id: measurement.id,
@@ -662,7 +662,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldTrackingRole",
-                displayName: "BB3 module field tracking role",
+                displayName: t("BB3 module field tracking role"),
                 type: PropertyType.Enum,
                 enumItems: BB3_MODULE_FIELD_TRACKING_ROLES.map(role => ({
                     id: role.id,
@@ -676,7 +676,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldMeasurementChannel",
-                displayName: "BB3 module field channel (module channel index)",
+                displayName: t("BB3 module field channel (module channel index)"),
                 type: PropertyType.Number,
                 isOptional: true,
                 disabled: (variable: Variable) =>
@@ -686,7 +686,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldMin",
-                displayName: "BB3 module field min",
+                displayName: t("BB3 module field min"),
                 type: PropertyType.Number,
                 isOptional: true,
                 disabled: (variable: Variable) =>
@@ -699,7 +699,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldMax",
-                displayName: "BB3 module field max",
+                displayName: t("BB3 module field max"),
                 type: PropertyType.Number,
                 isOptional: true,
                 disabled: (variable: Variable) =>
@@ -712,7 +712,7 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldUpdatePeriod",
-                displayName: "BB3 module field update period (ms)",
+                displayName: t("BB3 module field update period (ms)"),
                 type: PropertyType.Number,
                 isOptional: true,
                 disabled: (variable: Variable) =>
@@ -723,11 +723,11 @@ export class Variable extends EezObject {
             },
             {
                 name: "bb3ModuleFieldLink",
-                displayName: "BB3 module field link (copied to the coupled module)",
+                displayName: t("BB3 module field link (copied to the coupled module)"),
                 type: PropertyType.Enum,
                 enumItems: [
-                    { id: "leader", label: "Written by the leader" },
-                    { id: "follower", label: "Written by the follower" }
+                    { id: "leader", label: t("Written by the leader") },
+                    { id: "follower", label: t("Written by the follower") }
                 ],
                 disabled: (variable: Variable) =>
                     !isGlobalVariable(variable) ||
@@ -842,7 +842,7 @@ export class Variable extends EezObject {
                         },
                         {
                             name: "stringLength",
-                            displayName: "String length",
+                            displayName: t("String length"),
                             type: "number",
                             validators: [validators.required],
                             visible: (values: any) =>
@@ -852,7 +852,7 @@ export class Variable extends EezObject {
                         },
                         {
                             name: "arraySize",
-                            displayName: "Array size",
+                            displayName: t("Array size"),
                             type: "number",
                             validators: [validators.required],
                             visible: (values: any) =>
@@ -980,7 +980,7 @@ export class Variable extends EezObject {
 
             if (!isValidType(projectStore.project, variable.type)) {
                 messages.push(
-                    new Message(MessageType.ERROR, `Invalid type`, variable)
+                    new Message(MessageType.ERROR, t("Invalid type"), variable)
                 );
             }
 
@@ -1543,7 +1543,7 @@ export class StructureField extends EezObject implements IStructureField {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Structure Field",
+                    title: t("New Structure Field"),
                     fields: [
                         {
                             name: "name",
@@ -1629,7 +1629,7 @@ export class Structure extends EezObject implements IStructure {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Structure",
+                    title: t("New Structure"),
                     fields: [
                         {
                             name: "name",
@@ -1774,7 +1774,7 @@ export class EnumMember extends EezObject implements IEnumMember {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Enum Member",
+                    title: t("New Enum Member"),
                     fields: [
                         {
                             name: "name",
@@ -1893,7 +1893,7 @@ export class Enum extends EezObject implements IEnum {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Enum",
+                    title: t("New Enum"),
                     fields: [
                         {
                             name: "name",
@@ -2119,7 +2119,7 @@ export class NamedExpression extends EezObject implements INamedExpression {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Named Expression",
+                    title: t("New Named Expression"),
                     fields: [
                         {
                             name: "name",
@@ -2204,7 +2204,7 @@ export class ProjectVariables extends EezObject {
     namedExpressions: NamedExpression[];
 
     static classInfo: ClassInfo = {
-        label: () => "Variables",
+        label: () => t("Variables"),
         properties: [
             {
                 name: "globalVariables",
@@ -2313,7 +2313,7 @@ const feature: ProjectEditorFeature = {
     description: "Variables, Structures and Enums",
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Variables",
+    displayName: t("Variables"),
     mandatory: true,
     key: "variables",
     type: PropertyType.Object,
