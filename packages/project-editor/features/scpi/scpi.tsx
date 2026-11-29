@@ -243,7 +243,7 @@ export class ScpiParameter extends EezObject {
                     const projectStore = getProjectStore(object);
                     const result = await showGenericDialog({
                         dialogDefinition: {
-                            title: "Select one or more type",
+                            title: t("Select one or more type"),
                             size: "medium",
                             fields: [
                                 {
@@ -387,21 +387,21 @@ export class ScpiParameter extends EezObject {
             },
             {
                 name: "isOptional",
-                displayName: "Is optional?",
+                displayName: t("Is optional?"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true
             },
             unitProperty,
             {
                 name: "specialValues",
-                displayName: "Special values (MIN, MAX, DEF, UP, DOWN, NAN, INF, NINF, AUTO)",
+                displayName: t("Special values (MIN, MAX, DEF, UP, DOWN, NAN, INF, NINF, AUTO)"),
                 type: PropertyType.String,
                 hideInPropertyGrid: hideIfNotBB3ModuleProject
             },
             repeatProperty,
             {
                 name: "isCalibrationPassword",
-                displayName: "Is calibration password? (checked by BB3+, not sent to the module)",
+                displayName: t("Is calibration password? (checked by BB3+, not sent to the module)"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true,
                 hideInPropertyGrid: hideIfNotBB3ModuleProject
@@ -553,7 +553,7 @@ async function onSelectResponseType(object: ScpiTypedObject & IEezObject) {
     const projectStore = getProjectStore(object);
     const result = await showGenericDialog({
         dialogDefinition: {
-            title: "Select one or more type",
+            title: t("Select one or more type"),
             size: "medium",
             fields: [
                 {
@@ -881,7 +881,7 @@ export class ScpiResponse extends EezObject {
             repeatProperty,
             {
                 name: "items",
-                displayName: "Items (when the response has more than one value)",
+                displayName: t("Items (when the response has more than one value)"),
                 type: PropertyType.Array,
                 typeClass: ScpiResponseItem,
                 defaultValue: [],
@@ -977,7 +977,7 @@ export class ScpiAddressing extends EezObject {
             },
             {
                 name: "suffixIndex",
-                displayName: "Header suffix index (0 = first #)",
+                displayName: t("Header suffix index (0 = first #)"),
                 type: PropertyType.Number,
                 hideInPropertyGrid: (addressing: ScpiAddressing) =>
                     addressing.kind != "power-channel-suffix" &&
@@ -1132,7 +1132,7 @@ export class ScpiCommand extends EezObject {
             },
             {
                 name: "sendsBackDataBlock",
-                displayName: "This command sends back data block",
+                displayName: t("This command sends back data block"),
                 type: PropertyType.Boolean,
                 disabled: (command: ScpiCommand) => {
                     return command.isQuery;
@@ -1148,20 +1148,20 @@ export class ScpiCommand extends EezObject {
             },
             {
                 name: "timeoutMs",
-                displayName: `Timeout (ms, default ${SCPI_DEFAULT_TIMEOUT_MS})`,
+                displayName: t("Timeout (ms, default {0})").replace("{0}", String(SCPI_DEFAULT_TIMEOUT_MS)),
                 type: PropertyType.Number,
                 hideInPropertyGrid: hideIfNotBB3ModuleProject
             },
             {
                 name: "applyOnSync",
-                displayName: "Apply on sync (e.g. output enable, switched together in all the modules)",
+                displayName: t("Apply on sync (e.g. output enable, switched together in all the modules)"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true,
                 hideInPropertyGrid: hideIfNotBB3ModuleProject
             },
             {
                 name: "tracking",
-                displayName: "Tracking (BB3+ tracked power channels)",
+                displayName: t("Tracking (BB3+ tracked power channels)"),
                 type: PropertyType.Enum,
                 enumItems: [
                     {
@@ -1253,7 +1253,7 @@ export class ScpiCommand extends EezObject {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Command",
+                    title: t("New Command"),
                     fields: [
                         {
                             name: "name",
@@ -1334,7 +1334,7 @@ export class ScpiSubsystem extends EezObject {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Subsystem",
+                    title: t("New Subsystem"),
                     fields: [
                         {
                             name: "name",
