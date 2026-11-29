@@ -828,5 +828,8 @@
     "Creation date: ": "创建日期：",
     "Are you sure?": "确定吗？",
     "It will also delete all the history.": "此操作还会删除全部历史记录。",
-    "Delete All Permanently": "永久删除全部"
+    "Delete All Permanently": "永久删除全部",
+    "Do you want to make this database active?": "是否将此数据库设为当前活动数据库？",
+    "Do you want to restart the application?": "是否重新启动应用程序？",
+    "Restart is required to finish activation of new database.": "需要重新启动应用程序才能完成新数据库的启用。"
 }
