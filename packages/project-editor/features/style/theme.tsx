@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import React from "react";
 import { observable, computed, action, makeObservable } from "mobx";
 import { observer } from "mobx-react";
@@ -492,7 +493,7 @@ export class Color extends EezObject {
             },
             {
                 name: "name",
-                displayName: "Color name",
+                displayName: t("Color name"),
                 type: PropertyType.String,
                 unique: true
             },
@@ -764,7 +765,7 @@ export class Theme extends EezObject implements ITheme {
         properties: [
             {
                 name: "name",
-                displayName: "Theme name",
+                displayName: t("Theme name"),
                 type: PropertyType.String,
                 unique: true
             },
