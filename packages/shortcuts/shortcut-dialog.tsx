@@ -369,7 +369,7 @@ export const ShortcutDialog = observer(
 
                         {this.props.groupsStore && this.isExtensionShortcut && (
                             <StaticProperty
-                                name="Group"
+                                name={t("Group")}
                                 value={this.groupName}
                             />
                         )}
@@ -410,14 +410,14 @@ export const ShortcutDialog = observer(
                         )}
                         {this.isExtensionShortcut && (
                             <StaticProperty
-                                name="Action type"
+                                name={t("Action type")}
                                 value={
                                     this.shortcut.action!.type ===
                                     "scpi-commands"
                                         ? "SCPI"
                                         : this.shortcut.action!.type ===
                                           "commands"
-                                        ? "Commands"
+                                        ? t("Commands")
                                         : this.shortcut.action!.type ===
                                           "javascript"
                                         ? "JavaScript"
