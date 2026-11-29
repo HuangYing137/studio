@@ -824,5 +824,9 @@
     "Show deleted instruments": "显示已删除的仪器",
     "Export to database": "导出到数据库",
     "Import from database": "从数据库导入",
-    "DB files": "数据库文件"
+    "DB files": "数据库文件",
+    "Creation date: ": "创建日期：",
+    "Are you sure?": "确定吗？",
+    "It will also delete all the history.": "此操作还会删除全部历史记录。",
+    "Delete All Permanently": "永久删除全部"
 }
