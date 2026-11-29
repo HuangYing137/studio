@@ -805,5 +805,17 @@
     "Apply on sync (e.g. output enable, switched together in all the modules)": "同步应用（例如输出使能，在所有模块中同时切换）",
     "Tracking (BB3+ tracked power channels)": "跟踪（BB3+ 跟踪的电源通道）",
     "New Command": "新建命令",
-    "New Subsystem": "新建子系统"
+    "New Subsystem": "新建子系统",
+    "Background": "背景",
+    "Border and padding": "边框和内边距",
+    "Effects": "效果",
+    "Shadow": "阴影",
+    "Focus ring": "焦点环",
+    "Line height (0: the line height of the font)": "行高（0 表示使用字体的行高）",
+    "An elliptical radius (x radii / y radii) is edited as text": "椭圆半径（X 半径 / Y 半径）以文本方式编辑",
+    "A value for each {0}": "为每个{0}设置一个值",
+    "Different values in the selected objects": "所选对象中的值不同",
+    "Set a value first, then a value for each {0}": "先设置一个值，然后为每个{0}设置一个值",
+    "New Action": "新建动作",
+    "User actions support for your project": "为项目提供用户动作支持"
 }
