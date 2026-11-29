@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import { getCurrentWindow, dialog } from "@electron/remote";
 import React from "react";
 import { makeObservable, action, computed } from "mobx";
@@ -139,7 +140,7 @@ export const ChangesTab = observer(
                 this.context.project.changes._state.revisionForCompareHash
             ) {
                 menuItems.push({
-                    label: "Deselect",
+                    label: t("Deselect"),
                     click: action(() => {
                         this.context.project.changes._state.revisionForCompareHash =
                             undefined;
@@ -147,7 +148,7 @@ export const ChangesTab = observer(
                 });
             } else {
                 menuItems.push({
-                    label: "Select for Compare",
+                    label: t("Select for Compare"),
                     click: action(() => {
                         this.context.project.changes._state.revisionForCompareHash =
                             node.data.hash;
@@ -164,12 +165,12 @@ export const ChangesTab = observer(
                         <Toolbar>
                             <IconAction
                                 icon="material:refresh"
-                                title="Refresh"
+                                title={t("Refresh")}
                                 onClick={this.refresh}
                             />
                             <IconAction
                                 icon="material:compare"
-                                title="Compare with other project"
+                                title={t("Compare with other project")}
                                 onClick={this.open}
                             />
                         </Toolbar>

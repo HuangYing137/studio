@@ -1,5 +1,5 @@
 import React from "react";
-import { getLocale } from "eez-studio-shared/i10n";
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import { observable, computed, makeObservable } from "mobx";
 import { keepAliveComputed } from "project-editor/core/keep-alive";
 import classNames from "classnames";
@@ -129,7 +129,7 @@ export const GeometryProperties = observer(
                         updateObject={this.props.updateObject}
                     />
 
-                    <div title={getLocale().toLowerCase().startsWith("zh") ? "宽度" : "Width"}>W</div>
+                    <div title={t("Width")}>W</div>
                     <Property
                         propertyInfo={
                             findPropertyByNameInClassInfo(
@@ -142,7 +142,7 @@ export const GeometryProperties = observer(
                         updateObject={this.props.updateObject}
                     />
 
-                    <div title={getLocale().toLowerCase().startsWith("zh") ? "高度" : "Height"}>H</div>
+                    <div title={t("Height")}>H</div>
                     <Property
                         propertyInfo={
                             findPropertyByNameInClassInfo(
@@ -277,7 +277,7 @@ export class Page extends Flow {
                             return null;
                         }
 
-                        return "Not an unique name";
+                        return t("Not an unique name");
                     };
                 },
                 propertyGridGroup: generalGroup
@@ -533,8 +533,8 @@ export class Page extends Flow {
                 dialogDefinition: {
                     title:
                         parent == project.userPages
-                            ? "New Page"
-                            : "New User Widget",
+                            ? t("New Page")
+                            : t("New User Widget"),
                     fields: [
                         {
                             name: "name",
@@ -545,7 +545,7 @@ export class Page extends Flow {
                                 validators.unique(
                                     {},
                                     project.pages,
-                                    getLocale().toLowerCase().startsWith("zh") ? "已存在同名页面或用户控件" : "Page or User Widget with this name already exists"
+                                    t("Page or User Widget with this name already exists")
                                 )
                             ]
                         }

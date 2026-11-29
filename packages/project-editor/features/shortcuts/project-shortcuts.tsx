@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import React from "react";
 import { observable, computed, action, makeObservable } from "mobx";
 import { observer } from "mobx-react";
@@ -101,7 +102,7 @@ export const ShortcutsEditor = observer(
                 renderUsedInProperty(shortcut: Partial<IShortcut>) {
                     return (
                         <tr>
-                            <td>Used in</td>
+                            <td>{t("Used in")}</td>
                             <td>
                                 <ConfigurationReferencesPropertyValue
                                     value={shortcut.usedIn}

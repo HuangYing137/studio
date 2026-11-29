@@ -867,5 +867,18 @@
     "Group with the same name already exists.": "已存在同名分组。",
     "Extension: ": "扩展：",
     "Close tab": "关闭标签页",
-    "Back": "返回"
+    "Back": "返回",
+    "Not an unique name": "名称必须唯一",
+    "New Page": "新建页面",
+    "New User Widget": "新建用户控件",
+    "Page or User Widget with this name already exists": "已存在同名页面或用户控件",
+    "No changes": "没有更改",
+    "ADDED": "新增",
+    "REMOVED": "已删除",
+    "UPDATED": "已更新",
+    "Deselect": "取消选择",
+    "Select for Compare": "选择以进行比较",
+    "Refresh": "刷新",
+    "Compare with other project": "与其他项目比较",
+    "Used in": "使用位置"
 }
