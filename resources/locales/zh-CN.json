@@ -817,5 +817,12 @@
     "Different values in the selected objects": "所选对象中的值不同",
     "Set a value first, then a value for each {0}": "先设置一个值，然后为每个{0}设置一个值",
     "New Action": "新建动作",
-    "User actions support for your project": "为项目提供用户动作支持"
+    "User actions support for your project": "为项目提供用户动作支持",
+    "Add Instrument": "添加仪器",
+    "Add instrument": "添加仪器",
+    "Deleted Instruments": "已删除的仪器",
+    "Show deleted instruments": "显示已删除的仪器",
+    "Export to database": "导出到数据库",
+    "Import from database": "从数据库导入",
+    "DB files": "数据库文件"
 }
