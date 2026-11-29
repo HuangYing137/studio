@@ -81,7 +81,7 @@ export const TextsTab = observer(
                         },
                         {
                             name: "xliffVersion",
-                            displayName: "XLIFF file format version",
+                            displayName: t("XLIFF file format version"),
                             type: "enum",
                             enumItems: [
                                 { id: "1.2", label: "1.2" },
@@ -174,7 +174,7 @@ export const TextsTab = observer(
         import = () => {
             showGenericDialog({
                 dialogDefinition: {
-                    title: "Import from XLIFF",
+                    title: t("Import from XLIFF"),
                     fields: [
                         {
                             name: "filePath",
@@ -192,7 +192,7 @@ export const TextsTab = observer(
                         },
                         {
                             name: "targetLanguage",
-                            displayName: "Import into language",
+                            displayName: t("Import into language"),
                             type: "enum",
                             enumItems: (values: any) =>
                                 this.context.project.texts.languages.map(
