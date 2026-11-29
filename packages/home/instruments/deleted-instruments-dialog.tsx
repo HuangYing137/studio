@@ -60,7 +60,7 @@ const DeletedInstrumentsDialog = observer(
                         <>
                             <div>{instrument.name}</div>
                             <div>
-                                {"Creation date: " +
+                                {translateProjectEditorLabel("Creation date: ") +
                                     (creationDate
                                         ? formatDateTimeLong(creationDate)
                                         : "unknown")}
@@ -83,8 +83,8 @@ const DeletedInstrumentsDialog = observer(
                                     title={translateProjectEditorLabel("Delete instrument permanently including all the history")}
                                     onClick={() => {
                                         confirm(
-                                            "Are you sure?",
-                                            "It will also delete all the history.",
+                                            translateProjectEditorLabel("Are you sure?"),
+                                            translateProjectEditorLabel("It will also delete all the history."),
                                             () => {
                                                 instrument.deletePermanently();
                                             }
@@ -147,7 +147,7 @@ const DeletedInstrumentsDialog = observer(
                             onClick: () => this.deleteAllPermanently(),
                             disabled: false,
                             style: { marginRight: "auto" },
-                            text: "Delete All Permanently"
+                            text: translateProjectEditorLabel("Delete All Permanently")
                         }
                     ]}
                 >
