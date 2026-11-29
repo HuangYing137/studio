@@ -864,5 +864,6 @@
     "Requires confirmation": "需要确认",
     "Button position": "按钮位置",
     "Button color": "按钮颜色",
-    "Group with the same name already exists.": "已存在同名分组。"
+    "Group with the same name already exists.": "已存在同名分组。",
+    "Extension: ": "扩展："
 }
