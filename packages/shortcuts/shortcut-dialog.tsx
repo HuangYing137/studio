@@ -230,7 +230,7 @@ export const ShortcutDialog = observer(
                 }
                 if (this.extension) {
                     return (
-                        "Extension: " +
+                        t("Extension: ") +
                         (this.extension.displayName || this.extension.name)
                     );
                 }
