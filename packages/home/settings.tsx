@@ -380,7 +380,7 @@ class SettingsController {
         const result = await dialog.showSaveDialog(getCurrentWindow(), {
             filters: [
                 { name: t("DB files"), extensions: ["db"] },
-                { name: "All Files", extensions: ["*"] }
+                { name: t("All Files"), extensions: ["*"] }
             ],
             defaultPath: defaultPath ?? undefined
         });
@@ -425,7 +425,7 @@ class SettingsController {
             properties: ["openFile"],
             filters: [
                 { name: t("DB files"), extensions: ["db"] },
-                { name: "All Files", extensions: ["*"] }
+                { name: t("All Files"), extensions: ["*"] }
             ],
             defaultPath: defaultPath ?? undefined
         });
