@@ -3,7 +3,7 @@ import { observer } from "mobx-react";
 import classNames from "classnames";
 
 import { Loader } from "eez-studio-ui/loader";
-import { getLocale } from "eez-studio-shared/i10n";
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import { Icon } from "eez-studio-ui/icon";
 
 import { Menu, MenuItem } from "@electron/remote";
@@ -57,9 +57,7 @@ export const TabView = observer(
             if (tab.openInWindow) {
                 menu.append(
                     new MenuItem({
-                        label: getLocale().toLowerCase().startsWith("zh")
-                            ? "在新窗口中打开"
-                            : "Open in New Window",
+                        label: t("Open in New Window"),
                         click: () => tab.openInWindow!()
                     })
                 );
@@ -68,9 +66,7 @@ export const TabView = observer(
             if (tab.copyProjectPath) {
                 menu.append(
                     new MenuItem({
-                        label: getLocale().toLowerCase().startsWith("zh")
-                            ? "复制项目路径"
-                            : "Copy Project Path",
+                        label: t("Copy Project Path"),
                         click: () => tab.copyProjectPath!()
                     })
                 );
@@ -79,7 +75,7 @@ export const TabView = observer(
             if (tab.close) {
                 menu.append(
                     new MenuItem({
-                        label: getLocale().toLowerCase().startsWith("zh") ? "关闭" : "Close",
+                        label: t("Close"),
                         click: () => tab.close!()
                     })
                 );
@@ -113,7 +109,7 @@ export const TabView = observer(
                     <i
                         className="close material-icons"
                         onClick={this.onClose}
-                        title={getLocale().toLowerCase().startsWith("zh") ? "关闭标签页" : "Close tab"}
+                        title={t("Close tab")}
                     >
                         close
                     </i>

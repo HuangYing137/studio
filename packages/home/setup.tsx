@@ -252,9 +252,7 @@ export const Setup = observer(() => {
                             event.preventDefault();
                             setupState.extensionInstalling = undefined;
                         })}
-                    >
-                        Back
-                    </button>
+                    >{t("Back")}</button>
                     <button
                         className="btn btn-primary"
                         disabled={

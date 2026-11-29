@@ -865,5 +865,7 @@
     "Button position": "按钮位置",
     "Button color": "按钮颜色",
     "Group with the same name already exists.": "已存在同名分组。",
-    "Extension: ": "扩展："
+    "Extension: ": "扩展：",
+    "Close tab": "关闭标签页",
+    "Back": "返回"
 }
