@@ -3,6 +3,7 @@ import { observer } from "mobx-react";
 import classNames from "classnames";
 
 import { humanize } from "eez-studio-shared/string";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { PropertyProps } from "project-editor/core/object";
 import { getPropertySourceInfo, objectToString } from "project-editor/store";
@@ -29,7 +30,7 @@ export const PropertyMenu = observer(
                 }
 
                 menuItems.unshift({
-                    label: "Reset",
+                    label: translateProjectEditorLabel("Reset"),
                     click: () => {
                         this.props.updateObject({
                             [this.props.propertyInfo.name]: undefined

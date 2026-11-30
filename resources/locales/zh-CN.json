@@ -566,7 +566,7 @@
     "Top right": "右上",
     "Bottom right": "右下",
     "Bottom left": "左下",
-    "Root": "根",
+    "Root": "根目录",
     "Export to XLIFF": "导出为 XLIFF",
     "Import from XLIFF": "从 XLIFF 导入",
     "Bitmap": "位图",
@@ -904,5 +904,15 @@
     "Failed to load extensions catalog ({0})": "加载扩展目录失败（{0}）",
     "Renumber exported {0} so IDs are consecutive, starting from {1}. Order by ID is preserved.": "重新编号已导出的{0}，使 ID 从 {1} 开始连续排列。保留按 ID 排序的顺序。",
     "Remove Gaps": "移除间隔",
-    "Search objects by name, type {0} to search commands": "按名称、类型搜索对象；输入 {0} 可搜索命令"
+    "Search objects by name, type {0} to search commands": "按名称、类型搜索对象；输入 {0} 可搜索命令",
+    "History": "历史记录",
+    "Shortcuts and Groups": "快捷方式和分组",
+    "Failed to load file!": "加载文件失败！",
+    "Untitled project": "未命名项目",
+    "Project reloaded": "项目已重新加载",
+    "Components Documentation Browser": "组件文档浏览器",
+    "Reset": "重置",
+    "Dashboard": "仪表板",
+    "ACTIONS": "动作",
+    "WIDGETS": "控件"
 }
