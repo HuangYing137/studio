@@ -1270,5 +1270,7 @@
     "Expected the number of data bytes to follow": "预期后续数据字节数无效",
     "Shortcut is running!": "快捷操作正在运行！",
     "Not connected to the instrument.": "尚未连接到仪器。",
-    "Do you want to execute \"{0}\" shortcut?": "确定要执行“{0}”快捷操作吗？"
+    "Do you want to execute \"{0}\" shortcut?": "确定要执行“{0}”快捷操作吗？",
+    "Add shortcut group to instrument": "向仪器添加快捷操作分组",
+    "Remove shortcut group from instrument": "从仪器中移除快捷操作分组"
 }
