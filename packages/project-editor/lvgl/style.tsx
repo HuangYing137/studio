@@ -220,7 +220,7 @@ export class LVGLStyle extends EezObject {
                                 : " modifications"}
                         </div>
                     )}
-                    {isDefault && <div>Default</div>}
+                    {isDefault && <div>{translateProjectEditorLabel("Default")}</div>}
                 </div>
             );
         },
@@ -229,7 +229,7 @@ export class LVGLStyle extends EezObject {
 
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Style",
+                    title: translateProjectEditorLabel("New Style"),
                     fields: [
                         {
                             name: "name",
@@ -954,10 +954,10 @@ export const LVGLSelectedStyleEditor = observer(
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-lvgl-style",
     version: "0.1.0",
-    description: "Styles support for your project",
+    description: translateProjectEditorLabel("Styles support for your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Styles",
+    displayName: translateProjectEditorLabel("Styles"),
     mandatory: true,
     key: "lvglStyles",
     type: PropertyType.Object,
