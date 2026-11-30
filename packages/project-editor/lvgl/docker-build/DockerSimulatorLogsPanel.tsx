@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { observer } from "mobx-react";
 import classNames from "classnames";
@@ -66,21 +67,21 @@ export const DockerSimulatorLogsPanel = observer(
                                 <>
                                     <TextAction
                                         icon="material:build"
-                                        title="Build and start simulator"
-                                        text="Build"
+                                        title=translateProjectEditorLabel("Build and start simulator")
+                                        text=translateProjectEditorLabel("Build")
                                         iconSize={20}
                                         onClick={this.handleBuild}
                                     />
                                     <TextAction
                                         icon="material:delete"
-                                        title="Clean Build (remove build cache and rebuild)"
-                                        text="Clean Build"
+                                        title=translateProjectEditorLabel("Clean Build (remove build cache and rebuild)")
+                                        text=translateProjectEditorLabel("Clean Build")
                                         onClick={this.handleCleanBuild}
                                     />
                                     <TextAction
                                         icon="material:delete_sweep"
-                                        title="Clean All (remove Docker volume and rebuild from scratch)"
-                                        text="Clean All"
+                                        title=translateProjectEditorLabel("Clean All (remove Docker volume and rebuild from scratch)")
+                                        text=translateProjectEditorLabel("Clean All")
                                         onClick={this.handleCleanAll}
                                     />
                                 </>
@@ -88,8 +89,8 @@ export const DockerSimulatorLogsPanel = observer(
                             {isBuilding && (
                                 <TextAction
                                     icon="material:stop"
-                                    title="Stop build"
-                                    text="Stop"
+                                    title=translateProjectEditorLabel("Stop build")
+                                    text=translateProjectEditorLabel("Stop")
                                     onClick={this.handleStop}
                                 />
                             )}
@@ -97,7 +98,7 @@ export const DockerSimulatorLogsPanel = observer(
                         <div className="EezStudio_DockerSimulatorLogsPanel_RightButtons">
                             <IconAction
                                 icon="material:clear_all"
-                                title="Clear logs"
+                                title=translateProjectEditorLabel("Clear logs")
                                 onClick={this.handleClear}
                             />
                         </div>
