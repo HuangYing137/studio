@@ -1930,5 +1930,22 @@
     "The animation speed in pixel/sec. Its meaning is widget specific. E.g. scroll speed of label. See the widgets' documentation to learn more.": "动画速度（像素/秒）。具体含义因控件而异，例如标签控件的滚动速度。详情请参阅相应控件文档。",
     "An initialized lv_style_transition_dsc_t to describe a transition.": "已初始化的 lv_style_transition_dsc_t，用于描述过渡效果。",
     "Describes how to blend the colors to the background. The possible values are LV_BLEND_MODE_NORMAL/ADDITIVE/SUBTRACTIVE/MULTIPLY": "描述颜色与背景的混合方式。可选值为 LV_BLEND_MODE_NORMAL/ADDITIVE/SUBTRACTIVE/MULTIPLY。",
-    "Set the base direction of the object. The possible values are LV_BIDI_DIR_LTR/RTL/AUTO.": "设置对象的基础文本方向。可选值为 LV_BIDI_DIR_LTR/RTL/AUTO。"
+    "Set the base direction of the object. The possible values are LV_BIDI_DIR_LTR/RTL/AUTO.": "设置对象的基础文本方向。可选值为 LV_BIDI_DIR_LTR/RTL/AUTO。",
+    "Not compatible with this project type, will be skipped.": "与此项目类型不兼容，将跳过。",
+    "No Page, UserWidget or UserAction selected, will be skipped.": "未选择页面、用户控件或用户动作，将跳过。",
+    "No Page or UserWidget selected, will be skipped.": "未选择页面或用户控件，将跳过。",
+    "Can't paste Flow Fragment with the Widgets to the User Action, will be skipped.": "无法将包含控件的流程片段粘贴到用户动作中，将跳过。",
+    "Destination project has no flow support.": "目标项目不支持流程功能。",
+    "No conflicts found.": "未发现冲突。",
+    "Object Type": "对象类型",
+    "Object Name": "对象名称",
+    "Conflict Resolution": "冲突处理方式",
+    "User Widget": "用户控件",
+    "Local Variable": "局部变量",
+    "No conflict - Doesn't exists.": "无冲突 - 不存在同名对象。",
+    "No conflict - Exists, but same.": "无冲突 - 对象已存在且内容相同。",
+    "Rename source": "重命名源对象",
+    "Rename destination": "重命名目标对象",
+    "Keep": "保留",
+    "Paste - Resolve Conflicts": "粘贴 - 解决冲突"
 }
