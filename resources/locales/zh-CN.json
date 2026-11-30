@@ -1176,5 +1176,11 @@
     "Clear failed": "清除操作失败",
     "A connection was forcibly closed by an instrument.": "仪器强制关闭了连接。",
     "No connection could be made because the target instrument actively refused it.": "无法建立连接，目标仪器主动拒绝了连接。",
-    "Invalid port!": "无效端口！"
+    "Invalid port!": "无效端口！",
+    "VISA initialization failed.": "VISA 初始化失败。",
+    "Failed to open VISA resource, status = {0}": "打开 VISA 资源失败，状态码 = {0}",
+    "Failed to open VISA resource: {0}": "打开 VISA 资源失败：{0}",
+    "Write error: VISA Error 0x{0}": "写入错误：VISA 错误 0x{0}",
+    "Write error: uncomplete, only {0} of {1} written": "写入错误：写入不完整，仅写入 {0}/{1}",
+    "Failed to write to VISA resource: {0}": "写入 VISA 资源失败：{0}"
 }

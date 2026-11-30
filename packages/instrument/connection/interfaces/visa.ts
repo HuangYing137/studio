@@ -1,5 +1,7 @@
 import { ipcMain } from "electron";
 
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
+
 import { parseScpi, SCPI_PART_QUERY } from "eez-studio-shared/scpi-parser";
 
 import {
@@ -73,7 +75,7 @@ export class VisaInterface implements CommunicationInterface {
         if (defaultSessionStatus != 0) {
             this.host.setError(
                 ConnectionErrorCode.UNKNOWN,
-                "VISA initialization failed."
+                translateProjectEditorLabel("VISA initialization failed.")
             );
             this.host.disconnected();
             return;
@@ -96,7 +98,7 @@ export class VisaInterface implements CommunicationInterface {
             if (viOpenStatus != 0) {
                 this.host.setError(
                     ConnectionErrorCode.UNKNOWN,
-                    `Failed to open VISA resource, status = ${viOpenStatus}`
+                    translateProjectEditorLabel("Failed to open VISA resource, status = {0}").replace("{0}", viOpenStatus.toString())
                 );
                 this.host.disconnected();
                 return;
@@ -172,7 +174,7 @@ export class VisaInterface implements CommunicationInterface {
             this.vi = undefined;
             this.host.setError(
                 ConnectionErrorCode.UNKNOWN,
-                `Failed to open VISA resource: ${err.toString()}`
+                translateProjectEditorLabel("Failed to open VISA resource: {0}").replace("{0}", err.toString())
             );
             this.host.disconnected();
         }
@@ -235,14 +237,18 @@ export class VisaInterface implements CommunicationInterface {
                 if (status != 0) {
                     this.host.setError(
                         ConnectionErrorCode.UNKNOWN,
-                        "Write error: VISA Error 0x" +
+                        translateProjectEditorLabel("Write error: VISA Error 0x{0}").replace(
+                            "{0}",
                             (status >>> 0).toString(16).toUpperCase()
+                        )
                     );
                 }
                 if (written != data.length) {
                     this.host.setError(
                         ConnectionErrorCode.UNKNOWN,
-                        `Write error: uncomplete, only ${written} of ${data.length} written`
+                        translateProjectEditorLabel("Write error: uncomplete, only {0} of {1} written")
+                            .replace("{0}", written.toString())
+                            .replace("{1}", data.length.toString())
                     );
                 }
 
@@ -262,7 +268,7 @@ export class VisaInterface implements CommunicationInterface {
             } catch (err: any) {
                 this.host.setError(
                     ConnectionErrorCode.UNKNOWN,
-                    `Failed to write to VISA resource: ${err.toString()}`
+                    translateProjectEditorLabel("Failed to write to VISA resource: {0}").replace("{0}", err.toString())
                 );
             }
         }
