@@ -265,7 +265,7 @@ const length_property_info: LVGLPropertyInfo = {
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_LENGTH,
-        description: translateProjectEditorLabel(""),
+        description: "",
         defaultValue: "0",
         inherited: false,
         layout: true,
@@ -492,7 +492,7 @@ const transform_skew_x_property_info: LVGLPropertyInfo = {
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSFORM_SKEW_X,
-        description: translateProjectEditorLabel(""),
+        description: "",
         defaultValue: "0",
         inherited: false,
         layout: false,
@@ -505,7 +505,7 @@ const transform_skew_y_property_info: LVGLPropertyInfo = {
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSFORM_SKEW_Y,
-        description: translateProjectEditorLabel(""),
+        description: "",
         defaultValue: "0",
         inherited: false,
         layout: false,
@@ -1153,7 +1153,7 @@ const bg_main_opa_property_info: LVGLPropertyInfo = {
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_MAIN_OPA,
-        description: translateProjectEditorLabel(""),
+        description: "",
         defaultValue: "LV_OPA_COVER",
         inherited: false,
         layout: false,
@@ -1165,7 +1165,7 @@ const bg_grad_opa_property_info: LVGLPropertyInfo = {
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_GRAD_OPA,
-        description: translateProjectEditorLabel(""),
+        description: "",
         defaultValue: "LV_OPA_COVER",
         inherited: false,
         layout: false,
@@ -2423,7 +2423,7 @@ const anim_duration_property_info: LVGLPropertyInfo = {
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_ANIM_DURATION,
-        description: translateProjectEditorLabel(""),
+        description: "",
         defaultValue: "0",
         inherited: false,
         layout: false,
