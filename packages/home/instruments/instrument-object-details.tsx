@@ -242,7 +242,7 @@ export async function installExtension(instrument: InstrumentObject) {
         extension => extension.id === instrument.extension!.id
     );
     if (extension) {
-        const progressToastId = notification.info("Installing...", {
+        const progressToastId = notification.info(translateProjectEditorLabel("Installing..."), {
             autoClose: false
         });
 
@@ -252,12 +252,12 @@ export async function installExtension(instrument: InstrumentObject) {
         await downloadAndInstallExtension(extension, progressToastId);
 
         notification.update(progressToastId, {
-            render: "Extensions successfully installed!",
+            render: translateProjectEditorLabel("Extensions successfully installed!"),
             type: notification.SUCCESS,
             autoClose: 500
         });
     } else {
-        notification.error("Instrument extension not found!");
+        notification.error(translateProjectEditorLabel("Instrument extension not found!"));
     }
 }
 
