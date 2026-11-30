@@ -75,7 +75,7 @@ const AddButton = observer(
         render() {
             return (
                 <IconAction
-                    title=translateProjectEditorLabel("Add Style...")
+                    title={translateProjectEditorLabel("Add Style...")}
                     icon="material:add"
                     iconSize={16}
                     onClick={this.onAdd}
@@ -102,7 +102,7 @@ const DeleteButton = observer(
         render() {
             return (
                 <IconAction
-                    title=translateProjectEditorLabel("Delete Selected Item")
+                    title={translateProjectEditorLabel("Delete Selected Item")}
                     icon="material:delete"
                     iconSize={16}
                     onClick={this.onDelete}
