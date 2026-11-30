@@ -1346,5 +1346,13 @@
     "Invalid range": "范围无效",
     "Either ranges or symbols are required": "范围和字符至少填写一项",
     "Fonts support for your project": "为项目添加字体支持",
-    "Max. 255 fonts are supported": "最多支持 255 个字体"
+    "Max. 255 fonts are supported": "最多支持 255 个字体",
+    "Max. 32000 actions are supported": "最多支持 32000 个操作",
+    "Delete on unload": "卸载时删除",
+    "Width must be between 1 and {0}": "宽度必须介于 1 和 {0} 之间",
+    "Height must be between 1 and {0}": "高度必须介于 1 和 {0} 之间",
+    "Width ({0}) is different from display width ({1})": "宽度（{0}）与显示宽度（{1}）不一致",
+    "Height ({0}) is different from display height ({1})": "高度（{0}）与显示高度（{1}）不一致",
+    "Name \"{0}\" is reserved.": "名称“{0}”是保留名称。",
+    "Color with this name is defined in the master project": "主项目中已定义同名颜色"
 }
