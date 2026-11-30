@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, action, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 import * as FlexLayout from "flexlayout-react";
@@ -32,7 +33,7 @@ export const DeletedHistoryItemsTools = observer(
                     <IconAction
                         key="restore"
                         icon="material:restore"
-                        title="Restore selected history items"
+                        title={translateProjectEditorLabel("Restore selected history items")}
                         style={{ marginLeft: 20 }}
                         onClick={
                             this.props.appStore.deletedItemsHistory
@@ -43,7 +44,7 @@ export const DeletedHistoryItemsTools = observer(
                         key="purge"
                         color="#dc3545"
                         icon="material:delete_forever"
-                        title="Purge selected history items"
+                        title={translateProjectEditorLabel("Purge selected history items")}
                         onClick={
                             this.props.appStore.deletedItemsHistory
                                 .deleteSelectedHistoryItems
@@ -54,9 +55,9 @@ export const DeletedHistoryItemsTools = observer(
                 actions.push(
                     <ButtonAction
                         key="emptyTrash"
-                        text="Empty Trash"
+                        text={translateProjectEditorLabel("Empty Trash")}
                         icon="material:delete_forever"
-                        title="Purge all deleted history items"
+                        title={translateProjectEditorLabel("Purge all deleted history items")}
                         className="btn-sm btn-danger"
                         onClick={
                             this.props.appStore.deletedItemsHistory.emptyTrash
@@ -85,8 +86,8 @@ export const DeletedHistoryItemsTools = observer(
                 <ButtonAction
                     key="back"
                     icon="material:arrow_back"
-                    text="Back"
-                    title={"Go back to the terminal"}
+                    text={translateProjectEditorLabel("Back")}
+                    title={translateProjectEditorLabel("Go back to the terminal")}
                     onClick={
                         this.props.appStore.navigationStore.navigateToHistory
                     }
