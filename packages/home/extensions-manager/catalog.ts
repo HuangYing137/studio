@@ -39,7 +39,10 @@ class ExtensionsCatalog {
             })
             .catch(error =>
                 notification.error(
-                    `Failed to load extensions catalog (${error})`
+                    translateProjectEditorLabel("Failed to load extensions catalog ({0})").replace(
+                        "{0}",
+                        String(error)
+                    )
                 )
             );
 
