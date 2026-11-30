@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { IconAction } from "eez-studio-ui/action";
@@ -33,13 +34,13 @@ export const SessionInfo = observer(
                 <div className="EezStudio_SessionInfoContainer">
                     {this.activeSessionName && (
                         <>
-                            <span>In session:</span>
+                            <span>{translateProjectEditorLabel("In session:")}</span>
                             <span>{this.activeSessionName}</span>
                         </>
                     )}
                     <IconAction
                         icon="material:list"
-                        title="View sessions list"
+                        title={translateProjectEditorLabel("View sessions list")}
                         onClick={
                             this.props.appStore.navigationStore
                                 .navigateToSessionsList
