@@ -304,7 +304,7 @@ export const FileHistoryItemComponent = observer(
                     notification.success(translateProjectEditorLabel('Saved as "{0}"').replace("{0}", filePath));
                 } catch (err: any) {
                     console.error(err);
-                    notification.error(err.toString());
+                    notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
                 }
             }
 
