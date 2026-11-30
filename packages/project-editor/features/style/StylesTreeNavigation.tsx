@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     computed,
     observable,
@@ -79,7 +80,7 @@ const AddButton = observer(
         render() {
             return (
                 <IconAction
-                    title="Add Style..."
+                    title={translateProjectEditorLabel("Add Style...")}
                     icon="material:add"
                     iconSize={16}
                     onClick={this.onAdd}
@@ -106,7 +107,7 @@ const DeleteButton = observer(
         render() {
             return (
                 <IconAction
-                    title="Delete Selected Item"
+                    title={translateProjectEditorLabel("Delete Selected Item")}
                     icon="material:delete"
                     iconSize={16}
                     onClick={this.onDelete}
