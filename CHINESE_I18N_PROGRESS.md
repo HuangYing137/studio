@@ -1,9 +1,9 @@
 # EEZ Studio 简体中文汉化进度审计
 
-> 审计状态：第一阶段（全项目覆盖盘点）进行中  
+> 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 审计基准提交：`7f69217ad7d0cdcba081437da1b199054ff041ff`  
-> 语言资源：`resources/locales/zh-CN.json`，1,385 个 key  
+> 本轮源码基准提交：`69142978ba1c97942848acb85f4c4ae256f80025`  
+> 语言资源：`resources/locales/zh-CN.json`，1,954 个 key  
 > 日期：2026-11-30
 
 ## 结论
@@ -228,5 +228,38 @@
 ## 阶段状态
 
 - **第一阶段：完成。** 已完成仓库规模基线、模块分区、主要遗漏区域盘点和第二阶段优先级清单。
-- **第二阶段：进行中。** 已完成主菜单、Scrapbook、Notebook 和 LVGL 样式/分组/导航的第一批集中汉化；其余 LVGL 动作说明、控件属性、BB3 字段、运行时通知和扩展管理仍待处理。
+- **第二阶段：进行中。** 已完成主菜单、Scrapbook、Notebook、LVGL 动作帮助说明和样式属性说明、BB3 字段、字体编辑器、跨项目粘贴冲突界面、原生确认框及部分工具提示；LVGL 控件元数据与剩余模块仍需二次回扫。
 - **第三阶段：未开始。** 当前基准提交没有对应的新 Windows x64 Actions 成功记录，也没有可交付的新 EXE。
+
+
+## 第二阶段追加记录：LVGL 帮助说明、字体编辑器和原生对话框（2026-11-30）
+
+本批次在原有 1,622 个语言 key 的基础上，扩充至 **1,954 个 key**。`resources/locales/zh-CN.json` 通过 JSON 解析校验。
+
+### LVGL 编辑器
+- `packages/project-editor/lvgl/actions-catalog.tsx`：将 208 处静态动作 `helpText` 接入统一翻译函数，覆盖 185 个不同说明，其中 184 个此前缺少中文 key；LVGL 常量、代码示例和参数标识保持原样。
+- `packages/project-editor/lvgl/style-catalog.tsx`：将 114 个 description 字段中的非空静态说明接入翻译，覆盖 106 个不同说明；空说明保持空值，不产生空 key。涉及 Flex、Grid、布局、边距、背景、边框、阴影、图像、线条、弧线、文本和动画属性。
+- `packages/project-editor/lvgl/expression-property.tsx`：字面量类型、变量、已翻译字面量、可赋值表达式和表达式类型标签接入翻译。
+- `packages/project-editor/lvgl/LVGLStylesDefinitionProperty.tsx`：根节点和动态修改计数标签接入翻译。
+
+### 字体编辑器与跨项目粘贴
+- `packages/project-editor/features/font/FontEditor.tsx`：字符添加/选择对话框、字符范围选项、字段名、字体文件筛选、添加进度及失败提示接入翻译；保留 FreeType/OpenType 技术名称。
+- `packages/project-editor/store/paste-with-dependencies.tsx`：跨项目粘贴冲突对话框的表头、冲突状态、重命名/替换/保留选项和不兼容提示接入翻译；对象标识及冲突处理枚举值保持不变。
+
+### 原生对话框与工具提示
+- `packages/eez-studio-shared/util-renderer.ts`：保存更改确认框的 Save、Don't Save、Cancel 和提示文案接入翻译。
+- `packages/project-editor/core/util.tsx`：项目确认框的 Yes、No、OK 接入翻译。
+- `packages/main/window.ts`：打印 PDF 的文件类型筛选和错误对话框标题接入翻译。
+- `packages/eez-studio-ui/properties-electron.tsx`：文件选择工具提示接入翻译。
+- `packages/project-editor/features/scpi/ScpiNavigation.tsx`、`features/scpi/enum.ts`、`features/style/StylesTreeNavigation.tsx`：SCPI 刷新、枚举创建、样式添加/删除工具提示接入翻译。
+
+### 本批校验
+- 本批涉及的 13 个源文件，统一翻译 helper import 均为 1 次。
+- 逐文件扫描翻译调用，缺失 key 数均为 0。
+- 动态占位符 `{0}`、`{1}` 保持一致。
+- JSON 解析有效；未执行本地 TypeScript 编译或 Windows 打包，不能据此认定 EXE 构建成功。
+
+### 当前阶段状态
+- **第一阶段：完成。**
+- **第二阶段：进行中。** LVGL 动作帮助说明和静态样式属性说明已集中处理；仍需完成 LVGL 控件属性/枚举元数据的剩余候选、BB3 其他字段复查、扩展管理/运行时剩余 UI、原生对话框二次扫描及全项目回扫。
+- **第三阶段：未开始。** 当前没有基于本批源码的 Windows x64 构建成功记录或可交付 EXE。
