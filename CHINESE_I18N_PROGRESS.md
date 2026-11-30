@@ -2,8 +2,8 @@
 
 > 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 本轮源码基准提交：`df825451655585b13c7a433cba0e868e96c1d33d`  
-> 语言资源：`resources/locales/zh-CN.json`，2,023 个 key  
+> 本轮最新代码/语言资源提交：`adb061d240bf5e1e5fd7e850d89e8da488b5342b`  
+> 语言资源：`resources/locales/zh-CN.json`，2,024 个 key  
 > 日期：2026-11-30
 
 ## 结论
@@ -280,5 +280,5 @@
 - `packages/home/extensions-manager/extensions-manager.tsx`：扩展卸载/安装成功与失败通知、扩展包无效提示、版本替换确认、文件导出结果、从文件夹安装的动态进度和结果接入翻译。扩展名称、版本号、文件路径和错误信息通过占位符保留；原有技术操作和扩展 ID 不变。
 - `packages/project-editor/store/examples-catalog.ts`：示例项目目录加载、版本下载、下载进度、成功和失败通知接入翻译；下载字节数通过 `{0}` / `{1}` 占位符保留。
 - `packages/basic-measurements/basic-measurements-extension.ts`：X/Y 轴显示名称以及 Logarithmic、Linear、Harmonics、Decibel 选项标签接入翻译；枚举 ID（`logarithmic`、`linear`、`harmonics`、`decibel`）保持不变。
-- 本批语言包累计 **2,023 个 key**。扩展管理文件 37 处翻译调用、示例目录 8 处翻译调用，均已检查 key 存在；Basic Measurements 的新增显示名与选项也接入统一 helper。
+- 本批语言包累计 **2,024 个 key**（含补齐的“谐波数量”字段标签）。扩展管理文件 37 处翻译调用、示例目录 8 处翻译调用，均已检查 key 存在；Basic Measurements 的新增显示名与选项也接入统一 helper。
 - 当前阶段仍未完成：LVGL 其余 widget 定义文件尚需逐一核对；BB3 除已处理字段单位外的其他字段/枚举需复查；扩展管理和运行时还有未覆盖界面；之后还需进行全项目二次回扫。
