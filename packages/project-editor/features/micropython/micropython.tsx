@@ -17,6 +17,7 @@ import { showSelectInstrumentDialog } from "project-editor/flow/components/actio
 import { EditorComponent } from "project-editor/project/ui/EditorComponent";
 import type { ProjectEditorFeature } from "project-editor/store/features";
 import { MICROPYTHON_ICON } from "project-editor/ui-components/icons";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -76,13 +77,13 @@ export class MicroPython extends EezObject {
 
         const parts = await partsPromise;
         if (!parts) {
-            notification.error("Build error...", {
+            notification.error(translateProjectEditorLabel("Build error..."), {
                 autoClose: false
             });
             return;
         }
 
-        const toastId = notification.info("Uploading ...", {
+        const toastId = notification.info(translateProjectEditorLabel("Uploading ..."), {
             autoClose: false
         });
 
@@ -99,7 +100,7 @@ export class MicroPython extends EezObject {
         if (!instrument.isConnected) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: `Instrument not connected`,
+                render: translateProjectEditorLabel("Instrument not connected"),
                 autoClose: 1000
             });
             return;
@@ -121,7 +122,7 @@ export class MicroPython extends EezObject {
         if (!acquired) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: `Error: ${acquireError.toString()}`,
+                render: translateProjectEditorLabel("Error: {0}").replace("{0}", acquireError.toString()),
                 autoClose: 1000
             });
             return;
@@ -184,7 +185,7 @@ export class MicroPython extends EezObject {
 
             notification.update(toastId, {
                 type: notification.SUCCESS,
-                render: `Script started`,
+                render: translateProjectEditorLabel("Script started"),
                 autoClose: 1000
             });
 
@@ -192,7 +193,7 @@ export class MicroPython extends EezObject {
         } catch (err: any) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: `Error: ${err.toString()}`,
+                render: translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()),
                 autoClose: 1000
             });
 

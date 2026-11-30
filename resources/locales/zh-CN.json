@@ -1277,5 +1277,12 @@
     "Exporting to CSV ...": "正在导出 CSV…",
     "{0} images selected": "已选择 {0} 张图片",
     "Error opening folder": "打开文件夹时出错",
-    "Could not open folder: {0}": "无法打开文件夹：{0}"
+    "Could not open folder: {0}": "无法打开文件夹：{0}",
+    "Bitmap file exported.": "位图文件已导出。",
+    "Export Bitmap File": "导出位图文件",
+    "Build error...": "构建失败……",
+    "Uploading ...": "正在上传……",
+    "Instrument not connected": "仪器未连接",
+    "Error: {0}": "错误：{0}",
+    "Script started": "脚本已启动"
 }

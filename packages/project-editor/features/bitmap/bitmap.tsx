@@ -60,6 +60,7 @@ import { IFieldProperties } from "eez-studio-types";
 import type { ProjectEditorFeature } from "project-editor/store/features";
 import { getLvglBitmapColorFormats } from "project-editor/lvgl/lvgl-versions";
 import { CF_TRUE_COLOR_ALPHA } from "project-editor/lvgl/lvgl-constants";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -88,7 +89,7 @@ const ExportBitmapFilePropertyGridUI = observer(
                 );
                 try {
                     await fs.promises.writeFile(filePath, bin);
-                    notification.info(`Bitmap file exported.`);
+                    notification.info(translateProjectEditorLabel("Bitmap file exported."));
                 } catch (error: any) {
                     notification.error(error.toString());
                 }
@@ -102,7 +103,7 @@ const ExportBitmapFilePropertyGridUI = observer(
             return (
                 <div style={{ marginTop: 10 }}>
                     <Button color="primary" size="small" onClick={this.export}>
-                        Export Bitmap File
+                        {translateProjectEditorLabel("Export Bitmap File")}
                     </Button>
                 </div>
             );
