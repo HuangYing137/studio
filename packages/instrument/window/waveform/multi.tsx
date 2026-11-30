@@ -12,6 +12,7 @@ import {
 import { observer } from "mobx-react";
 
 import { objectEqual, formatDateTimeLong } from "eez-studio-shared/util";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     beginTransaction,
     commitTransaction,
@@ -470,19 +471,19 @@ class WaveformLinkProperties {
         return [
             <TextInputProperty
                 key="label"
-                name="Label"
+                name={translateProjectEditorLabel("Label")}
                 value={this.props.label || ""}
                 onChange={action((value: string) => (this.props.label = value))}
             />,
             <ColorInputProperty
                 key="color"
-                name="Color"
+                name={translateProjectEditorLabel("Color")}
                 value={this.props.color || "#ffffff"}
                 onChange={action((value: string) => (this.props.color = value))}
             />,
             <ColorInputProperty
                 key="colorInverse"
-                name="Color inverse"
+                name={translateProjectEditorLabel("Color inverse")}
                 value={this.props.colorInverse || "#000000"}
                 onChange={action(
                     (value: string) => (this.props.colorInverse = value)
@@ -676,7 +677,7 @@ const MultiWaveformConfigurationDialog = observer(
             );
 
             if (changedHistoryItems.length > 0) {
-                beginTransaction("Edit chart configuration");
+                beginTransaction(translateProjectEditorLabel("Edit chart configuration"));
 
                 changedHistoryItems.forEach(changedHistoryItem => {
                     logUpdate(

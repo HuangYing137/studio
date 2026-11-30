@@ -1259,5 +1259,9 @@
     "Configure chart": "配置图表",
     "Zoom to Fit": "缩放至适合范围",
     "Zoom 100%": "缩放至 100%",
-    "Zoom 100% (1px per sample)": "缩放至 100%（每个采样点 1 像素）"
+    "Zoom 100% (1px per sample)": "缩放至 100%（每个采样点 1 像素）",
+    "Edit waveform configuration": "编辑波形配置",
+    "Edit chart configuration": "编辑图表配置",
+    "Color inverse": "反色",
+    "Add missing shortcuts": "添加缺失的快捷操作"
 }
