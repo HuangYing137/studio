@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { action } from "mobx";
 import { observer } from "mobx-react";
 
@@ -23,52 +24,34 @@ export const ScriptsSectionSelectView = observer(
                     )}
                 >
                     <option value="allScriptsCollection">
-                        All ({bb3Instrument.allScriptsCollection.length})
+                        {translateProjectEditorLabel("All ({0})").replace("{0}", bb3Instrument.allScriptsCollection.length.toString())}
                     </option>
                     {bb3Instrument.catalogScriptsCollection.length > 0 && (
                         <option value="catalogScriptsCollection">
-                            From catalog (
-                            {bb3Instrument.catalogScriptsCollection.length})
+                            {translateProjectEditorLabel("From catalog ({0})").replace("{0}", bb3Instrument.catalogScriptsCollection.length.toString())}
                         </option>
                     )}
                     {bb3Instrument.instrumentScriptsCollection.length > 0 && (
                         <option value="instrumentScriptsCollection">
-                            On instrument (
-                            {bb3Instrument.instrumentScriptsCollection.length})
+                            {translateProjectEditorLabel("On instrument ({0})").replace("{0}", bb3Instrument.instrumentScriptsCollection.length.toString())}
                         </option>
                     )}
                     {bb3Instrument.notInstalledCatalogScriptsCollection.length >
                         0 && (
                         <option value="notInstalledCatalogScriptsCollection">
-                            Not installed from catalog (
-                            {
-                                bb3Instrument
-                                    .notInstalledCatalogScriptsCollection.length
-                            }
-                            )
+                            {translateProjectEditorLabel("Not installed from catalog ({0})").replace("{0}", bb3Instrument.notInstalledCatalogScriptsCollection.length.toString())}
                         </option>
                     )}
                     {bb3Instrument.installedCatalogScriptsCollection.length >
                         0 && (
                         <option value="installedCatalogScriptsCollection">
-                            Installed from catalog (
-                            {
-                                bb3Instrument.installedCatalogScriptsCollection
-                                    .length
-                            }
-                            )
+                            {translateProjectEditorLabel("Installed from catalog ({0})").replace("{0}", bb3Instrument.installedCatalogScriptsCollection.length.toString())}
                         </option>
                     )}
                     {bb3Instrument.instrumentScriptsNotInCatalogCollection
                         .length > 0 && (
                         <option value="instrumentScriptsNotInCatalogCollection">
-                            On instrument but not from catalog (
-                            {
-                                bb3Instrument
-                                    .instrumentScriptsNotInCatalogCollection
-                                    .length
-                            }
-                            )
+                            {translateProjectEditorLabel("On instrument but not from catalog ({0})").replace("{0}", bb3Instrument.instrumentScriptsNotInCatalogCollection.length.toString())}
                         </option>
                     )}
                 </select>

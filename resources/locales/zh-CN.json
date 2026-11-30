@@ -1210,5 +1210,17 @@
     "MicroPython Scripts": "MicroPython 脚本",
     "Failed to get info about scripts on the instruments!": "获取仪器上的脚本信息失败！",
     "Install All": "全部安装",
-    "Version:": "版本："
+    "Version:": "版本：",
+    "Download from Instrument": "从仪器下载",
+    "Dowload": "下载",
+    "Upload to Instrument": "上传到仪器",
+    "Edit list in Studio": "在 Studio 中编辑列表",
+    "Instrument version is newer ({0} > {1})": "仪器版本较新（{0} > {1}）",
+    "Studio version is newer ({0} > {1})": "Studio 版本较新（{0} > {1}）",
+    "All ({0})": "全部（{0}）",
+    "From catalog ({0})": "来自目录（{0}）",
+    "On instrument ({0})": "仪器上（{0}）",
+    "Not installed from catalog ({0})": "目录中未安装（{0}）",
+    "Installed from catalog ({0})": "已从目录安装（{0}）",
+    "On instrument but not from catalog ({0})": "仪器上存在但不在目录中（{0}）"
 }
