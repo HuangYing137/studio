@@ -2076,5 +2076,15 @@
     "Adding {0} failed!": "添加字体“{0}”失败！",
     "Font \"{0}\" extracted successfully.": "字体“{0}”提取成功。",
     "Font \"{0}\" extraction failed: {1}": "提取字体“{0}”失败：{1}",
-    "Updated {0} translation(s) in language {1}": "已在语言 {1} 中更新 {0} 条翻译"
+    "Updated {0} translation(s) in language {1}": "已在语言 {1} 中更新 {0} 条翻译",
+    "Installing extension {0}@{1} ...": "正在安装扩展 {0}@{1}…",
+    "Extension {0}@{1} has been installed.": "扩展 {0}@{1} 已安装。",
+    "Failed to install {0}@{1} extension: {2}": "安装扩展 {0}@{1} 失败：{2}",
+    "Downloading \"{0}\" extension package ...": "正在下载扩展“{0}”安装包…",
+    "Downloading \"{0}\" extension package: {1} of {2}.": "正在下载扩展“{0}”安装包：{1}/{2}。",
+    "Failed to install \"{0}\" extension because package file hash doesn't match.": "扩展“{0}”安装失败：安装包哈希值不匹配。",
+    "Extension \"{0}\" installed.": "扩展“{0}”已安装。",
+    "Failed to install \"{0}\" extension.": "安装扩展“{0}”失败。",
+    "Failed to download \"{0}\" extension package.": "下载扩展“{0}”安装包失败。",
+    "All extensions successfully updated!": "所有扩展均已成功更新！"
 }
