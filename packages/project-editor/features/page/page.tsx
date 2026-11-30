@@ -376,7 +376,7 @@ export class Page extends Flow {
             },
             {
                 name: "deleteOnScreenUnload",
-                displayName: "Delete on unload",
+                displayName: t("Delete on unload"),
                 type: PropertyType.Boolean,
                 propertyGridGroup: generalGroup,
                 checkboxStyleSwitch: true,
@@ -623,7 +623,7 @@ export class Page extends Flow {
                     messages.push(
                         new Message(
                             MessageType.WARNING,
-                            `Width (${page.width}) is different from display width (${projectStore.project.settings.general.displayWidth})`,
+                            t("Width ({0}) is different from display width ({1})").replace("{0}", page.width.toString()).replace("{1}", projectStore.project.settings.general.displayWidth.toString()),
                             getChildOfObject(page, "width")
                         )
                     );
@@ -636,7 +636,7 @@ export class Page extends Flow {
                     messages.push(
                         new Message(
                             MessageType.ERROR,
-                            `Width must be between 1 and ${MAX_WIDTH}`,
+                            t("Width must be between 1 and {0}").replace("{0}", MAX_WIDTH.toString()),
                             getChildOfObject(page, "width")
                         )
                     );
@@ -653,7 +653,7 @@ export class Page extends Flow {
                     messages.push(
                         new Message(
                             MessageType.WARNING,
-                            `Height (${page.height}) is different from display height (${projectStore.project.settings.general.displayHeight})`,
+                            t("Height ({0}) is different from display height ({1})").replace("{0}", page.height.toString()).replace("{1}", projectStore.project.settings.general.displayHeight.toString()),
                             getChildOfObject(page, "height")
                         )
                     );
@@ -663,7 +663,7 @@ export class Page extends Flow {
                     messages.push(
                         new Message(
                             MessageType.ERROR,
-                            `Height must be between 1 and ${MAX_HEIGHT}`,
+                            t("Height must be between 1 and {0}").replace("{0}", MAX_HEIGHT.toString()),
                             getChildOfObject(page, "height")
                         )
                     );
