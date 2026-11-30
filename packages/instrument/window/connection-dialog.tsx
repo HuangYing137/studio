@@ -605,9 +605,9 @@ export const ConnectionProperties = observer(
                                       className="alert alert-warning"
                                       style={{ marginTop: 10 }}
                                   >
-                                      R&S® VISA was not found on your system.
-                                      For more information on how to install
-                                      R&S® VISA please visit{" "}
+                                      {translateProjectEditorLabel("R&S® VISA was not found on your system.")}
+                                      {translateProjectEditorLabel("For more information on how to install")}
+                                      {translateProjectEditorLabel("R&S® VISA please visit")}{" "}
                                       <a
                                           href="#"
                                           onClick={event => {
