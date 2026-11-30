@@ -2,8 +2,8 @@
 
 > 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 本轮最新代码提交：`eec022c0267097a620992575d8491be30631ecd0`；最新语言资源提交：`31b0e0a215dca0ef90926c7d6fafa7d147179694`  
-> 语言资源：`resources/locales/zh-CN.json`，2,078 个 key  
+> 本轮最新代码提交：`f8a747842e0df60f9da1ceed01022abbb89752a5`；最新语言资源提交：`9b38dd0051b49f4df1e2baf3fd43653ba042e1d6`  
+> 语言资源：`resources/locales/zh-CN.json`，2,089 个 key  
 > 日期：2026-11-30
 
 ## 结论
@@ -338,3 +338,12 @@
 - 上述四个文件分别有 28、7、18、33 处翻译调用；helper import 各 1 次，语言 key 缺失均为 0。
 - 仪器窗口本轮还抽查了 app、dashboard、app-store、scripts、media、note、lists/envelope、lists/table、file upload 和 waveform；已发现的原始错误通知均已补齐或确认原文是异常详情/技术数据。
 - 语言包保持 **2,078 个 key**；JSON 有效，动态占位符审计不匹配为 0。
+
+
+## 第二阶段追加记录：扩展管理器安装/更新通知集中补齐（2026-11-30）
+
+- `packages/home/extensions-manager/extensions-manager.tsx`：将扩展下载、安装、哈希校验、安装成功/失败、版本进度、全部更新完成等 11 类动态进度/结果提示接入统一语言包；扩展名、版本、下载进度、错误详情通过占位符保留。
+- 补齐“正在更新…”等进度标题、全部扩展更新成功提示，以及导出/安装路径上的通用错误提示。
+- 本文件现有 56 处统一翻译调用，helper import 1 次；逐项检查语言 key 缺失为 0。曾在批量替换中发现多余模板反引号，已立即修正并重新读取源码确认。
+- 新增语言包 key 11 条（含“已保存到 {0}”），语言包累计 **2,089 个 key**；JSON 有效，所有动态占位符审计不匹配为 0。
+- 第二阶段主要遗漏模块的定向回扫已覆盖 LVGL 42 个控件定义、BB3、Notebook、Scrapbook、主菜单/原生对话框、字体/位图、扩展管理和运行时通知；仍需做剩余 UI 的最终扫尾，尚未执行 Windows 构建。
