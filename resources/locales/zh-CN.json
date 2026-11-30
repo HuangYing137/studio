@@ -2073,5 +2073,7 @@
     "Failed to change bits per pixel: {0}": "更改每像素位数失败：{0}",
     "Added {0} font.": "已添加字体“{0}”。",
     "Adding {0} failed: {1}!": "添加字体“{0}”失败：{1}！",
-    "Adding {0} failed!": "添加字体“{0}”失败！"
+    "Adding {0} failed!": "添加字体“{0}”失败！",
+    "Font \"{0}\" extracted successfully.": "字体“{0}”提取成功。",
+    "Font \"{0}\" extraction failed: {1}": "提取字体“{0}”失败：{1}"
 }
