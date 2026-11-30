@@ -1126,5 +1126,19 @@
     "Execution error: {0}": "执行错误：{0}",
     "Reload": "重新加载",
     "History recording is paused for this instrument.": "此仪器的历史记录已暂停。",
-    "Data from this session will not be recorded.": "本次会话的数据将不会被记录。"
+    "Data from this session will not be recorded.": "本次会话的数据将不会被记录。",
+    "You are about to install version {0} of the '{1}' instrument definition extension.": "即将安装仪器定义扩展“{1}”的 {0} 版本。",
+    "Click 'OK' to replace the installed version.\nClick 'Cancel' to stop the installation.": "点击“确定”替换已安装的版本。\n点击“取消”停止安装。",
+    "Importing...": "正在导入…",
+    "This is not an instrument definition file.": "这不是仪器定义文件。",
+    "This is not a valid instrument definition file.": "这不是有效的仪器定义文件。",
+    "The newer version {0} is already installed.\n{1}": "已安装较新版本 {0}。\n{1}",
+    "The older version {0} is already installed.\n{1}": "已安装较旧版本 {0}。\n{1}",
+    "That version is already installed.\n{0}": "该版本已安装。\n{0}",
+    "Instrument definition \"{0}\" imported": "已导入仪器定义“{0}”",
+    "Import canceled": "已取消导入",
+    "Instrument Extension (IEXT)": "仪器扩展 (IEXT)",
+    "Project": "项目",
+    "Failed to import instrument definition": "导入仪器定义失败",
+    "Instrument definition imported": "仪器定义已导入"
 }

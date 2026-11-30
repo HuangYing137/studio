@@ -101,7 +101,7 @@ export async function importInstrumentDefinitionAsProject(
     instrumentDefinitionFilePath: string,
     projectFilePath: string
 ) {
-    const progressToastId = notification.info("Importing...", {
+    const progressToastId = notification.info(translateProjectEditorLabel("Importing..."), {
         autoClose: false
     });
 
@@ -120,7 +120,7 @@ export async function importInstrumentDefinitionAsProject(
         );
         if (!extension) {
             notification.update(progressToastId, {
-                render: "Failed to import instrument definition",
+                render: translateProjectEditorLabel("Failed to import instrument definition"),
                 type: notification.ERROR,
                 autoClose: 5000
             });
@@ -155,7 +155,7 @@ export async function importInstrumentDefinitionAsProject(
         await new Promise(resolve => setTimeout(resolve));
 
         notification.update(progressToastId, {
-            render: "Instrument definition imported",
+            render: translateProjectEditorLabel("Instrument definition imported"),
             type: notification.SUCCESS,
             autoClose: 1000
         });
