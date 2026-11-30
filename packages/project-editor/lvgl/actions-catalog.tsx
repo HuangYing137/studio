@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { IActionPropertyDefinition, registerAction } from "./actions";
 import {
@@ -476,7 +477,7 @@ registerAction({
 registerAction({
     id: 59,
     name: "objStyleSetProperty",
-    displayName: "Set Obj Style Prop",
+    displayName: translateProjectEditorLabel("Set Obj Style Prop"),
     group: "Widget - Styles",
     properties: [
         {
@@ -1379,7 +1380,7 @@ registerAction({
 registerAction({
     id: 58,
     name: "qrCodeUpdate",
-    displayName: "QR code update",
+    displayName: translateProjectEditorLabel("QR code update"),
     group: "QRCode",
     properties: [
         {
