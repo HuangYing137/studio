@@ -1,4 +1,3 @@
-import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import React from "react";
 import { observable, computed, action, makeObservable } from "mobx";
 import { observer } from "mobx-react";
@@ -40,6 +39,7 @@ import { ListNavigation } from "project-editor/ui-components/ListNavigation";
 
 import { ProjectContext } from "project-editor/project/context";
 import { ProjectEditor } from "project-editor/project-editor-interface";
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 
 import type { Project } from "project-editor/project/project";

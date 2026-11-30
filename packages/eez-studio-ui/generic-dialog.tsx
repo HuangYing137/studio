@@ -718,7 +718,7 @@ export const GenericDialog = observer(
                     <Dialog
                         modal={this.modal}
                         backdrop={this.props.backdrop}
-                        title={translateProjectEditorLabel(this.props.dialogDefinition.title)}
+                        title={translateProjectEditorLabel(this.props.dialogDefinition.title || "")}
                         size={this.props.dialogDefinition.size}
                         okButtonText={this.props.okButtonText}
                         cancelButtonText={this.props.cancelButtonText}

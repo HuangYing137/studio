@@ -22,7 +22,6 @@ import {
 import {
     addItem,
     canAdd,
-    getAddItemName,
     IPanel,
     isPartOfNavigation
 } from "project-editor/store";

@@ -83,7 +83,7 @@ const zhCNLabels: { [key: string]: string } = {
     "Up/Down": "增减控件", "List": "列表", "Tab": "选项卡",
     "Group": "分组", "Container": "容器", "Line": "线条", "Rectangle": "矩形",
     "Arc": "弧形", "Image": "图像", "QR Code": "二维码", "Chart": "图表",
-    "LED": "LED 指示灯", "Numeric": "数值显示", "Text": "文本",
+    "LED": "LED 指示灯", "Numeric": "数值显示",
     "Instrument": "仪器", "Terminal": "终端", "Plot": "曲线图",
     "Copy": "复制", "Paste": "粘贴", "Cut": "剪切", "Select": "选择"
 };

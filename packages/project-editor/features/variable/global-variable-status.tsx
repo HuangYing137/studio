@@ -174,7 +174,7 @@ export const RenderVariableStatus = observer(
             if (value?.constructorParams != null) {
                 label = value.status.label;
             } else {
-                hint = translateProjectEditorLabel("Select {0}").replace("{0}", getObjectType(variable.type));
+                hint = translateProjectEditorLabel("Select {0}").replace("{0}", String(getObjectType(variable.type)));
             }
         } else {
             label =
