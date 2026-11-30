@@ -2046,5 +2046,7 @@
     "Position": "位置",
     "Active tab": "当前选项卡",
     "Remove Redundant Modifications": "移除冗余修改",
-    "Modules": "模块"
+    "Modules": "模块",
+    "No. of images": "图像数量",
+    "Repeat count": "重复次数"
 }
