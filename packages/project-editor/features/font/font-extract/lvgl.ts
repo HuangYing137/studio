@@ -197,7 +197,7 @@ export class ExtractFont implements IFontExtract {
 
             if (toastId) {
                 notification.update(toastId!, {
-                    render: `Font "${fontName}" extracted successfully.`,
+                    render: translateProjectEditorLabel('Font "{0}" extracted successfully.').replace("{0}", fontName),
                     type: notification.SUCCESS,
                     isLoading: false,
                     autoClose: 1000
@@ -215,7 +215,7 @@ export class ExtractFont implements IFontExtract {
             }
 
             notification.update(toastId!, {
-                render: `Font "${fontName}" extraction failed: ${err.message}`,
+                render: translateProjectEditorLabel('Font "{0}" extraction failed: {1}').replace("{0}", fontName).replace("{1}", err.message),
                 type: notification.ERROR,
                 isLoading: false,
                 autoClose: false
