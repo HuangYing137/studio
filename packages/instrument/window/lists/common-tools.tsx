@@ -91,7 +91,7 @@ export const CommonTools = observer(
                                     </button>
                                     <button
                                         className="btn btn-secondary"
-                                        title="Zoom to fit range"
+                                        title={translateProjectEditorLabel("Zoom to fit range")}
                                         onClick={this.zoomToFitRange}
                                     >
                                         Zoom to Fit Range
