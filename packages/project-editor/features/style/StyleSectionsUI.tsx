@@ -272,7 +272,7 @@ const ALIGN_ITEMS: {
         },
         {
             id: "center",
-            title: "Center",
+            title: t("Center"),
             icon: <path d="M2.5 8h11M8 2.5v3M8 10.5v3" />
         },
         {
