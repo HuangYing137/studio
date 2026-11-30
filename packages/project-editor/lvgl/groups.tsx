@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { observable, makeObservable } from "mobx";
 import { observer } from "mobx-react";
@@ -222,14 +223,14 @@ export class LVGLGroup extends EezObject {
             makeTagsProperty(),
             {
                 name: "defaultGroupForEncoderInSimulator",
-                displayName: "Use this for Encoder in simulator",
+                displayName: translateProjectEditorLabel("Use this for Encoder in simulator"),
                 type: PropertyType.Any,
                 computed: true,
                 propertyGridColumnComponent: DefaultGroupPropertyGridUI
             },
             {
                 name: "defaultGroupForKeyboardInSimulator",
-                displayName: "Use this for Keyboard in simulator",
+                displayName: translateProjectEditorLabel("Use this for Keyboard in simulator"),
                 type: PropertyType.Any,
                 computed: true,
                 propertyGridColumnComponent: DefaultGroupPropertyGridUI
@@ -245,7 +246,7 @@ export class LVGLGroup extends EezObject {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Group",
+                    title: translateProjectEditorLabel("New Group"),
                     fields: [
                         {
                             name: "name",
@@ -492,10 +493,10 @@ export const LVGLGroupsTab = observer(
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-lvgl-groups",
     version: "0.1.0",
-    description: "LVGL Groups",
+    description: translateProjectEditorLabel("LVGL Groups"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "LVGL Groups",
+    displayName: translateProjectEditorLabel("LVGL Groups"),
     mandatory: true,
     key: "lvglGroups",
     type: PropertyType.Object,
