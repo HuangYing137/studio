@@ -733,9 +733,9 @@ export function downloadAndInstallExtension(
     return new Promise<IExtension | undefined>(async (resolve, reject) => {
         if (extensionToInstall.extensionType == "pext") {
             progress.update(progressId, {
-                render: `Installing extension ${
-                    extensionToInstall.displayName || extensionToInstall.name
-                }@${extensionToInstall.version} ...`,
+                render: translateProjectEditorLabel("Installing extension {0}@{1} ...")
+                    .replace("{0}", extensionToInstall.displayName || extensionToInstall.name)
+                    .replace("{1}", extensionToInstall.version),
                 type: notification.INFO
             });
 
@@ -753,10 +753,9 @@ export function downloadAndInstallExtension(
                 );
 
                 progress.update(progressId, {
-                    render: `Extension ${
-                        extensionToInstall.displayName ||
-                        extensionToInstall.name
-                    }@${extensionToInstall.version} has been installed.`,
+                    render: translateProjectEditorLabel("Extension {0}@{1} has been installed.")
+                    .replace("{0}", extensionToInstall.displayName || extensionToInstall.name)
+                    .replace("{1}", extensionToInstall.version),
                     type: notification.INFO,
                     autoClose: 5000
                 });
@@ -764,10 +763,10 @@ export function downloadAndInstallExtension(
                 resolve(extension);
             } catch (err) {
                 progress.update(progressId, {
-                    render: `Failed to install ${
-                        extensionToInstall.displayName ||
-                        extensionToInstall.name
-                    }@${extensionToInstall.version} extension: ${err}`,
+                    render: translateProjectEditorLabel("Failed to install {0}@{1} extension: {2}")
+                    .replace("{0}", extensionToInstall.displayName || extensionToInstall.name)
+                    .replace("{1}", extensionToInstall.version)
+                    .replace("{2}", String(err)),
                     type: notification.ERROR,
                     autoClose: 5000
                 });
@@ -780,18 +779,16 @@ export function downloadAndInstallExtension(
             req.open("GET", extensionToInstall.download!);
 
             progress.update(progressId, {
-                render: `Downloading "${
-                    extensionToInstall.displayName || extensionToInstall.name
-                }" extension package ...`,
+                render: translateProjectEditorLabel('Downloading "{0}" extension package ...').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),
                 type: notification.INFO
             });
 
             req.addEventListener("progress", event => {
                 progress.update(progressId, {
-                    render: `Downloading "${
-                        extensionToInstall.displayName ||
-                        extensionToInstall.name
-                    }" extension package: ${event.loaded} of ${event.total}.`,
+                    render: translateProjectEditorLabel('Downloading "{0}" extension package: {1} of {2}.')
+                        .replace("{0}", extensionToInstall.displayName || extensionToInstall.name)
+                        .replace("{1}", event.loaded.toString())
+                        .replace("{2}", event.total.toString()),
                     type: notification.INFO
                 });
             });
@@ -805,10 +802,7 @@ export function downloadAndInstallExtension(
                         extensionToInstall.sha256
                     ) {
                         progress.update(progressId, {
-                            render: `Failed to install "${
-                                extensionToInstall.displayName ||
-                                extensionToInstall.name
-                            }" extension because package file hash doesn't match.`,
+                            render: translateProjectEditorLabel('Failed to install "{0}" extension because package file hash doesn\'t match.').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),`,
                             type: notification.ERROR,
                             autoClose: 5000
                         });
@@ -821,18 +815,13 @@ export function downloadAndInstallExtension(
                     .then(extension => {
                         if (extension) {
                             progress.update(progressId, {
-                                render: `Extension "${
-                                    extension.displayName || extension.name
-                                }" installed.`,
+                                render: translateProjectEditorLabel('Extension "{0}" installed.').replace("{0}", extension.displayName || extension.name),`,
                                 type: notification.SUCCESS,
                                 autoClose: 5000
                             });
                         } else {
                             progress.update(progressId, {
-                                render: `Failed to install "${
-                                    extensionToInstall.displayName ||
-                                    extensionToInstall.name
-                                }" extension.`,
+                                render: translateProjectEditorLabel('Failed to install "{0}" extension.').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),`,
                                 type: notification.ERROR,
                                 autoClose: 5000
                             });
@@ -842,10 +831,7 @@ export function downloadAndInstallExtension(
                     .catch(error => {
                         console.error("Extension download error", error);
                         progress.update(progressId, {
-                            render: `Failed to install "${
-                                extensionToInstall.displayName ||
-                                extensionToInstall.name
-                            }" extension.`,
+                            render: translateProjectEditorLabel('Failed to install "{0}" extension.').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),`,
                             type: notification.ERROR,
                             autoClose: 5000
                         });
@@ -856,10 +842,7 @@ export function downloadAndInstallExtension(
             req.addEventListener("error", error => {
                 console.error("Extension download error", error);
                 progress.update(progressId, {
-                    render: `Failed to download "${
-                        extensionToInstall.displayName ||
-                        extensionToInstall.name
-                    }" extension package.`,
+                    render: translateProjectEditorLabel('Failed to download "{0}" extension package.').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),`,
                     type: notification.ERROR,
                     autoClose: 5000
                 });
@@ -976,7 +959,7 @@ export const DetailsView = observer(
                 }
             }
 
-            const progressToastId = notification.info("Updating...", {
+            const progressToastId = notification.info(translateProjectEditorLabel("Updating..."), {
                 autoClose: false
             });
             await new Promise(resolve => setTimeout(resolve, 500));
@@ -1050,7 +1033,7 @@ export const DetailsView = observer(
                     await copyFile(tempFilePath, filePath);
                     notification.success(translateProjectEditorLabel('Saved to "{0}"').replace("{0}", filePath));
                 } catch (err: any) {
-                    notification.error(err.toString());
+                    notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
                 }
             }
         };
@@ -1320,7 +1303,7 @@ const ExtensionsManagerSubNavigation = observer(
                         );
                     }
                 } catch (err: any) {
-                    notification.error(err.toString());
+                    notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
                 }
             }
         };
@@ -1333,7 +1316,7 @@ const ExtensionsManagerSubNavigation = observer(
             if (result.filePaths && result.filePaths[0]) {
                 const folderPath = result.filePaths[0];
 
-                const progressToastId = notification.info("Updating...", {
+                const progressToastId = notification.info(translateProjectEditorLabel("Updating..."), {
                     autoClose: false
                 });
                 await new Promise(resolve => setTimeout(resolve, 500));
@@ -1401,7 +1384,7 @@ const ExtensionsManagerSubNavigation = observer(
                         )!.latestVersion
                 );
 
-            const progressToastId = notification.info("Updating...", {
+            const progressToastId = notification.info(translateProjectEditorLabel("Updating..."), {
                 autoClose: false
             });
             await new Promise(resolve => setTimeout(resolve, 500));
@@ -1414,7 +1397,7 @@ const ExtensionsManagerSubNavigation = observer(
             }
 
             notification.update(progressToastId, {
-                render: "All extensions successfully updated!",
+                render: translateProjectEditorLabel("All extensions successfully updated!"),
                 type: notification.SUCCESS,
                 autoClose: 5000
             });
