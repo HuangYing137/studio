@@ -33,8 +33,8 @@
 ### P0：LVGL 编辑器
 
 - 排除内置图像量化库后，LVGL 目录有 71 个 TS/TSX/JS 源文件；其中包含 44 个 widget 定义文件。
-- 已逐一读取这 71 个文件；本次扫描没有发现它们接入 `eez-studio-shared/i10n` 统一翻译接口。
-- 已看到未接入语言资源的属性名称、属性组标题、控件选项、动作定义和样式目录文案。
+- 已逐一读取这 71 个文件；这些文件本身没有直接导入统一翻译 helper。但进一步追踪发现，`packages/project-editor/core/object.ts` 的 `getObjectPropertyDisplayName()` 会集中调用 `translateProjectEditorLabel()`，因此 LVGL 的 `displayName` 属性即使没有在各文件内导入 helper，仍会经过中央翻译接口。不能把“没有直接导入 helper”误判成完全没有翻译机制。
+- 真正的遗漏在于相应英文 `displayName` key 没有进入 JSON 语言包。对 20 个代表性 LVGL 文件检查 `displayName` 后，共发现约 169 处缺失 key 出现次数（有重复 key；并非 169 个不同词条），其中 style catalog、Scale、Base 等模块尤为集中。动作定义、样式标题、控件选项等直接 UI 文案仍需单独审计。
 - 代表文件：
   - `packages/project-editor/lvgl/actions.tsx`
   - `packages/project-editor/lvgl/actions-catalog.tsx`
@@ -46,7 +46,8 @@
   - `packages/project-editor/lvgl/widgets/Meter.tsx`
   - `packages/project-editor/lvgl/widgets/ButtonMatrix.tsx`
 - `style-catalog.tsx` 的初步静态扫描命中 192 处可能的标题/标签/描述赋值；需要逐项区分用户可见文案与技术标识符，不能机械替换。
-- 这是一块重要的未覆盖区域，必须作为第二阶段优先工作包。
+- 这是一块重要的部分覆盖区域，必须作为第二阶段优先工作包。翻译时要复用中央属性显示名机制，并逐项确认全大写枚举/协议常量等是否属于技术标识，不可机械翻译。
+- 属性显示名机制核验位置：`packages/project-editor/core/object.ts` 中 `getObjectPropertyDisplayName()`。
 
 ### P0：Notebook（笔记本）
 
