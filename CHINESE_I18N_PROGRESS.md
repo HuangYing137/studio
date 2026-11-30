@@ -202,6 +202,12 @@
 - 上述 11 个源文件逐一核验：统一翻译函数 import 各 1 次，调用涉及的语言包 key 缺失数均为 0。
 - 以上是已完成的第一批，不代表 LVGL 全模块或整个软件汉化完成；尚未进行本地 TypeScript 编译或 Windows 安装验证。
 
+## 第二阶段追加记录：BB3 字段选项
+
+- `packages/project-editor/features/variable/bb3-module-field-unit.ts`：单位、测量类型和电源跟踪角色等 57 个选项标签接入统一翻译函数；SCPI 测量命令、枚举 ID 和数值编码保持不变。
+- 语言包累计 1,603 条，JSON 解析有效；该文件 57 个翻译 key 全部存在，helper import 1 次。
+- 最新分支 head：`f74829f5d996acd9f858b7bcf9e590a3d66bb9d8`。
+
 ## 阶段状态
 
 - **第一阶段：完成。** 已完成仓库规模基线、模块分区、主要遗漏区域盘点和第二阶段优先级清单。
