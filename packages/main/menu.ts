@@ -126,7 +126,7 @@ function buildMacOSAppMenu(
         label: APP_NAME,
         submenu: [
             {
-                label: translateProjectEditorLabel("About ") + APP_NAME,
+                label: translateProjectEditorLabel("About {0}").replace("{0}", APP_NAME),
                 click: showAboutBox
             },
             {
@@ -141,7 +141,7 @@ function buildMacOSAppMenu(
                 type: "separator"
             },
             {
-                label: translateProjectEditorLabel("Hide ") + APP_NAME,
+                label: translateProjectEditorLabel("Hide {0}").replace("{0}", APP_NAME),
                 accelerator: "Command+H",
                 role: "hide"
             },
