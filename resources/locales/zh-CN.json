@@ -1354,5 +1354,6 @@
     "Width ({0}) is different from display width ({1})": "宽度（{0}）与显示宽度（{1}）不一致",
     "Height ({0}) is different from display height ({1})": "高度（{0}）与显示高度（{1}）不一致",
     "Name \"{0}\" is reserved.": "名称“{0}”是保留名称。",
-    "Color with this name is defined in the master project": "主项目中已定义同名颜色"
+    "Color with this name is defined in the master project": "主项目中已定义同名颜色",
+    "Styles support for your project": "为项目添加样式支持"
 }
