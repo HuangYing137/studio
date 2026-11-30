@@ -1280,7 +1280,7 @@
     "Could not open folder: {0}": "无法打开文件夹：{0}",
     "Bitmap file exported.": "位图文件已导出。",
     "Export Bitmap File": "导出位图文件",
-    "Build error...": "构建失败……",
+    "Build error...": "构建错误...",
     "Uploading ...": "正在上传……",
     "Instrument not connected": "仪器未连接",
     "Error: {0}": "错误：{0}",
@@ -1603,5 +1603,12 @@
     "Current function offset": "电流函数偏移",
     "Current function duty cycle": "电流函数占空比",
     "Failed to load catalog version ({0})": "加载扩展目录版本失败（{0}）",
-    "Extracting font \"{0}\"...": "正在提取字体“{0}”..."
+    "Extracting font \"{0}\"...": "正在提取字体“{0}”...",
+    "Uploading app...": "正在上传应用...",
+    "Flow started": "流程已启动",
+    "Flow stopped": "流程已停止",
+    "Flow stopped with error: {0}": "流程因错误而停止：{0}",
+    "Installing...": "正在安装...",
+    "Extensions successfully installed!": "扩展安装成功！",
+    "Instrument extension not found!": "未找到仪器扩展！"
 }
