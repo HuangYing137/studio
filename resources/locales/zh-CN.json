@@ -532,7 +532,7 @@
     "Help": "帮助",
     "Transparent": "透明",
     "Reset All Modifications": "重置所有修改",
-    "Create New Style": "新建样式",
+    "Create New Style": "创建新样式",
     "New Style": "新建样式",
     "Update Style": "更新样式",
     "Letter spacing": "字母间距",
@@ -758,7 +758,7 @@
     "New Enum": "新建枚举",
     "New Named Expression": "新建命名表达式",
     "Variables": "变量",
-    "Active back. color": "激活状态背景色",
+    "Active back. color": "激活背景颜色",
     "Focus back. color": "焦点状态背景色",
     "Focus ring color": "焦点环颜色",
     "Shadow color": "阴影颜色",
@@ -868,7 +868,7 @@
     "Extension: ": "扩展：",
     "Close tab": "关闭标签页",
     "Back": "返回",
-    "Not an unique name": "名称必须唯一",
+    "Not an unique name": "名称不唯一",
     "New Page": "新建页面",
     "New User Widget": "新建用户控件",
     "Page or User Widget with this name already exists": "已存在同名页面或用户控件",
@@ -1601,5 +1601,7 @@
     "Current function phase shift": "电流函数相移",
     "Current function amplitude": "电流函数幅度",
     "Current function offset": "电流函数偏移",
-    "Current function duty cycle": "电流函数占空比"
+    "Current function duty cycle": "电流函数占空比",
+    "Failed to load catalog version ({0})": "加载扩展目录版本失败（{0}）",
+    "Extracting font \"{0}\"...": "正在提取字体“{0}”..."
 }
