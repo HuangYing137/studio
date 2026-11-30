@@ -2069,5 +2069,9 @@
     "Content": "内容",
     "Bitmaps support for your project": "项目位图资源支持",
     "This feature adds support for IEXT definitions into your project": "此功能为项目添加 IEXT 定义支持",
-    "IEXT defs": "IEXT 定义"
+    "IEXT defs": "IEXT 定义",
+    "Failed to change bits per pixel: {0}": "更改每像素位数失败：{0}",
+    "Added {0} font.": "已添加字体“{0}”。",
+    "Adding {0} failed: {1}!": "添加字体“{0}”失败：{1}！",
+    "Adding {0} failed!": "添加字体“{0}”失败！"
 }
