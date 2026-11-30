@@ -1361,5 +1361,7 @@
     "Language ID": "语言 ID",
     "New Language": "新建语言",
     "New Text Resource": "新建文本资源",
-    "Resource ID": "资源 ID"
+    "Resource ID": "资源 ID",
+    "Compare project with previous versions": "比较项目的历史版本",
+    "MOVED": "已移动"
 }
