@@ -2005,5 +2005,17 @@
     "Downloading eez-project examples catalog: {0} of {1}": "正在下载 eez-project 示例项目目录：{0}/{1}",
     "Downloading eez-project examples catalog: {0}": "正在下载 eez-project 示例项目目录：{0}",
     "The latest eez-project examples catalog successfully downloaded.": "已成功下载最新的 eez-project 示例项目目录。",
-    "Failed to download eez-project examples catalog.": "下载 eez-project 示例项目目录失败。"
+    "Failed to download eez-project examples catalog.": "下载 eez-project 示例项目目录失败。",
+    "You are about to install version {0} of the '{1}' extension.": "即将安装扩展“{1}”的 {0} 版本。",
+    "The newer version {0} is already installed.{1}": "已安装更新的版本 {0}。{1}",
+    "The older version {0} is already installed.{1}": "已安装较旧的版本 {0}。{1}",
+    "That version is already installed.{0}": "该版本已安装。{0}",
+    "Extension \"{0}\" uninstalled": "扩展“{0}”已卸载",
+    "Failed to uninstall extension {0}: {1}": "卸载扩展 {0} 失败：{1}",
+    "Extension files": "扩展文件",
+    "This is not a valid extension package file.": "这不是有效的扩展安装包文件。",
+    "Extension \"{0}\" installed": "扩展“{0}”已安装",
+    "Installing extension from {0} ...": "正在从 {0} 安装扩展…",
+    "Extension from {0} has been installed.": "已从 {0} 安装扩展。",
+    "Failed to install extension from {0}: {1}": "从 {0} 安装扩展失败：{1}"
 }
