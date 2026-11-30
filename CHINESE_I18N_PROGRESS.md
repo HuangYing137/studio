@@ -189,8 +189,21 @@
 6. 扩展管理、示例目录、仪器扩展安装和 Flow 运行时通知。
 7. 全项目二次回扫，清理遗漏的错误提示、进度通知、工具提示和动态字符串。
 
+## 第二阶段执行记录（2026-11-30）
+
+当前分支提交：`9c4b7440ab54f36841eed65bd854a58330836627`。
+
+- 中文语言包从 1,385 条增加到 1,548 条，JSON 解析校验通过。
+- `packages/main/menu.ts`：主菜单 70 处翻译调用，包含动态 About/Hide 标签；文件选择器名称、近期文件错误提示一并接入；无遗漏 key。
+- `packages/project-editor/store/scrapbook.tsx`：素材库窗口、创建/打开/删除文件、插入/打开素材、撤销/重做和停靠等 29 处翻译调用；无遗漏 key。
+- `packages/instrument/window/history/scrapbook.tsx`：仪器筛选标签接入翻译。
+- LVGL：`style-catalog.tsx`、`LVGLStylesTreeNavigation.tsx`、`groups.tsx`、`actions-catalog.tsx` 共 87 处翻译调用；样式属性名称、样式导航、分组和部分动作显示名已处理。
+- Notebook：`deleted-notebooks-dialog.tsx`、`export.tsx`、`import.tsx`、`section.tsx` 共 36 处翻译调用；导入导出、管理和删除恢复文案已处理。
+- 上述 11 个源文件逐一核验：统一翻译函数 import 各 1 次，调用涉及的语言包 key 缺失数均为 0。
+- 以上是已完成的第一批，不代表 LVGL 全模块或整个软件汉化完成；尚未进行本地 TypeScript 编译或 Windows 安装验证。
+
 ## 阶段状态
 
 - **第一阶段：完成。** 已完成仓库规模基线、模块分区、主要遗漏区域盘点和第二阶段优先级清单。
-- **第二阶段：待执行。** 上述清单中的英文 UI 尚未全部修复，不能宣称汉化完成。
+- **第二阶段：进行中。** 已完成主菜单、Scrapbook、Notebook 和 LVGL 样式/分组/导航的第一批集中汉化；其余 LVGL 动作说明、控件属性、BB3 字段、运行时通知和扩展管理仍待处理。
 - **第三阶段：未开始。** 当前基准提交没有对应的新 Windows x64 Actions 成功记录，也没有可交付的新 EXE。
