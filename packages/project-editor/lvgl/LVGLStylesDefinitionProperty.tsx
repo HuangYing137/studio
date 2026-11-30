@@ -152,7 +152,7 @@ export const LVGLStylesDefinitionProperty = observer(
 
                             return (
                                 <div
-                                    key={propertiesGroup.groupName}
+                                    key={translateProjectEditorLabel(propertiesGroup.groupName)}
                                     className="EezStudio_LVGLStylesDefinition_GroupContainer"
                                 >
                                     <div
@@ -326,7 +326,7 @@ export const LVGLStylesDefinitionTree = observer(
                               const numModifications =
                                   this.getNumModificationsForPart(part);
 
-                              const partLabel = humanize(part) + " part";
+                              const partLabel = translateProjectEditorLabel(humanize(part) + " part");
 
                               return {
                                   id: part,
@@ -380,8 +380,8 @@ export const LVGLStylesDefinitionTree = observer(
                                                   )}
                                               >
                                                   {numModifications == 0
-                                                      ? state
-                                                      : `${state} (${numModifications})`}
+                                                      ? translateProjectEditorLabel(state)
+                                                      : `${translateProjectEditorLabel(state)} (${numModifications})`}
                                               </span>
                                           ),
                                           children: [],
