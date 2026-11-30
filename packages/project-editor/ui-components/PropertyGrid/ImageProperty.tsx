@@ -74,9 +74,7 @@ export const ImageProperty = observer(
                                             imageValue
                                         )
                                     );
-                                    notification.info(
-                                        "Image copied to clipboard"
-                                    );
+                                    notification.info(t("Image copied to clipboard"));
                                 }}
                                 title={t("Copy image to clipboard")}
                             >
