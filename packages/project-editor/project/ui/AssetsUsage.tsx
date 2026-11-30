@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import { ipcRenderer } from "electron";
 import React from "react";
 import {
@@ -292,7 +293,7 @@ function showUsage(importDirective: ImportDirective) {
 
     showGenericDialog({
         dialogDefinition: {
-            title: "Imported Project Assets Usage",
+            title: t("Imported Project Assets Usage"),
             fields: [
                 {
                     name: "assetsUsage",
@@ -304,7 +305,7 @@ function showUsage(importDirective: ImportDirective) {
         values: {
             assetsUsage: buildAssetsUsage.assetsUsage
         },
-        okButtonText: "Search",
+        okButtonText: t("Search"),
         okEnabled: result => {
             const assetsUsage: IAssetsUsage = result.values.assetsUsage;
             return !!assetsUsage.selectedAsset;
