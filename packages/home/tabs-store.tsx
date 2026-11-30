@@ -870,7 +870,8 @@ export class ProjectEditorTab implements IHomeTab {
                 return path.basename(this.filePath, ".eez-project");
             }
             return (
-                path.basename(this.filePath, ".eez-dashboard") + " dashboard"
+                path.basename(this.filePath, ".eez-dashboard") +
+                    " " + translateProjectEditorLabel("Dashboard")
             );
         }
 
