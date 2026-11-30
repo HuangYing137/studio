@@ -1,4 +1,5 @@
 import { ipcMain, WebContents } from "electron";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { SerialPort } from "serialport";
 import type { SerialConnectionConstructorParams } from "instrument/connection/interfaces/serial-ports-renderer";
 
@@ -91,7 +92,7 @@ class Connection {
         } catch (err) {
             webContents.send("serialPortError", {
                 connectionId,
-                err: "Invalid port!"
+                err: translateProjectEditorLabel("Invalid port!")
             });
             return;
         }
