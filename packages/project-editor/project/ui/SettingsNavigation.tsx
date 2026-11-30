@@ -75,7 +75,7 @@ const ProjectFeature = observer(
 
         onRemove = () => {
             confirm(
-                "Are you sure you want to remove this feature?",
+                translateProjectEditorLabel("Are you sure you want to remove this feature?"),
                 undefined,
                 () => {
                     if (this.context.project) {
