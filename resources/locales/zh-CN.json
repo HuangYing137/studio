@@ -1998,5 +1998,12 @@
     "Use static text": "使用静态文本",
     "Create the screen (\"Screens lifetime support\" should be enabled in Settings - Build)\"": "创建屏幕（需在“设置 - 构建”中启用“屏幕生命周期支持”）",
     "Delete the screen (\"Screens lifetime support\" should be enabled in Settings - Build)\"": "删除屏幕（需在“设置 - 构建”中启用“屏幕生命周期支持”）",
-    "Check if screen is created (\"Screens lifetime support\" should be enabled in Settings - Build)\"": "检查屏幕是否已创建（需在“设置 - 构建”中启用“屏幕生命周期支持”）"
+    "Check if screen is created (\"Screens lifetime support\" should be enabled in Settings - Build)\"": "检查屏幕是否已创建（需在“设置 - 构建”中启用“屏幕生命周期支持”）",
+    "Failed to load eez-project examples catalog ({0})": "加载 eez-project 示例项目目录失败（{0}）",
+    "Failed to download eez-project examples catalog version": "下载 eez-project 示例项目目录版本失败",
+    "Downloading eez-project examples catalog ...": "正在下载 eez-project 示例项目目录…",
+    "Downloading eez-project examples catalog: {0} of {1}": "正在下载 eez-project 示例项目目录：{0}/{1}",
+    "Downloading eez-project examples catalog: {0}": "正在下载 eez-project 示例项目目录：{0}",
+    "The latest eez-project examples catalog successfully downloaded.": "已成功下载最新的 eez-project 示例项目目录。",
+    "Failed to download eez-project examples catalog.": "下载 eez-project 示例项目目录失败。"
 }
