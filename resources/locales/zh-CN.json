@@ -2036,5 +2036,8 @@
     "Change pivot point (default is center)": "更改枢轴点（默认为中心）",
     "Pivot X": "枢轴点 X",
     "Pivot Y": "枢轴点 Y",
-    "Rotation": "旋转"
+    "Rotation": "旋转",
+    "Invert Y": "反转 Y 轴",
+    "Needle length": "指针长度",
+    "Buttons": "按钮"
 }
