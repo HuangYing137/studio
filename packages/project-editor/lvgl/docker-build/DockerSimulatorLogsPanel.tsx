@@ -74,13 +74,13 @@ export const DockerSimulatorLogsPanel = observer(
                                     />
                                     <TextAction
                                         icon="material:delete"
-                                        title=translateProjectEditorLabel("Clean Build (remove build cache and rebuild)")
+                                        title={translateProjectEditorLabel("Clean Build (remove build cache and rebuild)")}
                                         text={translateProjectEditorLabel("Clean Build")}
                                         onClick={this.handleCleanBuild}
                                     />
                                     <TextAction
                                         icon="material:delete_sweep"
-                                        title=translateProjectEditorLabel("Clean All (remove Docker volume and rebuild from scratch)")
+                                        title={translateProjectEditorLabel("Clean All (remove Docker volume and rebuild from scratch)")}
                                         text={translateProjectEditorLabel("Clean All")}
                                         onClick={this.handleCleanAll}
                                     />
