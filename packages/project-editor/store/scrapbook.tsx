@@ -796,7 +796,7 @@ const Items = observer(
                         <div>Items</div>
                         <div>
                             <IconAction
-                                title=translateProjectEditorLabel("Create a New Scrapbook Item from the Clipboard")
+                                title={translateProjectEditorLabel("Create a New Scrapbook Item from the Clipboard")}
                                 icon="material:content_paste"
                                 iconSize={22}
                                 onClick={async () => {
@@ -822,7 +822,7 @@ const Items = observer(
                                         );
                                     }
                                 }}
-                                title=translateProjectEditorLabel("Delete this item")
+                                title={translateProjectEditorLabel("Delete this item")}
                                 enabled={model.store.selectedItem != undefined}
                             />
                         </div>
@@ -952,7 +952,7 @@ const ItemDetails = observer(
                         </div>
                         <div>
                             <IconAction
-                                title=translateProjectEditorLabel("Paste Clipboard Content into Select Scrapbook Item")
+                                title={translateProjectEditorLabel("Paste Clipboard Content into Select Scrapbook Item")}
                                 icon="material:content_paste"
                                 iconSize={22}
                                 onClick={async () => {
@@ -1169,14 +1169,14 @@ export const ScrapbookManagerDialog = observer(
                                         ))}
                                 </select>
                                 <IconAction
-                                    title=translateProjectEditorLabel("Create a New Scrapbook File")
+                                    title={translateProjectEditorLabel("Create a New Scrapbook File")}
                                     icon="material:add"
                                     onClick={() =>
                                         model.createNewScrapbookFile()
                                     }
                                 />
                                 <IconAction
-                                    title=translateProjectEditorLabel("Open Scrapbook File")
+                                    title={translateProjectEditorLabel("Open Scrapbook File")}
                                     icon={HOME_TAB_OPEN_ICON}
                                     onClick={() => model.selectScrapbookFile()}
                                 />
@@ -1187,7 +1187,7 @@ export const ScrapbookManagerDialog = observer(
                                             model.selectedFile
                                         )
                                     }
-                                    title=translateProjectEditorLabel("Delete Scrapbook File")
+                                    title={translateProjectEditorLabel("Delete Scrapbook File")}
                                     enabled={
                                         model.selectedFile !=
                                         DEFAULT_SCRAPBOOK_FILE_PATH
@@ -1201,12 +1201,12 @@ export const ScrapbookManagerDialog = observer(
                                             model.selectedFile
                                         )
                                     }
-                                    title=translateProjectEditorLabel("Show Scrapbook File in File Explorer")
+                                    title={translateProjectEditorLabel("Show Scrapbook File in File Explorer")}
                                 />
                             </div>
                             <div className="btn-group" role="group">
                                 <IconAction
-                                    title=translateProjectEditorLabel("Undo")
+                                    title={translateProjectEditorLabel("Undo")}
                                     icon="material:undo"
                                     onClick={() =>
                                         model.store.undoManager.undo()
@@ -1214,7 +1214,7 @@ export const ScrapbookManagerDialog = observer(
                                     enabled={model.store.undoManager.canUndo}
                                 />
                                 <IconAction
-                                    title=translateProjectEditorLabel("Redo")
+                                    title={translateProjectEditorLabel("Redo")}
                                     icon="material:redo"
                                     onClick={() =>
                                         model.store.undoManager.redo()
@@ -1226,7 +1226,7 @@ export const ScrapbookManagerDialog = observer(
                         <div>
                             <div className="btn-group" role="group">
                                 <IconAction
-                                    title=translateProjectEditorLabel("Undock into Separate Window")
+                                    title={translateProjectEditorLabel("Undock into Separate Window")}
                                     icon={
                                         <svg viewBox="0 0 24 24">
                                             <path d="M16 7H4c-1.103 0-2 .897-2 2v10c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2V9c0-1.103-.897-2-2-2M4 19v-8h12V9l.002 10z" />
@@ -1239,7 +1239,7 @@ export const ScrapbookManagerDialog = observer(
                                     selected={model.dockOption == "float"}
                                 />
                                 <IconAction
-                                    title=translateProjectEditorLabel("Dock to the Side")
+                                    title={translateProjectEditorLabel("Dock to the Side")}
                                     icon={
                                         <svg viewBox="0 0 24 24">
                                             <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z" />
@@ -1252,7 +1252,7 @@ export const ScrapbookManagerDialog = observer(
                                 />
                             </div>
                             <IconAction
-                                title=translateProjectEditorLabel("Close")
+                                title={translateProjectEditorLabel("Close")}
                                 icon="material:close"
                                 onClick={action(
                                     () => (model.isVisible = false)
