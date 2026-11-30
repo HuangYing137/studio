@@ -803,7 +803,7 @@ export async function convertToCsv(waveform: Waveform) {
 
     let csv = "";
 
-    let progressToastId = notification.info("Exporting to CSV ...", {
+    let progressToastId = notification.info(translateProjectEditorLabel("Exporting to CSV ..."), {
         autoClose: false,
         closeButton: false,
         closeOnClick: false,

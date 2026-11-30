@@ -442,7 +442,7 @@ export const ConnectionProperties = observer(
                                 title={translateProjectEditorLabel("Refresh list of available serial ports")}
                                 onClick={this.onRefreshSerialPortPaths}
                             >
-                                Refresh
+                                {translateProjectEditorLabel("Refresh")}
                             </button>
                         }
                     >
@@ -525,7 +525,7 @@ export const ConnectionProperties = observer(
                                 title={translateProjectEditorLabel("Refresh list of available USB devices")}
                                 onClick={this.onRefreshUsbDevices}
                             >
-                                Refresh
+                                {translateProjectEditorLabel("Refresh")}
                             </button>
                         }
                     >
@@ -592,7 +592,7 @@ export const ConnectionProperties = observer(
                                           title={translateProjectEditorLabel("Refresh list of available VISA resources")}
                                           onClick={this.onRefreshVisaResources}
                                       >
-                                          Refresh
+                                          {translateProjectEditorLabel("Refresh")}
                                       </button>
                                   </>
                               }
