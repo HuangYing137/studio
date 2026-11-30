@@ -124,8 +124,8 @@ export const NativeActionImplementationInfoPropertyUI = observer(
                         <div className="EezStudio_PropertyGrid_TipBox_DescriptionText">
                             {t(
                                 this.hasFlowSupport
-                                    ? "For native user action implementation"
-                                    : "For user action implementation"
+                                    ? t("For native user action implementation")
+                                    : t("For user action implementation")
                             )}
                         </div>
                         <div className="EezStudio_PropertyGrid_TipBox_Toolbar">
@@ -425,7 +425,7 @@ const feature: ProjectEditorFeature = {
             messages.push(
                 new Message(
                     MessageType.ERROR,
-                    "Max. 32000 actions are supported",
+                    t("Max. 32000 actions are supported"),
                     object
                 )
             );
