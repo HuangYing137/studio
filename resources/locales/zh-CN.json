@@ -1265,5 +1265,10 @@
     "Color inverse": "反色",
     "Add missing shortcuts": "添加缺失的快捷操作",
     "Unknown history item: {0}": "未知历史记录：{0}",
-    "Add DLOG chart": "添加 DLOG 图表"
+    "Add DLOG chart": "添加 DLOG 图表",
+    "Expected the number of decimal digits": "预期的数据长度位数无效",
+    "Expected the number of data bytes to follow": "预期后续数据字节数无效",
+    "Shortcut is running!": "快捷操作正在运行！",
+    "Not connected to the instrument.": "尚未连接到仪器。",
+    "Do you want to execute \"{0}\" shortcut?": "确定要执行“{0}”快捷操作吗？"
 }
