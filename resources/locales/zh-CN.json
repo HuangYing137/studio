@@ -980,5 +980,14 @@
     "Instrument list saved as \"{0}\"": "仪器列表已保存为“{0}”",
     "List \"{0}\" sent to instrument": "列表“{0}”已发送至仪器",
     "Open List in Editor": "在编辑器中打开列表",
-    "Save List": "保存列表"
+    "Save List": "保存列表",
+    "CSV Files": "CSV 文件",
+    "JSON Files": "JSON 文件",
+    "Exported to \"{0}\"": "已导出至“{0}”",
+    "Imported from \"{0}\"": "已从“{0}”导入",
+    "Export to JSON file": "导出为 JSON 文件",
+    "Import from JSON file": "从 JSON 文件导入",
+    "Num points:": "数据点数：",
+    "Rate:": "速率：",
+    "points/sec": "点/秒"
 }
