@@ -2048,5 +2048,18 @@
     "Remove Redundant Modifications": "移除冗余修改",
     "Modules": "模块",
     "No. of images": "图像数量",
-    "Repeat count": "重复次数"
+    "Repeat count": "重复次数",
+    "Released image": "释放状态图像",
+    "Pressed image": "按下状态图像",
+    "Disabled image": "禁用状态图像",
+    "Checked released image": "选中且释放状态图像",
+    "Checked pressed image": "选中且按下状态图像",
+    "Checked disabled image": "选中且禁用状态图像",
+    "Close button": "关闭按钮",
+    "Text color": "文本颜色",
+    "Text font": "文本字体",
+    "Text decoration": "文本装饰",
+    "Line spacing": "行间距",
+    "Text opacity": "文本不透明度",
+    "Max lines": "最大行数"
 }
