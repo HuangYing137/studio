@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { observer } from "mobx-react";
 
@@ -111,7 +112,7 @@ const LVGLProperty = observer(
                                   propertyInfo,
                                   {
                                       assignableExpression: false,
-                                      title: "Expression Builder"
+                                      title: translateProjectEditorLabel("Expression Builder")
                                   },
                                   params
                               )
