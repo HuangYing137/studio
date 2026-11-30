@@ -476,7 +476,7 @@ export class ScpiParameter extends EezObject {
             return `${parameter.name}: ${parameter.type
                 .map(type => getLabel(type))
                 .join(", ")} (${
-                parameter.isOptional ? "Optional" : "Mandatory"
+                parameter.isOptional ? t("Optional") : t("Mandatory")
             }${
                 parameter.description
                     ? `, Description=${parameter.description}`
@@ -1425,7 +1425,7 @@ registerClass("Scpi", Scpi);
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-scpi",
     version: "0.1.0",
-    description: "This feature adds SCPI support for your project",
+    description: t("This feature adds SCPI support for your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
     displayName: "SCPI",
