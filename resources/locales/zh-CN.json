@@ -1632,5 +1632,13 @@
     "Changed ({0})": "已更改（{0}）",
     "Don't Save": "不保存",
     "Do you want to save changes?": "是否保存更改？",
-    "Your changes will be lost if you don't save them.": "如果不保存，所做的更改将会丢失。"
+    "Your changes will be lost if you don't save them.": "如果不保存，所做的更改将会丢失。",
+    "Add single character at the end": "在末尾添加单个字符",
+    "Add characters from range": "按范围添加字符",
+    "Add missing characters": "添加缺失字符",
+    "Select Characters": "选择字符",
+    "Added {0} character(s), not found {1} character(s)": "已添加 {0} 个字符，未找到 {1} 个字符",
+    "Added {0} character(s)": "已添加 {0} 个字符",
+    "Adding characters failed: {0}": "添加字符失败：{0}",
+    "Adding characters failed!": "添加字符失败！"
 }
