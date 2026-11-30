@@ -1140,5 +1140,17 @@
     "Instrument Extension (IEXT)": "仪器扩展 (IEXT)",
     "Project": "项目",
     "Failed to import instrument definition": "导入仪器定义失败",
-    "Instrument definition imported": "仪器定义已导入"
+    "Instrument definition imported": "仪器定义已导入",
+    "Newly added": "新添加",
+    "Connected": "已连接",
+    "Not found": "未找到",
+    "Disconnected": "已断开",
+    "Change instrument label": "更改仪器标签",
+    "Change instrument IDN": "更改仪器 IDN",
+    "Change instrument connection settings": "更改仪器连接设置",
+    "Change instrument upload settings": "更改仪器上传设置",
+    "Change instrument auto connect": "更改仪器自动连接设置",
+    "Change instrument command line ending": "更改仪器命令行结束符",
+    "Restore instrument": "恢复仪器",
+    "Change instrument {0} custom property": "更改仪器自定义属性 {0}"
 }

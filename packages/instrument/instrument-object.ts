@@ -54,6 +54,7 @@ import type { IResponseTypeType } from "instrument/scpi";
 
 import { isArray } from "eez-studio-shared/util";
 import { guid } from "eez-studio-shared/guid";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -92,7 +93,7 @@ const UNKNOWN_INSTRUMENT_EXTENSION: IExtension = {
     preInstalled: false,
     extensionType: "iext",
     id: "",
-    name: "Unknown instrument",
+    name: translateProjectEditorLabel("Unknown instrument"),
     version: "no version",
     author: "no author",
     image: "../eez-studio-ui/_images/object-implementation-not-found.svg",
@@ -631,13 +632,13 @@ export class InstrumentObject {
         if (!this.lastConnection) {
             return {
                 color: "#666",
-                label: "Newly added"
+                label: translateProjectEditorLabel("Newly added")
             };
         } else {
             if (this.connection.isConnected) {
                 return {
                     color: "green",
-                    label: "Connected"
+                    label: translateProjectEditorLabel("Connected")
                 };
             } else {
                 if (
@@ -645,14 +646,14 @@ export class InstrumentObject {
                 ) {
                     return {
                         color: "#ccc",
-                        label: "Not found"
+                        label: translateProjectEditorLabel("Not found")
                     };
                 } else if (
                     this.connection.errorCode !== ConnectionErrorCode.NONE
                 ) {
                     return {
                         color: "#ccc",
-                        label: "Disconnected",
+                        label: translateProjectEditorLabel("Disconnected"),
                         error: this.connection.error
                     };
                 } else {
