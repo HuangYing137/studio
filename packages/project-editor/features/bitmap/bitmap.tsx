@@ -91,7 +91,7 @@ const ExportBitmapFilePropertyGridUI = observer(
                     await fs.promises.writeFile(filePath, bin);
                     notification.info(translateProjectEditorLabel("Bitmap file exported."));
                 } catch (error: any) {
-                    notification.error(error.toString());
+                    notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", error.toString()));
                 }
             }
         };
@@ -712,7 +712,7 @@ export async function createBitmap(
 
         return bitmap;
     } catch (err: any) {
-        notification.error(err);
+        notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", String(err)));
         return undefined;
     }
 }
@@ -770,7 +770,7 @@ export async function createBitmapFromFile(
 
         return bitmap;
     } catch (err: any) {
-        notification.error(err.toString());
+        notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
         return undefined;
     }
 }
