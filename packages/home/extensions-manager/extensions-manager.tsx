@@ -558,7 +558,7 @@ function confirmMessage(extension: IExtension) {
         .replace("{1}", extension.displayName || extension.name);
 }
 
-const BUTTON_INSTRUCTIONS = translateProjectEditorLabel("Click 'OK' to replace the installed version.\\nClick 'Cancel' to stop the installation.");
+const BUTTON_INSTRUCTIONS = translateProjectEditorLabel("Click 'OK' to replace the installed version.\nClick 'Cancel' to stop the installation.");
 
 const BUTTONS = [translateProjectEditorLabel("OK"), translateProjectEditorLabel("Cancel")];
 
