@@ -2134,7 +2134,6 @@
     "Press lock": "按压锁定",
     "Event bubble": "事件冒泡",
     "Gesture bubble": "手势冒泡",
-    "Adv hittset": "高级命中测试",
     "Ignore layout": "忽略布局",
     "Overflow visible": "溢出可见",
     "OFF": "关闭",
@@ -2142,5 +2141,11 @@
     "ACTIVE": "活动时显示",
     "AUTO": "自动",
     "Use style": "使用样式",
-    "Event handlers": "事件处理器"
+    "Event handlers": "事件处理器",
+    "Adv hittest": "高级命中测试",
+    "Focus key": "键盘聚焦",
+    "User1": "用户状态 1",
+    "User2": "用户状态 2",
+    "User3": "用户状态 3",
+    "User4": "用户状态 4"
 }
