@@ -123,7 +123,7 @@ export const ComponentGroupRenderer = observer(
                     style={labelTextStyle}
                     title={translateProjectEditorLabel(group.description || "Group")}
                 >
-                    {group.description || "Group"}
+                    {translateProjectEditorLabel(group.description || "Group")}
                 </div>
             </div>
         );
