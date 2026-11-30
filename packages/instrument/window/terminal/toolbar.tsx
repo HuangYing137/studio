@@ -3,6 +3,7 @@ import { computed, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
 import { capitalize } from "eez-studio-shared/string";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { ButtonAction } from "eez-studio-ui/action";
 
@@ -175,7 +176,7 @@ export const ShortcutsToolbar = observer(
                                 this.props.appStore.shortcutsStore.addMissingShortcuts();
                             }}
                         >
-                            Add missing shortcuts
+                            {translateProjectEditorLabel("Add missing shortcuts")}
                         </button>
                     )}
                 </div>
