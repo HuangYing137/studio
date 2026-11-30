@@ -279,7 +279,7 @@ export const FileHistoryItemComponent = observer(
                         name: "CSV Files",
                         extensions: ["csv"]
                     },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                 ]
             };
             if (this.props.historyItem.sourceFilePath) {
