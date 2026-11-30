@@ -201,9 +201,7 @@ export class InstrumentAppStore implements IEditor {
                             onClick={() =>
                                 this.instrument.toggleRecordHistory()
                             }
-                        >
-                            Resume History Recording
-                        </button>
+                        >{translateProjectEditorLabel("Resume History Recording")}</button>
                     </div>
                 );
             }

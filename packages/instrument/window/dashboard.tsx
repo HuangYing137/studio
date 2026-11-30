@@ -134,9 +134,7 @@ export class DashboardProject {
             setTimeout(this.close);
 
             body = (
-                <div className="alert alert-primary">
-                    Instrument is not connected
-                </div>
+                <div className="alert alert-primary">{translateProjectEditorLabel("Instrument is not connected")}</div>
             );
         } else if (!this.projectStore) {
             setTimeout(this.loadProject);
@@ -159,9 +157,7 @@ export class DashboardProject {
                             {translateProjectEditorLabel("Start error: {0}").replace("{0}", this.runtime.error)}
                         </div>
                     )}
-                    <button className="btn btn-primary" onClick={this.reload}>
-                        Start
-                    </button>
+                    <button className="btn btn-primary" onClick={this.reload}>{translateProjectEditorLabel("Start")}</button>
                 </div>
             );
         } else if (this.projectStore.runtime.error) {
@@ -174,9 +170,7 @@ export class DashboardProject {
                         <button
                             className="btn btn-primary"
                             onClick={this.reload}
-                        >
-                            Reload
-                        </button>
+                        >{translateProjectEditorLabel("Reload")}</button>
                     </div>
                 </div>
             );
