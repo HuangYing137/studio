@@ -626,8 +626,8 @@ const MissingExtensions = observer(
                     <div className="EezStudio_ProjectEditor_MissingExtensions_Title">
                         <h6>
                             {this.context.project.missingExtensions.length > 1
-                                ? "Install missing extensions"
-                                : "Install missing extension"}
+                                ? t("Install missing extensions")
+                                : t("Install missing extension")}
                             :
                         </h6>
                     </div>
