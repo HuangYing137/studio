@@ -2,8 +2,8 @@
 
 > 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 本轮最新分支提交：`32b189e2596d0548d8703ee2fc5886437e92b8a4`；最新语言资源提交：`1470803387ce13485aef0715d57c8349b31132c4`  
-> 语言资源：`resources/locales/zh-CN.json`，2,063 个 key  
+> 本轮最新代码提交：`e655465593f5978ecdba136d57143546a601aa5d`；最新语言资源提交：`540eb178ebfba9d73bf3c0ef1b9d78ce00491762`  
+> 语言资源：`resources/locales/zh-CN.json`，2,071 个 key  
 > 日期：2026-11-30
 
 ## 结论
@@ -228,7 +228,7 @@
 ## 阶段状态
 
 - **第一阶段：完成。** 已完成仓库规模基线、模块分区、主要遗漏区域盘点和第二阶段优先级清单。
-- **第二阶段：进行中。** 已完成主菜单、Scrapbook、Notebook、LVGL 动作帮助说明和样式属性说明、BB3 字段、字体编辑器、跨项目粘贴冲突界面、原生确认框及部分工具提示；LVGL 42 个控件定义文件的属性显示名已完成一轮扫描并补齐发现项；其余模块仍需二次回扫。
+- **第二阶段：进行中。** 已完成主菜单、Scrapbook、Notebook、LVGL 动作帮助说明和样式属性说明、BB3 字段、字体编辑器、跨项目粘贴冲突界面、原生确认框及部分工具提示；LVGL 42 个控件定义文件的属性显示名、标签、说明和提示已完成一轮扫描并补齐发现项；其余模块仍需二次回扫。
 - **第三阶段：未开始。** 当前基准提交没有对应的新 Windows x64 Actions 成功记录，也没有可交付的新 EXE。
 
 
@@ -294,3 +294,14 @@
 - BB3 仪器侧 15 个重点 UI/对象文件复核：BB3Instrument、List、FirmwareVersionSection、LatestHistoryItemSection、ListsSection、ListsSectionGlobalActions、ListActions、ListsSectionListItem、ModulesSection、ScriptsSection、ScriptsSectionGlobalActions、SelectScriptVersion、ScriptActions、ScriptsSectionSelectView、ShortcutsSection；翻译调用均无缺失 key。补齐了 `ModulesSection` 标题“Modules”。
 - 扩展管理与运行时复核：扩展管理 37 处调用、扩展目录 9 处、仪器扩展详情 11 处、远程 Flow 运行时 8 处、WASM 运行时 1 处、示例目录 8 处，已检查翻译 key 均存在。项目扩展选择对话框原本使用 `t()`，不是未翻译文件。
 - 本轮未执行本地 TypeScript 编译或 Windows 打包；第二阶段仍需对 LVGL 动作/样式元数据以外的直接 UI 字符串、扩展/运行时剩余路径和全项目其余模块进行最终回扫。
+
+
+## 第二阶段追加记录：LVGL 基础控件标签及字体/位图文件筛选器（2026-11-30）
+
+- `packages/project-editor/lvgl/widgets/Base.tsx`：General、Flags、Style、States 四个属性分组标题，以及 Pixels、Percent、Content 单位/尺寸选项接入翻译；OFF、ACTIVE、AUTO、NONE、TOP、LEFT、BOTTOM、RIGHT、HOR、VER、ALL、START、END、CENTER 等 LVGL 枚举值保持原文。
+- 对 42 个 LVGL widget 定义文件中的 `displayName`、`helpText`、`description`、`title`、`label`、`placeholder` 和 `tooltip` 静态字段再次扫描。发现的缺失用户可见标签已补齐；剩余未翻译候选仅为 LVGL 标志/状态/方向枚举常量，按技术标识符规则保留。
+- `packages/project-editor/features/font/font.tsx`：5 处 Font files 和 6 处 All Files 文件筛选器名称接入既有 `t()` 翻译接口。
+- `packages/project-editor/features/bitmap/bitmap.tsx`：2 处 All Files 文件筛选器名称接入统一翻译函数；Bitmaps 功能说明和功能名称接入翻译。
+- `packages/project-editor/features/extension-definitions/extension-definitions.tsx`：IEXT 定义功能说明和功能名称接入翻译；IEXT/IDN 等技术缩写保持原样。
+- 复核结果：font.tsx 76 处翻译调用、bitmap.tsx 14 处、extension-definitions.tsx 16 处，相关语言 key 缺失均为 0。语言包累计 **2,071 个 key**，JSON 有效；此前占位符审计不匹配为 0。
+- 本轮复核不等于 685 个源码文件全部逐字符串扫描；仍需完成最后一轮按模块的剩余 UI 检查，不能把本轮标为 Windows 构建验收。
