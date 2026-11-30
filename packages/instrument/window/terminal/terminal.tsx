@@ -318,7 +318,7 @@ export class TerminalComponent extends React.Component<{
                             await instrument.connection.send(command);
                         }
                     } catch (err: any) {
-                        notification.error(err.toString());
+                        notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
                     } finally {
                         instrument.connection.release();
                     }
