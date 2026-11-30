@@ -3,6 +3,7 @@ import { observer } from "mobx-react";
 import { dialog, getCurrentWindow } from "@electron/remote";
 
 import { guid } from "eez-studio-shared/guid";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { PropertyEnclosure } from "eez-studio-ui/properties";
 
@@ -48,7 +49,7 @@ export const FileInputProperty = observer(
                     />
                     <button
                         className="btn btn-secondary"
-                        title="Select file"
+                        title={translateProjectEditorLabel("Select file")}
                         onClick={this.onSelectFile}
                     >
                         &hellip;
