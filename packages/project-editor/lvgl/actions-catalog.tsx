@@ -22,28 +22,27 @@ registerAction({
         {
             name: "screen",
             type: "screen",
-            helpText: "The screen to change to"
+            helpText: translateProjectEditorLabel("The screen to change to")
         },
         {
             name: "fadeMode",
             type: `enum:${LV_SCR_LOAD_ANIM_ENUM_NAME}`,
-            helpText:
-                "Selection of animation when moving from the previous page to a new page"
+            helpText: translateProjectEditorLabel("Selection of animation when moving from the previous page to a new page")
         },
         {
             name: "speed",
             type: "integer",
-            helpText: "Animation duration in milliseconds"
+            helpText: translateProjectEditorLabel("Animation duration in milliseconds")
         },
         {
             name: "delay",
             type: "integer",
-            helpText: "Delay in milliseconds before the animation starts."
+            helpText: translateProjectEditorLabel("Delay in milliseconds before the animation starts.")
         },
         {
             name: "useStack",
             type: "boolean",
-            helpText: "Put active screen on the stack."
+            helpText: translateProjectEditorLabel("Put active screen on the stack.")
         }
     ],
     defaults: {
@@ -66,7 +65,7 @@ registerAction({
             )}
         </>
     ),
-    helpText: "Change the screen to the specified screen"
+    helpText: translateProjectEditorLabel("Change the screen to the specified screen")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -79,18 +78,17 @@ registerAction({
         {
             name: "fadeMode",
             type: `enum:${LV_SCR_LOAD_ANIM_ENUM_NAME}`,
-            helpText:
-                "Selection of animation when moving from the previous page to a new page"
+            helpText: translateProjectEditorLabel("Selection of animation when moving from the previous page to a new page")
         },
         {
             name: "speed",
             type: "integer",
-            helpText: "Animation duration in milliseconds"
+            helpText: translateProjectEditorLabel("Animation duration in milliseconds")
         },
         {
             name: "delay",
             type: "integer",
-            helpText: "Delay in milliseconds before the animation starts."
+            helpText: translateProjectEditorLabel("Delay in milliseconds before the animation starts.")
         }
     ],
     defaults: {
@@ -103,7 +101,7 @@ registerAction({
             {fadeMode} <i>{speedLabel}</i>={speed} <i>{delayLabel}</i>={delay}
         </>
     ),
-    helpText: "Change to the previous screen"
+    helpText: translateProjectEditorLabel("Change to the previous screen")
 });
 
 const SCREENS_LIFETIME_SUPPORT_DISABLED_MESSAGE =
@@ -117,7 +115,7 @@ registerAction({
         {
             name: "screen",
             type: "screen",
-            helpText: "The screen to create"
+            helpText: translateProjectEditorLabel("The screen to create")
         }
     ],
     defaults: {},
@@ -137,7 +135,7 @@ registerAction({
         {
             name: "screen",
             type: "screen",
-            helpText: "The screen to delete"
+            helpText: translateProjectEditorLabel("The screen to delete")
         }
     ],
     defaults: {},
@@ -157,13 +155,13 @@ registerAction({
         {
             name: "screen",
             type: "screen",
-            helpText: "The screen"
+            helpText: translateProjectEditorLabel("The screen")
         },
         {
             name: "result",
             type: "boolean",
             isAssignable: true,
-            helpText: "The boolean variable where to store the screen status"
+            helpText: translateProjectEditorLabel("The boolean variable where to store the screen status")
         }
     ],
     defaults: {},
@@ -194,12 +192,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to set the x coordinate"
+            helpText: translateProjectEditorLabel("The object to set the x coordinate")
         },
         {
             name: "x",
             type: "integer",
-            helpText: "The x coordinate to set"
+            helpText: translateProjectEditorLabel("The x coordinate to set")
         }
     ],
     defaults: {},
@@ -208,7 +206,7 @@ registerAction({
             {object} {x}
         </>
     ),
-    helpText: "Set the x coordinate of the object"
+    helpText: translateProjectEditorLabel("Set the x coordinate of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -221,13 +219,13 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to get the x coordinate"
+            helpText: translateProjectEditorLabel("The object to get the x coordinate")
         },
         {
             name: "result",
             type: "integer",
             isAssignable: true,
-            helpText: "The variable to store the x coordinate"
+            helpText: translateProjectEditorLabel("The variable to store the x coordinate")
         }
     ],
     defaults: {},
@@ -238,7 +236,7 @@ registerAction({
             {width}
         </>
     ),
-    helpText: "Get the x coordinate of the object"
+    helpText: translateProjectEditorLabel("Get the x coordinate of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -251,12 +249,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to set the y coordinate"
+            helpText: translateProjectEditorLabel("The object to set the y coordinate")
         },
         {
             name: "y",
             type: "integer",
-            helpText: "The y coordinate to set"
+            helpText: translateProjectEditorLabel("The y coordinate to set")
         }
     ],
     defaults: {},
@@ -265,7 +263,7 @@ registerAction({
             {object} {y}
         </>
     ),
-    helpText: "Set the y coordinate of the object"
+    helpText: translateProjectEditorLabel("Set the y coordinate of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -278,13 +276,13 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to get the y coordinate"
+            helpText: translateProjectEditorLabel("The object to get the y coordinate")
         },
         {
             name: "result",
             type: "integer",
             isAssignable: true,
-            helpText: "The variable to store the y coordinate"
+            helpText: translateProjectEditorLabel("The variable to store the y coordinate")
         }
     ],
     defaults: {},
@@ -295,7 +293,7 @@ registerAction({
             {width}
         </>
     ),
-    helpText: "Get the y coordinate of the object"
+    helpText: translateProjectEditorLabel("Get the y coordinate of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -308,13 +306,13 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to get the x coordinate"
+            helpText: translateProjectEditorLabel("The object to get the x coordinate")
         },
         {
             name: "result",
             type: "integer",
             isAssignable: true,
-            helpText: "The variable to store the x coordinate"
+            helpText: translateProjectEditorLabel("The variable to store the x coordinate")
         }
     ],
     defaults: {},
@@ -325,7 +323,7 @@ registerAction({
             {width}
         </>
     ),
-    helpText: "Get the x coordinate of the object, relative to the display origin"
+    helpText: translateProjectEditorLabel("Get the x coordinate of the object, relative to the display origin")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -338,13 +336,13 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to get the y coordinate"
+            helpText: translateProjectEditorLabel("The object to get the y coordinate")
         },
         {
             name: "result",
             type: "integer",
             isAssignable: true,
-            helpText: "The variable to store the y coordinate"
+            helpText: translateProjectEditorLabel("The variable to store the y coordinate")
         }
     ],
     defaults: {},
@@ -355,7 +353,7 @@ registerAction({
             {width}
         </>
     ),
-    helpText: "Get the y coordinate of the object, relative to the display origin"
+    helpText: translateProjectEditorLabel("Get the y coordinate of the object, relative to the display origin")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -368,12 +366,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to set the width"
+            helpText: translateProjectEditorLabel("The object to set the width")
         },
         {
             name: "width",
             type: "integer",
-            helpText: "The width to set"
+            helpText: translateProjectEditorLabel("The width to set")
         }
     ],
     defaults: {},
@@ -382,7 +380,7 @@ registerAction({
             {object} {width}
         </>
     ),
-    helpText: "Set the width of the object"
+    helpText: translateProjectEditorLabel("Set the width of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -395,13 +393,13 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to get the width"
+            helpText: translateProjectEditorLabel("The object to get the width")
         },
         {
             name: "result",
             type: "integer",
             isAssignable: true,
-            helpText: "The variable to store the width"
+            helpText: translateProjectEditorLabel("The variable to store the width")
         }
     ],
     defaults: {},
@@ -412,7 +410,7 @@ registerAction({
             {width}
         </>
     ),
-    helpText: "Get the width of the object"
+    helpText: translateProjectEditorLabel("Get the width of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -425,12 +423,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to set the height"
+            helpText: translateProjectEditorLabel("The object to set the height")
         },
         {
             name: "height",
             type: "integer",
-            helpText: "The height to set"
+            helpText: translateProjectEditorLabel("The height to set")
         }
     ],
     defaults: {},
@@ -439,7 +437,7 @@ registerAction({
             {object} {height}
         </>
     ),
-    helpText: "Set the height of the object"
+    helpText: translateProjectEditorLabel("Set the height of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -452,13 +450,13 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to get the height"
+            helpText: translateProjectEditorLabel("The object to get the height")
         },
         {
             name: "result",
             type: "integer",
             isAssignable: true,
-            helpText: "The variable to store the height"
+            helpText: translateProjectEditorLabel("The variable to store the height")
         }
     ],
     defaults: {},
@@ -469,7 +467,7 @@ registerAction({
             {width}
         </>
     ),
-    helpText: "Get the height of the object"
+    helpText: translateProjectEditorLabel("Get the height of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -483,27 +481,27 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "Widget"
+            helpText: translateProjectEditorLabel("Widget")
         },
         {
             name: "property",
             type: "style-property",
-            helpText: "The style property to set"
+            helpText: translateProjectEditorLabel("The style property to set")
         },
         {
             name: "value",
             type: "style-value",
-            helpText: "The value to set for the property"
+            helpText: translateProjectEditorLabel("The value to set for the property")
         },
         {
             name: "part",
             type: `enum:${LV_PART_ENUM_NAME}`,
-            helpText: "The part of the object to set the property"
+            helpText: translateProjectEditorLabel("The part of the object to set the property")
         },
         {
             name: "state",
             type: `enum:${LV_STATE_ENUM_NAME}`,
-            helpText: "The state of the object to set the property"
+            helpText: translateProjectEditorLabel("The state of the object to set the property")
         }
     ],
     defaults: {
@@ -515,7 +513,7 @@ registerAction({
             {object} "{property}" {value ?? "?"}{part != "MAIN" ? ` ${part}` : ""}{state != "DEFAULT" ? ` ${state}` : ""}
         </>
     ),
-    helpText: "Set the value of property in a style."
+    helpText: translateProjectEditorLabel("Set the value of property in a style.")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -528,12 +526,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to set the opacity"
+            helpText: translateProjectEditorLabel("The object to set the opacity")
         },
         {
             name: "opacity",
             type: "integer",
-            helpText: "The opacity to set (0-255)"
+            helpText: translateProjectEditorLabel("The opacity to set (0-255)")
         }
     ],
     defaults: {},
@@ -542,7 +540,7 @@ registerAction({
             {object} {opacity}
         </>
     ),
-    helpText: "Set the opacity of the object"
+    helpText: translateProjectEditorLabel("Set the opacity of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -555,13 +553,13 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to get the opacity"
+            helpText: translateProjectEditorLabel("The object to get the opacity")
         },
         {
             name: "result",
             type: "integer",
             isAssignable: true,
-            helpText: "The variable to store the opacity"
+            helpText: translateProjectEditorLabel("The variable to store the opacity")
         }
     ],
     defaults: {},
@@ -572,7 +570,7 @@ registerAction({
             {width}
         </>
     ),
-    helpText: "Get the opacity of the object"
+    helpText: translateProjectEditorLabel("Get the opacity of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -585,12 +583,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to add the style"
+            helpText: translateProjectEditorLabel("The object to add the style")
         },
         {
             name: "style",
             type: "style",
-            helpText: "The style to add"
+            helpText: translateProjectEditorLabel("The style to add")
         }
     ],
     defaults: {},
@@ -599,7 +597,7 @@ registerAction({
             {object} {style}
         </>
     ),
-    helpText: "Add a style to the object"
+    helpText: translateProjectEditorLabel("Add a style to the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -612,12 +610,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to remove the style"
+            helpText: translateProjectEditorLabel("The object to remove the style")
         },
         {
             name: "style",
             type: "style",
-            helpText: "The style to remove"
+            helpText: translateProjectEditorLabel("The style to remove")
         }
     ],
     defaults: {},
@@ -626,7 +624,7 @@ registerAction({
             {object} {style}
         </>
     ),
-    helpText: "Remove a style from the object"
+    helpText: translateProjectEditorLabel("Remove a style from the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -639,12 +637,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to set the hidden flag"
+            helpText: translateProjectEditorLabel("The object to set the hidden flag")
         },
         {
             name: "hidden",
             type: "boolean",
-            helpText: "The hidden flag value"
+            helpText: translateProjectEditorLabel("The hidden flag value")
         }
     ],
     defaults: {
@@ -655,7 +653,7 @@ registerAction({
             {object} {hidden}
         </>
     ),
-    helpText: "Set the hidden flag of the object"
+    helpText: translateProjectEditorLabel("Set the hidden flag of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -668,12 +666,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to add the flag"
+            helpText: translateProjectEditorLabel("The object to add the flag")
         },
         {
             name: "flag",
             type: `enum:${LV_OBJ_FLAG_ENUM_NAME}`,
-            helpText: "The flag to add"
+            helpText: translateProjectEditorLabel("The flag to add")
         }
     ],
     defaults: {
@@ -684,7 +682,7 @@ registerAction({
             {object} {flag}
         </>
     ),
-    helpText: "Add a flag to the object"
+    helpText: translateProjectEditorLabel("Add a flag to the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -697,12 +695,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to clear the flag"
+            helpText: translateProjectEditorLabel("The object to clear the flag")
         },
         {
             name: "flag",
             type: `enum:${LV_OBJ_FLAG_ENUM_NAME}`,
-            helpText: "The flag to clear"
+            helpText: translateProjectEditorLabel("The flag to clear")
         }
     ],
     defaults: {
@@ -713,7 +711,7 @@ registerAction({
             {object} {flag}
         </>
     ),
-    helpText: "Clear a flag from the object"
+    helpText: translateProjectEditorLabel("Clear a flag from the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -726,18 +724,18 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to check the flag"
+            helpText: translateProjectEditorLabel("The object to check the flag")
         },
         {
             name: "flag",
             type: `enum:${LV_OBJ_FLAG_ENUM_NAME}`,
-            helpText: "The flag to check"
+            helpText: translateProjectEditorLabel("The flag to check")
         },
         {
             name: "result",
             type: `boolean`,
             isAssignable: true,
-            helpText: "The variable to store the result"
+            helpText: translateProjectEditorLabel("The variable to store the result")
         }
     ],
     defaults: {
@@ -750,7 +748,7 @@ registerAction({
             {result}
         </>
     ),
-    helpText: "Check if the object has the specified flag"
+    helpText: translateProjectEditorLabel("Check if the object has the specified flag")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -763,12 +761,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to set the checked state"
+            helpText: translateProjectEditorLabel("The object to set the checked state")
         },
         {
             name: "checked",
             type: "boolean",
-            helpText: "The checked state to set"
+            helpText: translateProjectEditorLabel("The checked state to set")
         }
     ],
     defaults: {
@@ -779,7 +777,7 @@ registerAction({
             {object} {checked}
         </>
     ),
-    helpText: "Set the checked state of the object"
+    helpText: translateProjectEditorLabel("Set the checked state of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -792,12 +790,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to set the disabled state"
+            helpText: translateProjectEditorLabel("The object to set the disabled state")
         },
         {
             name: "disabled",
             type: "boolean",
-            helpText: "The disabled state to set"
+            helpText: translateProjectEditorLabel("The disabled state to set")
         }
     ],
     defaults: {
@@ -808,7 +806,7 @@ registerAction({
             {object} {disabled}
         </>
     ),
-    helpText: "Set the disabled state of the object"
+    helpText: translateProjectEditorLabel("Set the disabled state of the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -821,12 +819,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to add the state"
+            helpText: translateProjectEditorLabel("The object to add the state")
         },
         {
             name: "state",
             type: `enum:${LV_STATE_ENUM_NAME}`,
-            helpText: "The state to add"
+            helpText: translateProjectEditorLabel("The state to add")
         }
     ],
     defaults: {
@@ -837,7 +835,7 @@ registerAction({
             {object} {state}
         </>
     ),
-    helpText: "Add a state to the object"
+    helpText: translateProjectEditorLabel("Add a state to the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -850,12 +848,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to clear the state"
+            helpText: translateProjectEditorLabel("The object to clear the state")
         },
         {
             name: "state",
             type: `enum:${LV_STATE_ENUM_NAME}`,
-            helpText: "The state to clear"
+            helpText: translateProjectEditorLabel("The state to clear")
         }
     ],
     defaults: {
@@ -866,7 +864,7 @@ registerAction({
             {object} {state}
         </>
     ),
-    helpText: "Clear a state from the object"
+    helpText: translateProjectEditorLabel("Clear a state from the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -879,18 +877,18 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to check the state"
+            helpText: translateProjectEditorLabel("The object to check the state")
         },
         {
             name: "state",
             type: `enum:${LV_STATE_ENUM_NAME}`,
-            helpText: "The state to check"
+            helpText: translateProjectEditorLabel("The state to check")
         },
         {
             name: "result",
             type: `boolean`,
             isAssignable: true,
-            helpText: "The variable to store the result"
+            helpText: translateProjectEditorLabel("The variable to store the result")
         }
     ],
     defaults: {
@@ -903,7 +901,7 @@ registerAction({
             {result}
         </>
     ),
-    helpText: "Check if the object has the specified state"
+    helpText: translateProjectEditorLabel("Check if the object has the specified state")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -916,12 +914,12 @@ registerAction({
         {
             name: "object",
             type: "widget:Arc",
-            helpText: "The arc to set the value"
+            helpText: translateProjectEditorLabel("The arc to set the value")
         },
         {
             name: "value",
             type: "integer",
-            helpText: "The value to set"
+            helpText: translateProjectEditorLabel("The value to set")
         }
     ],
     defaults: {},
@@ -930,7 +928,7 @@ registerAction({
             {object} {value}
         </>
     ),
-    helpText: "Set the value of the arc"
+    helpText: translateProjectEditorLabel("Set the value of the arc")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -943,17 +941,17 @@ registerAction({
         {
             name: "object",
             type: "widget:Arc",
-            helpText: "The arc object"
+            helpText: translateProjectEditorLabel("The arc object")
         },
         {
             name: "objToRotate",
             type: "widget",
-            helpText: "The object to rotate"
+            helpText: translateProjectEditorLabel("The object to rotate")
         },
         {
             name: "offset",
             type: "integer",
-            helpText: "Consider the radius larger with this value (< 0: for smaller radius)"
+            helpText: translateProjectEditorLabel("Consider the radius larger with this value (< 0: for smaller radius)")
         }
     ],
     defaults: {},
@@ -962,7 +960,7 @@ registerAction({
             {object} {objToRotate} {offset}
         </>
     ),
-    helpText: "Rotate an object to the current position of the arc (knob)"
+    helpText: translateProjectEditorLabel("Rotate an object to the current position of the arc (knob)")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -975,17 +973,17 @@ registerAction({
         {
             name: "object",
             type: "widget:Bar",
-            helpText: "The bar to set the value"
+            helpText: translateProjectEditorLabel("The bar to set the value")
         },
         {
             name: "value",
             type: "integer",
-            helpText: "The value to set (0-100)"
+            helpText: translateProjectEditorLabel("The value to set (0-100)")
         },
         {
             name: "animated",
             type: "boolean",
-            helpText: "Use animation when setting the value"
+            helpText: translateProjectEditorLabel("Use animation when setting the value")
         }
     ],
     defaults: {
@@ -996,7 +994,7 @@ registerAction({
             {object} {value} <i>{animatedLabel}</i>={animated}
         </>
     ),
-    helpText: "Set the value of the bar"
+    helpText: translateProjectEditorLabel("Set the value of the bar")
 });
 
 registerAction({
@@ -1007,19 +1005,17 @@ registerAction({
         {
             name: "object",
             type: "widget:ButtonMatrix",
-            helpText: "The bar to set the value"
+            helpText: translateProjectEditorLabel("The bar to set the value")
         },
         {
             name: "buttonID",
             type: "integer",
-            helpText:
-                "0 based index of the button to modify. (Not counting new lines)"
+            helpText: translateProjectEditorLabel("0 based index of the button to modify. (Not counting new lines)")
         },
         {
             name: "ctrl",
             type: `enum:${LV_BUTTONMATRIX_CTRL_ENUM_NAME}`,
-            helpText:
-                "OR-ed attributes. E.g. `LV_BUTTONMATRIX_CTRL.NO_REPEAT | LV_BUTTONMATRIX_CTRL.CHECKABLE`"
+            helpText: translateProjectEditorLabel("OR-ed attributes. E.g. `LV_BUTTONMATRIX_CTRL.NO_REPEAT | LV_BUTTONMATRIX_CTRL.CHECKABLE`")
         }
     ],
     defaults: {},
@@ -1028,7 +1024,7 @@ registerAction({
             {object} {buttonID} {ctrl}
         </>
     ),
-    helpText: "Set the value of the bar"
+    helpText: translateProjectEditorLabel("Set the value of the bar")
 });
 
 registerAction({
@@ -1039,19 +1035,17 @@ registerAction({
         {
             name: "object",
             type: "widget:ButtonMatrix",
-            helpText: "The bar to set the value"
+            helpText: translateProjectEditorLabel("The bar to set the value")
         },
         {
             name: "buttonID",
             type: "integer",
-            helpText:
-                "0 based index of the button to modify. (Not counting new lines)"
+            helpText: translateProjectEditorLabel("0 based index of the button to modify. (Not counting new lines)")
         },
         {
             name: "ctrl",
             type: `enum:${LV_BUTTONMATRIX_CTRL_ENUM_NAME}`,
-            helpText:
-                "OR-ed attributes. E.g. `LV_BUTTONMATRIX_CTRL.NO_REPEAT | LV_BUTTONMATRIX_CTRL.CHECKABLE`"
+            helpText: translateProjectEditorLabel("OR-ed attributes. E.g. `LV_BUTTONMATRIX_CTRL.NO_REPEAT | LV_BUTTONMATRIX_CTRL.CHECKABLE`")
         }
     ],
     defaults: {},
@@ -1060,7 +1054,7 @@ registerAction({
             {object} {buttonID} {ctrl}
         </>
     ),
-    helpText: "Clear the attributes of a button of the button matrix"
+    helpText: translateProjectEditorLabel("Clear the attributes of a button of the button matrix")
 });
 
 registerAction({
@@ -1071,22 +1065,22 @@ registerAction({
         {
             name: "object",
             type: "widget:Calendar",
-            helpText: "The calendar object"
+            helpText: translateProjectEditorLabel("The calendar object")
         },
         {
             name: "year",
             type: "integer",
-            helpText: "Today's year"
+            helpText: translateProjectEditorLabel("Today's year")
         },
         {
             name: "month",
             type: "integer",
-            helpText: "Today's month [1..12]"
+            helpText: translateProjectEditorLabel("Today's month [1..12]")
         },
         {
             name: "day",
             type: "integer",
-            helpText: "Today's day [1..31]"
+            helpText: translateProjectEditorLabel("Today's day [1..31]")
         }
     ],
     defaults: {},
@@ -1097,7 +1091,7 @@ registerAction({
             </>
         </>
     ),
-    helpText: "Set the today's date"
+    helpText: translateProjectEditorLabel("Set the today's date")
 });
 
 registerAction({
@@ -1108,17 +1102,17 @@ registerAction({
         {
             name: "object",
             type: "widget:Calendar",
-            helpText: "The calendar object"
+            helpText: translateProjectEditorLabel("The calendar object")
         },
         {
             name: "year",
             type: "integer",
-            helpText: "Showed year"
+            helpText: translateProjectEditorLabel("Showed year")
         },
         {
             name: "month",
             type: "integer",
-            helpText: "Showed month [1..12]"
+            helpText: translateProjectEditorLabel("Showed month [1..12]")
         }
     ],
     defaults: {},
@@ -1129,7 +1123,7 @@ registerAction({
             </>
         </>
     ),
-    helpText: "Set the currently showed"
+    helpText: translateProjectEditorLabel("Set the currently showed")
 });
 
 registerAction({
@@ -1140,22 +1134,22 @@ registerAction({
         {
             name: "object",
             type: "widget:Calendar",
-            helpText: "The calendar object"
+            helpText: translateProjectEditorLabel("The calendar object")
         },
         {
             name: "year",
             type: "integer",
-            helpText: "Highlight year"
+            helpText: translateProjectEditorLabel("Highlight year")
         },
         {
             name: "month",
             type: "integer",
-            helpText: "Highlight month [1..12]"
+            helpText: translateProjectEditorLabel("Highlight month [1..12]")
         },
         {
             name: "day",
             type: "integer",
-            helpText: "Hilighy day [1..31]"
+            helpText: translateProjectEditorLabel("Hilighy day [1..31]")
         }
     ],
     defaults: {},
@@ -1166,7 +1160,7 @@ registerAction({
             </>
         </>
     ),
-    helpText: "Set the highlighted date"
+    helpText: translateProjectEditorLabel("Set the highlighted date")
 });
 
 registerAction({
@@ -1177,25 +1171,25 @@ registerAction({
         {
             name: "object",
             type: "widget:Calendar",
-            helpText: "The calendar object"
+            helpText: translateProjectEditorLabel("The calendar object")
         },
         {
             name: "year",
             type: "integer",
             isAssignable: true,
-            helpText: "The integer variable where to store the year"
+            helpText: translateProjectEditorLabel("The integer variable where to store the year")
         },
         {
             name: "month",
             type: "integer",
             isAssignable: true,
-            helpText: "The integer variable where to store the month (1..12)"
+            helpText: translateProjectEditorLabel("The integer variable where to store the month (1..12)")
         },
         {
             name: "day",
             type: "integer",
             isAssignable: true,
-            helpText: "The integer variable where to store the day (1..31)"
+            helpText: translateProjectEditorLabel("The integer variable where to store the day (1..31)")
         }
     ],
     defaults: {},
@@ -1208,7 +1202,7 @@ registerAction({
             </>
         </>
     ),
-    helpText: "Get the currently pressed day"
+    helpText: translateProjectEditorLabel("Get the currently pressed day")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1221,12 +1215,12 @@ registerAction({
         {
             name: "object",
             type: "widget:Dropdown",
-            helpText: "The dropdown to set the selected item"
+            helpText: translateProjectEditorLabel("The dropdown to set the selected item")
         },
         {
             name: "selected",
             type: "integer",
-            helpText: "The index of the selected item"
+            helpText: translateProjectEditorLabel("The index of the selected item")
         }
     ],
     defaults: {},
@@ -1235,7 +1229,7 @@ registerAction({
             {object} {selected}
         </>
     ),
-    helpText: "Set the selected item of the dropdown"
+    helpText: translateProjectEditorLabel("Set the selected item of the dropdown")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1248,12 +1242,12 @@ registerAction({
         {
             name: "object",
             type: "widget:Image",
-            helpText: "The image to set the source"
+            helpText: translateProjectEditorLabel("The image to set the source")
         },
         {
             name: "src",
             type: "image",
-            helpText: "The source image to set given as a string"
+            helpText: translateProjectEditorLabel("The source image to set given as a string")
         }
     ],
     defaults: {},
@@ -1262,7 +1256,7 @@ registerAction({
             {object} {src}
         </>
     ),
-    helpText: "Set the source image of the image"
+    helpText: translateProjectEditorLabel("Set the source image of the image")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1275,13 +1269,12 @@ registerAction({
         {
             name: "object",
             type: "widget:Image",
-            helpText: "The image to set the angle"
+            helpText: translateProjectEditorLabel("The image to set the angle")
         },
         {
             name: "angle",
             type: "integer",
-            helpText:
-                "The angle to set. Angle has 0.1 degree precision, so for 45.8° set 458."
+            helpText: translateProjectEditorLabel("The angle to set. Angle has 0.1 degree precision, so for 45.8° set 458.")
         }
     ],
     defaults: {},
@@ -1290,7 +1283,7 @@ registerAction({
             {object} {angle}
         </>
     ),
-    helpText: "Set the angle of the image"
+    helpText: translateProjectEditorLabel("Set the angle of the image")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1303,13 +1296,12 @@ registerAction({
         {
             name: "object",
             type: "widget:Image",
-            helpText: "The image to set the zoom"
+            helpText: translateProjectEditorLabel("The image to set the zoom")
         },
         {
             name: "zoom",
             type: "integer",
-            helpText:
-                "The zoom to set. Set factor to 256 to disable zooming. A larger value enlarges the images (e.g. 512 double size), a smaller value shrinks it (e.g. 128 half size)."
+            helpText: translateProjectEditorLabel("The zoom to set. Set factor to 256 to disable zooming. A larger value enlarges the images (e.g. 512 double size), a smaller value shrinks it (e.g. 128 half size).")
         }
     ],
     defaults: {},
@@ -1318,7 +1310,7 @@ registerAction({
             {object} {zoom}
         </>
     ),
-    helpText: "Set the zoom of the image"
+    helpText: translateProjectEditorLabel("Set the zoom of the image")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1331,12 +1323,12 @@ registerAction({
         {
             name: "object",
             type: "widget:Keyboard",
-            helpText: "The keyboard to set the textarea"
+            helpText: translateProjectEditorLabel("The keyboard to set the textarea")
         },
         {
             name: "textarea",
             type: "widget:Textarea",
-            helpText: "The textarea to set"
+            helpText: translateProjectEditorLabel("The textarea to set")
         }
     ],
     defaults: {},
@@ -1345,7 +1337,7 @@ registerAction({
             {object} {textarea}
         </>
     ),
-    helpText: "Set the textarea for the keyboard"
+    helpText: translateProjectEditorLabel("Set the textarea for the keyboard")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1358,12 +1350,12 @@ registerAction({
         {
             name: "object",
             type: "widget:Label",
-            helpText: "The label to set the text"
+            helpText: translateProjectEditorLabel("The label to set the text")
         },
         {
             name: "text",
             type: "string",
-            helpText: "The text to set"
+            helpText: translateProjectEditorLabel("The text to set")
         }
     ],
     defaults: {},
@@ -1372,7 +1364,7 @@ registerAction({
             {object} {text}
         </>
     ),
-    helpText: "Set the text of the label"
+    helpText: translateProjectEditorLabel("Set the text of the label")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1386,12 +1378,12 @@ registerAction({
         {
             name: "object",
             type: "widget:QRCode",
-            helpText: "QR code widget"
+            helpText: translateProjectEditorLabel("QR code widget")
         },
         {
             name: "text",
             type: "string",
-            helpText: "The text to display"
+            helpText: translateProjectEditorLabel("The text to display")
         }
     ],
     defaults: {},
@@ -1400,7 +1392,7 @@ registerAction({
             {object} {text}
         </>
     ),
-    helpText: "Set the text of a QR code object"
+    helpText: translateProjectEditorLabel("Set the text of a QR code object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1413,17 +1405,17 @@ registerAction({
         {
             name: "object",
             type: "widget:Roller",
-            helpText: "The roller to set the selected item"
+            helpText: translateProjectEditorLabel("The roller to set the selected item")
         },
         {
             name: "selected",
             type: "integer",
-            helpText: "The index of the selected item"
+            helpText: translateProjectEditorLabel("The index of the selected item")
         },
         {
             name: "animated",
             type: "boolean",
-            helpText: "Use animation when setting the selected item"
+            helpText: translateProjectEditorLabel("Use animation when setting the selected item")
         }
     ],
     defaults: {
@@ -1434,7 +1426,7 @@ registerAction({
             {object} {selected} <i>{animatedLabel}</i>={animated}
         </>
     ),
-    helpText: "Set the selected item of the roller"
+    helpText: translateProjectEditorLabel("Set the selected item of the roller")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1447,17 +1439,17 @@ registerAction({
         {
             name: "object",
             type: "widget:Slider",
-            helpText: "The slider to set the value"
+            helpText: translateProjectEditorLabel("The slider to set the value")
         },
         {
             name: "value",
             type: "integer",
-            helpText: "The value to set"
+            helpText: translateProjectEditorLabel("The value to set")
         },
         {
             name: "animated",
             type: "boolean",
-            helpText: "Use animation when setting the value"
+            helpText: translateProjectEditorLabel("Use animation when setting the value")
         }
     ],
     defaults: {
@@ -1468,7 +1460,7 @@ registerAction({
             {object} {value} <i>{animatedLabel}</i>={animated}
         </>
     ),
-    helpText: "Set the value of the slider"
+    helpText: translateProjectEditorLabel("Set the value of the slider")
 });
 
 registerAction({
@@ -1479,17 +1471,17 @@ registerAction({
         {
             name: "object",
             type: "widget:Slider",
-            helpText: "The slider to set the value"
+            helpText: translateProjectEditorLabel("The slider to set the value")
         },
         {
             name: "valueLeft",
             type: "integer",
-            helpText: "The left value to set"
+            helpText: translateProjectEditorLabel("The left value to set")
         },
         {
             name: "animated",
             type: "boolean",
-            helpText: "Use animation when setting the value"
+            helpText: translateProjectEditorLabel("Use animation when setting the value")
         }
     ],
     defaults: {
@@ -1500,7 +1492,7 @@ registerAction({
             {object} {valueLeft} <i>{animatedLabel}</i>={animated}
         </>
     ),
-    helpText: "Set a new value for the left knob of a slider"
+    helpText: translateProjectEditorLabel("Set a new value for the left knob of a slider")
 });
 
 registerAction({
@@ -1511,17 +1503,17 @@ registerAction({
         {
             name: "object",
             type: "widget:Slider",
-            helpText: "The bar to set the value"
+            helpText: translateProjectEditorLabel("The bar to set the value")
         },
         {
             name: "min",
             type: "integer",
-            helpText: "Minimum value"
+            helpText: translateProjectEditorLabel("Minimum value")
         },
         {
             name: "max",
             type: "integer",
-            helpText: "Maximum value"
+            helpText: translateProjectEditorLabel("Maximum value")
         }
     ],
     defaults: {},
@@ -1530,7 +1522,7 @@ registerAction({
             {object} {min} {max}
         </>
     ),
-    helpText: "Set minimum and the maximum values of a slider"
+    helpText: translateProjectEditorLabel("Set minimum and the maximum values of a slider")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1543,17 +1535,17 @@ registerAction({
         {
             name: "object",
             type: "widget:Tabview",
-            helpText: "The tabview to set the active tab"
+            helpText: translateProjectEditorLabel("The tabview to set the active tab")
         },
         {
             name: "tab",
             type: "integer",
-            helpText: "The index of the tab to activate (0-based)"
+            helpText: translateProjectEditorLabel("The index of the tab to activate (0-based)")
         },
         {
             name: "animated",
             type: "boolean",
-            helpText: "Use animation when switching tabs"
+            helpText: translateProjectEditorLabel("Use animation when switching tabs")
         }
     ],
     defaults: {
@@ -1564,7 +1556,7 @@ registerAction({
             {object} {tab} <i>{animatedLabel}</i>={animated}
         </>
     ),
-    helpText: "Set the active tab of the tabview"
+    helpText: translateProjectEditorLabel("Set the active tab of the tabview")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1577,13 +1569,13 @@ registerAction({
         {
             name: "object",
             type: "widget:Tabview",
-            helpText: "The tabview to get the active tab"
+            helpText: translateProjectEditorLabel("The tabview to get the active tab")
         },
         {
             name: "result",
             type: "integer",
             isAssignable: true,
-            helpText: "The variable to store the active tab index"
+            helpText: translateProjectEditorLabel("The variable to store the active tab index")
         }
     ],
     defaults: {},
@@ -1594,7 +1586,7 @@ registerAction({
             {result}
         </>
     ),
-    helpText: "Get the active tab index of the tabview"
+    helpText: translateProjectEditorLabel("Get the active tab index of the tabview")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1607,12 +1599,12 @@ registerAction({
         {
             name: "object",
             type: "widget",
-            helpText: "The object to focus"
+            helpText: translateProjectEditorLabel("The object to focus")
         }
     ],
     defaults: {},
     label: ([object]) => <>{object}</>,
-    helpText: "Focus the object"
+    helpText: translateProjectEditorLabel("Focus the object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1625,12 +1617,12 @@ registerAction({
         {
             name: "group",
             type: "group",
-            helpText: "The group to focus the next object"
+            helpText: translateProjectEditorLabel("The group to focus the next object")
         }
     ],
     defaults: {},
     label: ([group]) => <>{group}</>,
-    helpText: "Focus the next object in the group"
+    helpText: translateProjectEditorLabel("Focus the next object in the group")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1643,12 +1635,12 @@ registerAction({
         {
             name: "group",
             type: "group",
-            helpText: "The group to focus the previous object"
+            helpText: translateProjectEditorLabel("The group to focus the previous object")
         }
     ],
     defaults: {},
     label: ([group]) => <>{group}</>,
-    helpText: "Focus the previous object in the group"
+    helpText: translateProjectEditorLabel("Focus the previous object in the group")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1661,13 +1653,13 @@ registerAction({
         {
             name: "group",
             type: "group",
-            helpText: "The group to get the focused object"
+            helpText: translateProjectEditorLabel("The group to get the focused object")
         },
         {
             name: "result",
             type: "widget",
             isAssignable: true,
-            helpText: "The variable to store the focused object"
+            helpText: translateProjectEditorLabel("The variable to store the focused object")
         }
     ],
     defaults: {
@@ -1680,7 +1672,7 @@ registerAction({
             {result}
         </>
     ),
-    helpText: "Get the focused object in the group"
+    helpText: translateProjectEditorLabel("Get the focused object in the group")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1693,12 +1685,12 @@ registerAction({
         {
             name: "group",
             type: "group",
-            helpText: "The group to freeze/unfreeze the focus"
+            helpText: translateProjectEditorLabel("The group to freeze/unfreeze the focus")
         },
         {
             name: "enabled",
             type: "boolean",
-            helpText: "true: freeze, false: release freezing (normal mode)"
+            helpText: translateProjectEditorLabel("true: freeze, false: release freezing (normal mode)")
         }
     ],
     defaults: {
@@ -1709,7 +1701,7 @@ registerAction({
             {group} {enabled}
         </>
     ),
-    helpText: "Do not let to change the focus from the current object"
+    helpText: translateProjectEditorLabel("Do not let to change the focus from the current object")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1722,12 +1714,12 @@ registerAction({
         {
             name: "group",
             type: "group",
-            helpText: "The group to set the wrap"
+            helpText: translateProjectEditorLabel("The group to set the wrap")
         },
         {
             name: "enabled",
             type: "boolean",
-            helpText: "true: wrap, false: no wrap"
+            helpText: translateProjectEditorLabel("true: wrap, false: no wrap")
         }
     ],
     defaults: {
@@ -1738,8 +1730,7 @@ registerAction({
             {group} {enabled}
         </>
     ),
-    helpText:
-        "Set whether focus next/prev will allow wrapping from first->last or last->first object."
+    helpText: translateProjectEditorLabel("Set whether focus next/prev will allow wrapping from first->last or last->first object.")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1752,12 +1743,12 @@ registerAction({
         {
             name: "group",
             type: "group",
-            helpText: "The group to set the editing mode"
+            helpText: translateProjectEditorLabel("The group to set the editing mode")
         },
         {
             name: "enabled",
             type: "boolean",
-            helpText: "true: edit mode, false: navigate mode"
+            helpText: translateProjectEditorLabel("true: edit mode, false: navigate mode")
         }
     ],
     defaults: {
@@ -1768,7 +1759,7 @@ registerAction({
             {group} {enabled}
         </>
     ),
-    helpText: "Manually set the current mode (edit or navigate)."
+    helpText: translateProjectEditorLabel("Manually set the current mode (edit or navigate).")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1788,56 +1779,52 @@ const ANIM_PROPERTIES: IActionPropertyDefinition[] = [
     {
         name: "object",
         type: "widget",
-        helpText: "The object to animate"
+        helpText: translateProjectEditorLabel("The object to animate")
     },
     {
         name: "start",
         type: "integer",
-        helpText: "The start value of the animation"
+        helpText: translateProjectEditorLabel("The start value of the animation")
     },
     {
         name: "end",
         type: "integer",
-        helpText: "The end value of the animation"
+        helpText: translateProjectEditorLabel("The end value of the animation")
     },
     {
         name: "delay",
         type: "integer",
-        helpText: "Delay in milliseconds before the animation starts"
+        helpText: translateProjectEditorLabel("Delay in milliseconds before the animation starts")
     },
     {
         name: "time",
         type: "integer",
-        helpText: "Animation duration in milliseconds"
+        helpText: translateProjectEditorLabel("Animation duration in milliseconds")
     },
     {
         name: "relative",
         type: "boolean",
-        helpText:
-            "Determines whether `Start` and `End` values are relative to the current value or are absolute values."
+        helpText: translateProjectEditorLabel("Determines whether `Start` and `End` values are relative to the current value or are absolute values.")
     },
     {
         name: "instant",
         type: "boolean",
-        helpText:
-            "If checked apply the start value immediately, otherwise apply the start value after a delay when the animation really starts"
+        helpText: translateProjectEditorLabel("If checked apply the start value immediately, otherwise apply the start value after a delay when the animation really starts")
     },
     {
         name: "path",
         type: `enum:${LV_ANIM_PATH_ENUM_NAME}`,
-        helpText: "The animation path"
+        helpText: translateProjectEditorLabel("The animation path")
     },
     {
         name: "repeatCount",
         type: "integer",
-        helpText:
-            "How many times to repeat the animation after the first run: 0 = play once, -1 = repeat forever"
+        helpText: translateProjectEditorLabel("How many times to repeat the animation after the first run: 0 = play once, -1 = repeat forever")
     },
     {
         name: "playback",
         type: "boolean",
-        helpText:
-            "If checked the animation plays in reverse when the forward run finishes (ping-pong), using the same duration"
+        helpText: translateProjectEditorLabel("If checked the animation plays in reverse when the forward run finishes (ping-pong), using the same duration")
     }
 ];
 
@@ -1885,7 +1872,7 @@ registerAction({
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
-    helpText: "Animate the x coordinate of the object"
+    helpText: translateProjectEditorLabel("Animate the x coordinate of the object")
 });
 
 registerAction({
@@ -1895,7 +1882,7 @@ registerAction({
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
-    helpText: "Animate the y coordinate of the object"
+    helpText: translateProjectEditorLabel("Animate the y coordinate of the object")
 });
 
 registerAction({
@@ -1905,7 +1892,7 @@ registerAction({
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
-    helpText: "Animate the width of the object"
+    helpText: translateProjectEditorLabel("Animate the width of the object")
 });
 
 registerAction({
@@ -1915,7 +1902,7 @@ registerAction({
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
-    helpText: "Animate the height of the object"
+    helpText: translateProjectEditorLabel("Animate the height of the object")
 });
 
 registerAction({
@@ -1925,7 +1912,7 @@ registerAction({
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
-    helpText: "Animate the opacity of the object"
+    helpText: translateProjectEditorLabel("Animate the opacity of the object")
 });
 
 registerAction({
@@ -1935,7 +1922,7 @@ registerAction({
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
-    helpText: "Animate the zoom of the image"
+    helpText: translateProjectEditorLabel("Animate the zoom of the image")
 });
 
 registerAction({
@@ -1945,5 +1932,5 @@ registerAction({
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
-    helpText: "Animate the angle of the image"
+    helpText: translateProjectEditorLabel("Animate the angle of the image")
 });
