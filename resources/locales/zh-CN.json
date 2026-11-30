@@ -992,5 +992,20 @@
     "points/sec": "点/秒",
     "Parameters": "参数",
     "Result:": "结果：",
-    "Success": "成功"
+    "Success": "成功",
+    "Connects and disconnects ({0})": "连接与断开（{0}）",
+    "SCPI commands, queries and query results ({0})": "SCPI 命令、查询及查询结果（{0}）",
+    "Downloaded files ({0})": "已下载文件（{0}）",
+    "Uploaded files ({0})": "已上传文件（{0}）",
+    "Attached files ({0})": "已附加文件（{0}）",
+    "Charts ({0})": "图表（{0}）",
+    "Lists ({0})": "列表（{0}）",
+    "Notes ({0})": "备注（{0}）",
+    "Launched scripts ({0})": "已运行脚本（{0}）",
+    "Tabulators ({0})": "表格控件（{0}）",
+    "Audio and video ({0})": "音频和视频（{0}）",
+    "Select All": "全选",
+    "Deselect All": "取消全选",
+    "Purge": "彻底删除",
+    "Show in History": "在历史记录中显示"
 }
