@@ -396,10 +396,10 @@ const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-extension-definitions",
     version: "0.1.0",
     description:
-        "This feature adds support for IEXT definitions into your project",
+        translateProjectEditorLabel("This feature adds support for IEXT definitions into your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "IEXT defs",
+    displayName: translateProjectEditorLabel("IEXT defs"),
     mandatory: false,
     key: "extensionDefinitions",
     type: PropertyType.Array,
