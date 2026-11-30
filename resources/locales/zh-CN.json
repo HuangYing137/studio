@@ -1370,5 +1370,14 @@
     "Install missing extensions": "安装缺失的扩展",
     "Install missing extension": "安装缺失的扩展",
     "New User Property": "新建用户属性",
-    "Control pt {0}": "控制点 {0}"
+    "Control pt {0}": "控制点 {0}",
+    "Expression Builder": "表达式构建器",
+    "New Component Input": "新建组件输入",
+    "New Component Output": "新建组件输出",
+    "All event handlers are already defined": "所有事件处理程序均已定义",
+    "New Event Handler": "新建事件处理程序",
+    "Events": "事件",
+    "Resize Widget": "调整控件大小",
+    "Save as Preset": "另存为预设",
+    "User widget name": "用户控件名称"
 }
