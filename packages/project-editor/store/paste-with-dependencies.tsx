@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 import {
     action,
@@ -81,7 +82,7 @@ import {
 ////////////////////////////////////////////////////////////////////////////////
 
 const NOT_COMPATIBLE_WITH_PROJECT_TYPE =
-    "Not compatible with this project type, will be skipped.";
+    translateProjectEditorLabel("Not compatible with this project type, will be skipped.");
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -853,8 +854,8 @@ class PasteWithDependenciesModel {
                 return {
                     kind: "not-compatible",
                     message: hasWidgets
-                        ? "No Page, UserWidget or UserAction selected, will be skipped."
-                        : "No Page or UserWidget selected, will be skipped."
+                        ? translateProjectEditorLabel("No Page, UserWidget or UserAction selected, will be skipped.")
+                        : translateProjectEditorLabel("No Page or UserWidget selected, will be skipped.")
                 };
             }
 
@@ -866,7 +867,7 @@ class PasteWithDependenciesModel {
                 return {
                     kind: "not-compatible",
                     message:
-                        "Can't paste Flow Fragment with the Widgets to the User Action, will be skipped."
+                        translateProjectEditorLabel("Can't paste Flow Fragment with the Widgets to the User Action, will be skipped.")
                 };
             }
 
@@ -881,7 +882,7 @@ class PasteWithDependenciesModel {
             ) {
                 return {
                     kind: "not-compatible",
-                    message: "Destination project has no flow support."
+                    message: translateProjectEditorLabel("Destination project has no flow support.")
                 };
             }
 
@@ -900,7 +901,7 @@ class PasteWithDependenciesModel {
             ) {
                 return {
                     kind: "not-compatible",
-                    message: "Destination project has no flow support."
+                    message: translateProjectEditorLabel("Destination project has no flow support.")
                 };
             }
         }
@@ -1503,21 +1504,21 @@ export const ResolvePasteConflictsDialog = observer(
             return (
                 <Dialog
                     modal={false}
-                    okButtonText="Paste"
+                    okButtonText={translateProjectEditorLabel("Paste")}
                     okEnabled={this.onOkEnabled}
                     onOk={this.onOk}
                     onCancel={this.props.onCancel}
                 >
                     <div className="EezStudio_ResolvePasteConflictsDialog">
                         {posteObjectsWithConflicts.length == 0 ? (
-                            "No conflicts found."
+                            translateProjectEditorLabel("No conflicts found.")
                         ) : (
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Object Type</th>
-                                        <th>Object Name</th>
-                                        <th>Conflict Resolution</th>
+                                        <th>{translateProjectEditorLabel("Object Type")}</th>
+                                        <th>{translateProjectEditorLabel("Object Name")}</th>
+                                        <th>{translateProjectEditorLabel("Conflict Resolution")}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -1542,11 +1543,11 @@ export const ResolvePasteConflictsDialog = observer(
                                                 : classInfo.icon;
 
                                             let objectType = isUserWidget
-                                                ? "User Widget"
+                                                ? translateProjectEditorLabel("User Widget")
                                                 : isFlowFragment
-                                                ? "Flow Fragment"
+                                                ? translateProjectEditorLabel("Flow Fragment")
                                                 : pasteObject.isLocalVariable
-                                                ? "Local Variable"
+                                                ? translateProjectEditorLabel("Local Variable")
                                                 : getClass(object).name;
 
                                             return (
@@ -1608,9 +1609,9 @@ const ConflictResolution = observer(
             const { pasteObject } = this.props;
 
             if (pasteObject.conflict.kind == "doesnt-exists") {
-                return "No conflict - Doesn't exists.";
+                return translateProjectEditorLabel("No conflict - Doesn't exists.");
             } else if (pasteObject.conflict.kind == "exists-same") {
-                return "No conflict - Exists, but same.";
+                return translateProjectEditorLabel("No conflict - Exists, but same.");
             } else if (pasteObject.conflict.kind == "not-compatible") {
                 return pasteObject.conflict.message;
             }
@@ -1626,12 +1627,12 @@ const ConflictResolution = observer(
                                     .value as any)
                         )}
                     >
-                        <option value="rename-source">Rename source</option>
+                        <option value="rename-source">{translateProjectEditorLabel("Rename source")}</option>
                         <option value="rename-destination">
-                            Rename destination
+                            {translateProjectEditorLabel("Rename destination")}
                         </option>
-                        <option value="replace">Replace</option>
-                        <option value="keep">Keep</option>
+                        <option value="replace">{translateProjectEditorLabel("Replace")}</option>
+                        <option value="keep">{translateProjectEditorLabel("Keep")}</option>
                     </select>
                     {(pasteObject.conflictResolution == "rename-source" ||
                         pasteObject.conflictResolution ==
@@ -1645,7 +1646,7 @@ const ConflictResolution = observer(
                                     (pasteObject.conflictResolutionName =
                                         event.target.value)
                             )}
-                            placeholder="Name"
+                            placeholder={translateProjectEditorLabel("Name")}
                         ></input>
                     )}
                     {pasteObject.conflictResolutionError && (
@@ -1812,7 +1813,7 @@ export function showResolvePasteConflictsDialog(
         {
             jsPanel: {
                 id: "resolve-paste-conflicts-dialog",
-                title: "Paste - Resolve Conflicts",
+                title: translateProjectEditorLabel("Paste - Resolve Conflicts"),
                 width: 800,
                 height: 600
             }
