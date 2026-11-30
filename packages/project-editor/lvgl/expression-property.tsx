@@ -221,16 +221,16 @@ export function makeLvglExpressionProperty(
                         }
 
                         return propertyType && propertyType == PropertyType.ThemedColor || props.colorEditorForLiteral
-                            ? "Literal - Color"
+                            ? translateProjectEditorLabel("Literal - Color")
                             : propertyType && propertyType == PropertyType.Enum
-                            ? "Literal - Enumeration"
+                            ? translateProjectEditorLabel("Literal - Enumeration")
                             : expressionType == "boolean"
-                              ? "Literal - Boolean"
+                              ? translateProjectEditorLabel("Literal - Boolean")
                               : expressionType == "integer" ||
                                   expressionType == "float" ||
                                   expressionType == "double"
-                                ? `Literal - ${capitalize(expressionType)}`
-                                : "Literal - String";
+                                ? translateProjectEditorLabel("Literal - {0}").replace("{0}", capitalize(expressionType))
+                                : translateProjectEditorLabel("Literal - String");
                     }
 
 
@@ -258,10 +258,10 @@ export function makeLvglExpressionProperty(
                             .hasFlowSupport
                     ) {
                         if (id == "expression") {
-                            label = "Variable";
+                            label = translateProjectEditorLabel("Variable");
                             icon = EXPRESSION_ICON;
                         } else if (id == "translated-literal") {
-                            label = "Translated Literal";
+                            label = translateProjectEditorLabel("Translated Literal");
                             icon = TRANSLATED_LITERAL_ICON;
                         } else {
                             label = getLiteralLabel();
@@ -270,14 +270,14 @@ export function makeLvglExpressionProperty(
                     } else {
                         if (id == "expression") {
                             if (flowProperty == "assignable") {
-                                label = "Assignable";
+                                label = translateProjectEditorLabel("Assignable");
                                 icon = ASSIGNABLE_ICON;
                             } else {
-                                label = "Expression";
+                                label = translateProjectEditorLabel("Expression");
                                 icon = EXPRESSION_ICON;
                             }
                         } else if (id == "translated-literal") {
-                            label = "Translated Literal";
+                            label = translateProjectEditorLabel("Translated Literal");
                             icon = TRANSLATED_LITERAL_ICON;
                         } else {
                             label = getLiteralLabel();
