@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     observable,
     computed,
@@ -369,7 +370,7 @@ function executeCommand(
     });
 
     appStore.undoManager!.addCommand(
-        "Edit table list",
+        translateProjectEditorLabel("Edit table list"),
         appStore.instrumentListStore!,
         list,
         {
@@ -442,7 +443,7 @@ const TableChartsHeader = observer(
                         oldDescription !== newDescription
                     ) {
                         this.props.appStore.undoManager!.addCommand(
-                            "Edit envelope list",
+                            translateProjectEditorLabel("Edit envelope list"),
                             this.props.appStore.instrumentListStore!,
                             list,
                             {
@@ -466,9 +467,9 @@ const TableChartsHeader = observer(
                 <Header className="EezStudio_ListChartViewHeader">
                     <Toolbar>
                         <ButtonAction
-                            text="Edit Properties"
+                            text={translateProjectEditorLabel("Edit Properties")}
                             className="btn-secondary"
-                            title="Edit properties"
+                            title={translateProjectEditorLabel("Edit properties")}
                             onClick={this.editProperties}
                         />
                         <CommonTools
@@ -703,7 +704,7 @@ export const Table = observer(
                     $(
                         `.EezStudio_TableListEditor_Cell_${index}_${key}`
                     ).focus();
-                    this.props.setError("Invalid value");
+                    this.props.setError(translateProjectEditorLabel("Invalid value"));
                     return;
                 }
 
@@ -713,7 +714,7 @@ export const Table = observer(
                         $(
                             `.EezStudio_TableListEditor_Cell_${index}_${key}`
                         ).focus();
-                        this.props.setError("Invalid value");
+                        this.props.setError(translateProjectEditorLabel("Invalid value"));
                         return;
                     }
                 }
@@ -751,9 +752,9 @@ export const Table = observer(
                     <thead>
                         <tr>
                             <th />
-                            <th>Dwell</th>
-                            <th>Voltage</th>
-                            <th>Current</th>
+                            <th>{translateProjectEditorLabel("Dwell")}</th>
+                            <th>{translateProjectEditorLabel("Voltage")}</th>
+                            <th>{translateProjectEditorLabel("Current")}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1036,49 +1037,49 @@ export const TableDetailsView = observer(
                     <VerticalHeaderWithBody>
                         <ToolbarHeader className="EezStudio_TableListEditorToolbarHeader">
                             <DropdownButtonAction
-                                text="Insert"
-                                title="Insert rows"
+                                text={translateProjectEditorLabel("Insert")}
+                                title={translateProjectEditorLabel("Insert rows")}
                                 className="btn-secondary"
                             >
                                 <DropdownItem
-                                    text="Insert row above"
+                                    text={translateProjectEditorLabel("Insert row above")}
                                     onClick={this.insertRowAbove}
                                     disabled={!this.canInsertRowAbove}
                                 />
                                 <DropdownItem
-                                    text="Insert row below"
+                                    text={translateProjectEditorLabel("Insert row below")}
                                     onClick={this.insertRowBelow}
                                     disabled={!this.canInsertRowBelow}
                                 />
                             </DropdownButtonAction>
                             <DropdownButtonAction
-                                text="Delete"
-                                title="Delete cells"
+                                text={translateProjectEditorLabel("Delete")}
+                                title={translateProjectEditorLabel("Delete cells")}
                                 className="btn-secondary"
                             >
                                 <DropdownItem
-                                    text="Delete row"
+                                    text={translateProjectEditorLabel("Delete row")}
                                     onClick={this.deleteRow}
                                     disabled={!this.canDeleteRow}
                                 />
                                 <DropdownItem
-                                    text="Clear column from cursor down"
+                                    text={translateProjectEditorLabel("Clear column from cursor down")}
                                     onClick={this.clearColumn}
                                     disabled={!this.canClearColumn}
                                 />
                                 <DropdownItem
-                                    text="Delete all from cursor down"
+                                    text={translateProjectEditorLabel("Delete all from cursor down")}
                                     onClick={this.deleteAllFromCursor}
                                     disabled={!this.canDeleteAllFromCursor}
                                 />
                                 <DropdownItem
-                                    text="Delete all"
+                                    text={translateProjectEditorLabel("Delete all")}
                                     onClick={this.deleteAll}
                                 />
                             </DropdownButtonAction>
                             {this.isMaxPointsReached && (
                                 <div className="text-success">
-                                    Max no. of points reached.
+                                    {translateProjectEditorLabel("Max no. of points reached.")}
                                 </div>
                             )}
                             {<div className="text-danger">{this.error}</div>}
