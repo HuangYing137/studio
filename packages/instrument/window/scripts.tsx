@@ -189,7 +189,7 @@ export class ScriptsModel implements IModel {
                                 : [
                                       {
                                           id: "commands",
-                                          label: "Commands"
+                                          label: translateProjectEditorLabel("Commands")
                                       },
                                       {
                                           id: "javascript",
