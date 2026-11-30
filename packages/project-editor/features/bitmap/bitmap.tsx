@@ -187,7 +187,7 @@ export class Bitmap extends EezObject {
             {
                 name: "bpp",
                 displayName: (bitmap: Bitmap) =>
-                    isLVGLProject(bitmap) ? "Color format" : "Bits per pixel",
+                    isLVGLProject(bitmap) ? translateProjectEditorLabel("Color format") : translateProjectEditorLabel("Bits per pixel"),
                 type: PropertyType.Enum,
                 enumItems: (bitmap: Bitmap) =>
                     isLVGLProject(bitmap)
@@ -198,7 +198,7 @@ export class Bitmap extends EezObject {
             },
             {
                 name: "lvglBinaryOutputFormat",
-                displayName: (bitmap: Bitmap) => "Binary output format",
+                displayName: (bitmap: Bitmap) => translateProjectEditorLabel("Binary output format"),
                 type: PropertyType.Enum,
                 enumItems: [
                     { id: 0, label: "RGB332" },
@@ -223,7 +223,7 @@ export class Bitmap extends EezObject {
             },
             {
                 name: "lvglDither",
-                displayName: (bitmap: Bitmap) => "Dither image",
+                displayName: (bitmap: Bitmap) => translateProjectEditorLabel("Dither image"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true,
                 disabled: (bitmap: Bitmap) => {
@@ -271,7 +271,7 @@ export class Bitmap extends EezObject {
             }
         ],
         propertiesPanelLabel: (bitmap: Bitmap) => {
-            return `Bitmap: ${bitmap.name}`;
+            return translateProjectEditorLabel("Bitmap: {0}").replace("{0}", bitmap.name);
         },
         check: (bitmap: Bitmap, messages: IMessage[]) => {
             const projectStore = getProjectStore(bitmap);
@@ -283,7 +283,7 @@ export class Bitmap extends EezObject {
                         messages.push(
                             new Message(
                                 MessageType.ERROR,
-                                `Bitmap image file '${absoluteFilePath}' not found`,
+                                translateProjectEditorLabel("Bitmap image file '{0}' not found").replace("{0}", absoluteFilePath),
                                 getChildOfObject(bitmap, "image")
                             )
                         );
@@ -305,7 +305,7 @@ export class Bitmap extends EezObject {
 
             const result = await showGenericDialog(projectStore, {
                 dialogDefinition: {
-                    title: "New Bitmap",
+                    title: translateProjectEditorLabel("New Bitmap"),
                     fields: [
                         {
                             name: "name",
@@ -330,7 +330,7 @@ export class Bitmap extends EezObject {
                             options: {
                                 filters: [
                                     {
-                                        name: "Image files",
+                                        name: translateProjectEditorLabel("Image files"),
                                         extensions: ["png", "jpg", "jpeg"]
                                     },
                                     { name: "All Files", extensions: ["*"] }

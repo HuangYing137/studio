@@ -1312,5 +1312,12 @@
     "Readme": "说明",
     "User widgets support for your project": "项目用户控件支持",
     "Local variable with this name already exists": "已存在同名的局部变量",
-    "User property with this name already exists": "已存在同名的用户属性"
+    "User property with this name already exists": "已存在同名的用户属性",
+    "Color format": "颜色格式",
+    "Binary output format": "二进制输出格式",
+    "Dither image": "图像抖动",
+    "Bitmap: {0}": "位图：{0}",
+    "Bitmap image file '{0}' not found": "找不到位图图像文件“{0}”",
+    "New Bitmap": "新建位图",
+    "Image files": "图像文件"
 }
