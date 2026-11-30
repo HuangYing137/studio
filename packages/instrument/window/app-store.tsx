@@ -1,5 +1,6 @@
 import { ipcRenderer } from "electron";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     observable,
     action,
@@ -193,8 +194,8 @@ export class InstrumentAppStore implements IEditor {
             ) {
                 notification.warn(
                     <div className="EezStudio_HistoryRecordingPausedNotification">
-                        History recording is paused for this instrument.
-                        Data from this session will not be recorded.
+                        {translateProjectEditorLabel("History recording is paused for this instrument.")}
+                        {translateProjectEditorLabel("Data from this session will not be recorded.")}
                         <button
                             className="btn btn-sm btn-outline-secondary ms-2"
                             onClick={() =>
