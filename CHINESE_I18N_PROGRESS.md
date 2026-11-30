@@ -2,8 +2,8 @@
 
 > 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 本轮源码基准提交：`69142978ba1c97942848acb85f4c4ae256f80025`  
-> 语言资源：`resources/locales/zh-CN.json`，1,954 个 key  
+> 本轮源码基准提交：`e4f48e5b0810eb9942521bf2dc98448d5215620b`  
+> 语言资源：`resources/locales/zh-CN.json`，2,000 个 key  
 > 日期：2026-11-30
 
 ## 结论
@@ -261,5 +261,15 @@
 
 ### 当前阶段状态
 - **第一阶段：完成。**
-- **第二阶段：进行中。** LVGL 动作帮助说明和静态样式属性说明已集中处理；仍需完成 LVGL 控件属性/枚举元数据的剩余候选、BB3 其他字段复查、扩展管理/运行时剩余 UI、原生对话框二次扫描及全项目回扫。
+- **第二阶段：进行中。** LVGL 动作帮助说明、静态样式属性说明和一批控件属性显示名已集中处理；仍需完成其余 LVGL 控件/枚举元数据、BB3 其他字段复查、扩展管理/运行时剩余 UI、原生对话框二次扫描及全项目回扫。
 - **第三阶段：未开始。** 当前没有基于本批源码的 Windows x64 构建成功记录或可交付 EXE。
+
+
+## 第二阶段追加记录：LVGL 控件属性显示名复查（2026-11-30）
+
+- 对 `Base.tsx`、`Scale.tsx`、`Meter.tsx`、`ButtonMatrix.tsx`、`Button.tsx`、`Label.tsx`、`Slider.tsx`、`Checkbox.tsx`、`Dropdown.tsx`、`Textarea.tsx` 共 10 个代表性 LVGL 控件定义文件重新扫描 `displayName`。
+- 发现 66 次缺失显示名出现，去重后 53 个候选；其中 10 个全大写项（`HIDDEN`、`NO_REPEAT`、`DISABLED`、`CHECKABLE`、`CHECKED`、`CLICK_TRIG`、`POPOVER`、`RECOLOR`、`CUSTOM_1`、`CUSTOM_2`）属于 LVGL 标志/技术常量，按约定保留原文。
+- 其余 43 个用户可见属性显示名已补入语言包。由于属性显示名通过 `getObjectPropertyDisplayName()` 的中央机制读取，无需在每个控件定义文件重复接入 helper。
+- 语言包累计 **2,000 个 key**，JSON 解析有效。
+- 对本轮 LVGL 主要目标文件再次检查：动作目录 211 个 helpText 声明全部已接入翻译；样式目录 108 个非空静态 description 已接入翻译，6 个原本空 description 保持空值；两份目录的翻译 key 缺失数均为 0。
+- 本次控件复查覆盖 10 个代表文件，不代表 44 个 LVGL widget 定义文件已经全部完成；其余控件仍需继续扫描。
