@@ -92,7 +92,7 @@ export const TextsTab = observer(
                     ]
                 },
 
-                okButtonText: "Export",
+                okButtonText: t("Export"),
 
                 values: {
                     sourceLanguage:
@@ -161,7 +161,7 @@ export const TextsTab = observer(
                                 }
 
                                 await writeTextFile(filePath, res);
-                                notification.info("File saved!");
+                                notification.info(t("File saved!"));
                             } catch (err: any) {
                                 notification.error(err.toString());
                             }
@@ -208,7 +208,7 @@ export const TextsTab = observer(
 
                 values: {},
 
-                okButtonText: "Import"
+                okButtonText: t("Import")
             })
                 .then(async result => {
                     try {
@@ -384,23 +384,23 @@ export const Statistics = observer(
             return (
                 <div className="EezStudio_TextsStatistics">
                     <LabelWithProgress
-                        label="Progress"
+                        label={t("Progress")}
                         progress={this.progress}
                     />
                     <LabelWithInfo
-                        label="Available languages"
+                        label={t("Available languages")}
                         info={this.context.project.texts.languages.length}
                     />
                     <LabelWithInfo
-                        label="Available text resources"
+                        label={t("Available text resources")}
                         info={this.context.project.texts.resources.length}
                     />
                     <LabelWithInfo
-                        label="Total strings"
+                        label={t("Total strings")}
                         info={this.totalStrings}
                     />
                     <LabelWithInfo
-                        label="No. translations"
+                        label={t("No. translations")}
                         info={this.numTranslated}
                     />
                 </div>
