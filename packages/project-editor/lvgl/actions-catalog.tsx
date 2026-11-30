@@ -120,7 +120,7 @@ registerAction({
     ],
     defaults: {},
     label: ([screen]) => <>{screen}</>,
-    helpText: `Create the screen ("Screens lifetime support" should be enabled in Settings - Build)"`,
+    helpText: translateProjectEditorLabel("Create the screen (\"Screens lifetime support\" should be enabled in Settings - Build)\""),
     disabled: (project: Project) =>
         project.settings.build.screensLifetimeSupport
             ? false
@@ -140,7 +140,7 @@ registerAction({
     ],
     defaults: {},
     label: ([screen]) => <>{screen}</>,
-    helpText: `Delete the screen ("Screens lifetime support" should be enabled in Settings - Build)"`,
+    helpText: translateProjectEditorLabel("Delete the screen (\"Screens lifetime support\" should be enabled in Settings - Build)\""),
     disabled: (project: Project) =>
         project.settings.build.screensLifetimeSupport
             ? false
@@ -174,7 +174,7 @@ registerAction({
             </>
         </>
     ),
-    helpText: `Check if screen is created ("Screens lifetime support" should be enabled in Settings - Build)"`,
+    helpText: translateProjectEditorLabel("Check if screen is created (\"Screens lifetime support\" should be enabled in Settings - Build)\""),
     disabled: (project: Project) =>
         project.settings.build.screensLifetimeSupport
             ? false
