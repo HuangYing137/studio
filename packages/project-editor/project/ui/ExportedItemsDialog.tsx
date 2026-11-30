@@ -576,11 +576,11 @@ const RemoveGapsButton = observer(
             return (
                 <button
                     className="btn btn-sm btn-secondary"
-                    title={`Renumber exported ${groupNames.join(
-                        " and "
-                    )} so IDs are consecutive, starting from ${
-                        idSpace.minId
-                    }. Order by ID is preserved.`}
+                    title={translateProjectEditorLabel(
+                        "Renumber exported {0} so IDs are consecutive, starting from {1}. Order by ID is preserved."
+                    )
+                        .replace("{0}", groupNames.join(" 和 "))
+                        .replace("{1}", idSpace.minId.toString())}
                     disabled={!model.canRemoveGaps(idSpace)}
                     onClick={() => model.removeGaps(idSpace)}
                 >

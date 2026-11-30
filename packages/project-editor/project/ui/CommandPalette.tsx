@@ -1209,11 +1209,9 @@ const CommandPalette = observer(
                         type="text"
                         spellCheck={false}
                         value={state.text}
-                        placeholder={
-                            "Search objects by name, type " +
-                            COMMANDS_PREFIX +
-                            " to search commands"
-                        }
+                        placeholder={translateProjectEditorLabel(
+                            "Search objects by name, type {0} to search commands"
+                        ).replace("{0}", COMMANDS_PREFIX)}
                         onChange={this.onChange}
                         onKeyDown={this.onKeyDown}
                         onBlur={this.props.onBlur}

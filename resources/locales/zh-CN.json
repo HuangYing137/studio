@@ -901,5 +901,8 @@
     "Downloading extensions catalog: {0}": "正在下载扩展目录：{0}",
     "The latest extensions catalog successfully downloaded.": "已成功下载最新扩展目录。",
     "Failed to download extensions catalog.": "下载扩展目录失败。",
-    "Failed to load extensions catalog ({0})": "加载扩展目录失败（{0}）"
+    "Failed to load extensions catalog ({0})": "加载扩展目录失败（{0}）",
+    "Renumber exported {0} so IDs are consecutive, starting from {1}. Order by ID is preserved.": "重新编号已导出的{0}，使 ID 从 {1} 开始连续排列。保留按 ID 排序的顺序。",
+    "Remove Gaps": "移除间隔",
+    "Search objects by name, type {0} to search commands": "{0}按名称、类型搜索对象；输入此前缀可搜索命令"
 }
