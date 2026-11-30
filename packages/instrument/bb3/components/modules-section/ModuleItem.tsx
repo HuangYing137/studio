@@ -48,8 +48,7 @@ const OtherReleases = observer(
                         role="button"
                         aria-expanded="false"
                         aria-controls={`allModuleReleases${module.slotIndex}`}
-                    >
-                        Other versions{" "}
+                    >{translateProjectEditorLabel("Other versions")}{" "}
                         <i className="material-icons chevron-right">
                             chevron_right
                         </i>
@@ -93,8 +92,8 @@ const OtherReleases = observer(
                                                 release.version,
                                                 firmwareVersion
                                             ) > 0
-                                                ? "Upgrade"
-                                                : "Downgrade"}
+                                                ? translateProjectEditorLabel("Upgrade")
+                                                : translateProjectEditorLabel("Downgrade")}
                                         </button>
                                     </td>
                                 </tr>

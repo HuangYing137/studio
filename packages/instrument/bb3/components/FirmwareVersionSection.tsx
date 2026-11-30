@@ -51,8 +51,7 @@ const OtherReleases = observer(
                         role="button"
                         aria-expanded="false"
                         aria-controls="allMasterReleases"
-                    >
-                        Other versions{" "}
+                    >{translateProjectEditorLabel("Other versions")}{" "}
                         <i className="material-icons chevron-right">
                             chevron_right
                         </i>
@@ -95,8 +94,8 @@ const OtherReleases = observer(
                                                 bb3Instrument.mcu
                                                     .firmwareVersion!
                                             ) > 0
-                                                ? "Upgrade"
-                                                : "Downgrade"}
+                                                ? translateProjectEditorLabel("Upgrade")
+                                                : translateProjectEditorLabel("Downgrade")}
                                         </button>
                                     </td>
                                 </tr>
@@ -160,14 +159,14 @@ export const ReleaseInfo = observer(
                             {compareVersions(firmwareVersion, "1.7.1") < 0 && (
                                 <span>
                                     {" "}
-                                    Follow{" "}
+                                    {translateProjectEditorLabel("Follow")}{" "}
                                     <a
                                         href="#"
                                         onClick={() =>
                                             openLink(FIRMWARE_UPGRADE_PAGE)
                                         }
                                     >{translateProjectEditorLabel("this instructions")}</a>{" "}
-                                    how to install it.
+                                    {translateProjectEditorLabel("how to install it.")}
                                 </span>
                             )}
                         </span>
@@ -203,9 +202,7 @@ export const FirmwareVersionSection = observer(
         const isConnected = bb3Instrument.appStore.instrument?.isConnected;
         return (
             <Section
-                title={`Firmware version ${
-                    bb3Instrument.mcu.firmwareVersion || ""
-                }`}
+                title={translateProjectEditorLabel("Firmware version {0}").replace("{0}", bb3Instrument.mcu.firmwareVersion || "")}
                 body={
                     isConnected &&
                     (bb3Instrument.isUploadingMasterFirmware ? (
@@ -224,7 +221,7 @@ export const FirmwareVersionSection = observer(
                             title={translateProjectEditorLabel("Load firmware from the file on the local disk")}
                         >
                             <DropdownItem
-                                text="Load firmware ..."
+                                text={translateProjectEditorLabel("Load firmware ...")}
                                 onClick={
                                     bb3Instrument.upgradeMasterFirmwareWithLocalFile
                                 }
