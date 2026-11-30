@@ -938,10 +938,10 @@ export class FontSource extends EezObject {
                 type: PropertyType.RelativeFile,
                 fileFilters: [
                     {
-                        name: "Font files",
+                        name: t("Font files"),
                         extensions: ["ttf", "otf"]
                     },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: t("All Files"), extensions: ["*"] }
                 ],
                 readOnlyInPropertyGrid: isLVGLProject
             },
@@ -1045,10 +1045,10 @@ export class AdditionalFontSource extends EezObject {
                 type: PropertyType.RelativeFile,
                 fileFilters: [
                     {
-                        name: "Font files",
+                        name: t("Font files"),
                         extensions: ["ttf", "otf", "woff"]
                     },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: t("All Files"), extensions: ["*"] }
                 ],
                 readOnlyInPropertyGrid: true
             },
@@ -1094,11 +1094,11 @@ export class AdditionalFontSource extends EezObject {
                             options: {
                                 filters: [
                                     {
-                                        name: "Font files",
+                                        name: t("Font files"),
                                         extensions: ["ttf", "otf", "woff"]
                                     },
                                     {
-                                        name: "All Files",
+                                        name: t("All Files"),
                                         extensions: ["*"]
                                     }
                                 ]
@@ -1181,7 +1181,7 @@ const ExportFontFilePropertyGridUI = observer(
             const font = this.props.objects[0] as Font;
 
             const result = await dialog.showSaveDialog(getCurrentWindow(), {
-                filters: [{ name: "All Files", extensions: ["*"] }],
+                filters: [{ name: t("All Files"), extensions: ["*"] }],
                 defaultPath: font.source!.filePath
             });
             let filePath = result.filePath;
@@ -2016,7 +2016,7 @@ export class Font extends EezObject {
                                         options: {
                                             filters: [
                                                 {
-                                                    name: "Font files",
+                                                    name: t("Font files"),
                                                     extensions: [
                                                         "ttf",
                                                         "otf",
@@ -2024,7 +2024,7 @@ export class Font extends EezObject {
                                                     ]
                                                 },
                                                 {
-                                                    name: "All Files",
+                                                    name: t("All Files"),
                                                     extensions: ["*"]
                                                 }
                                             ]
@@ -2174,11 +2174,11 @@ export class Font extends EezObject {
                                         options: {
                                             filters: [
                                                 {
-                                                    name: "Font files",
+                                                    name: t("Font files"),
                                                     extensions: ["ttf", "otf"]
                                                 },
                                                 {
-                                                    name: "All Files",
+                                                    name: t("All Files"),
                                                     extensions: ["*"]
                                                 }
                                             ]
