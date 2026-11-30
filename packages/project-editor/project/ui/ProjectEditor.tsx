@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import React from "react";
 import { observer } from "mobx-react";
 import * as FlexLayout from "flexlayout-react";
@@ -449,7 +450,7 @@ const Content = observer(
                     // open context menu
                     popupMenu([
                         {
-                            label: "Keep Tab Open",
+                            label: t("Keep Tab Open"),
                             click: () => {
                                 runInAction(() => (editor.permanent = true));
 
@@ -601,7 +602,7 @@ const MissingExtensions = observer(
         }
 
         installExtension = async (extensionToInstall: IExtension) => {
-            const progressToastId = notification.info("Updating...", {
+            const progressToastId = notification.info(t("Updating..."), {
                 autoClose: false
             });
 
