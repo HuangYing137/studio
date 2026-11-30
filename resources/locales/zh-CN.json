@@ -1368,5 +1368,7 @@
     "Updating...": "正在更新…",
     "Are you sure you want to remove this feature?": "确定要移除此功能吗？",
     "Install missing extensions": "安装缺失的扩展",
-    "Install missing extension": "安装缺失的扩展"
+    "Install missing extension": "安装缺失的扩展",
+    "New User Property": "新建用户属性",
+    "Control pt {0}": "控制点 {0}"
 }
