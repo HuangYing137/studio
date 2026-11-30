@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import type {
     ExtractFontParams,
     FontProperties,
@@ -127,7 +128,7 @@ export class ExtractFont implements IFontExtract {
         let toastId;
         function createToast() {
             toastId = notification.info(
-                `Extracting font "${fontName}"...`,
+                translateProjectEditorLabel('Extracting font "{0}"...').replace("{0}", fontName),
                 { autoClose: false, isLoading: true }
             );
         }
