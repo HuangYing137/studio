@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import {
     makeObservable,
@@ -352,7 +353,7 @@ export class WasmRuntime extends RemoteRuntime {
         if (this.error) {
             if (notifyUser) {
                 notification.error(
-                    `Flow stopped with error: ${this.error.toString()}`
+                    translateProjectEditorLabel("Flow stopped with error: {0}").replace("{0}", this.error.toString())
                 );
             }
         }
