@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { Dialog, showDialog } from "eez-studio-ui/dialog";
 import { PropertyList, RichTextProperty } from "eez-studio-ui/properties";
@@ -27,7 +28,7 @@ class NoteDialog extends React.Component<{
     render() {
         return (
             <Dialog
-                title="Add Note"
+                title={translateProjectEditorLabel("Add Note")}
                 size="large"
                 modal={true}
                 onOk={this.handleSubmit}
