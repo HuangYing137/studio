@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { makeObservable, observable } from "mobx";
 import { observer } from "mobx-react";
@@ -155,7 +156,7 @@ export class UserProperty extends EezObject {
 
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New User Property",
+                    title: translateProjectEditorLabel("New User Property"),
                     fields: [
                         {
                             name: "name",
