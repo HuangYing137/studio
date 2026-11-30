@@ -53,7 +53,7 @@ class ExtensionsCatalog {
                 this.checkNewVersionOfCatalog();
             })
             .catch(error =>
-                notification.error(`Failed to load catalog version (${error})`)
+                notification.error(translateProjectEditorLabel("Failed to load catalog version ({0})").replace("{0}", String(error)))
             );
     }
 
