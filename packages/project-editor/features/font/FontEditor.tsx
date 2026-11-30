@@ -1,4 +1,5 @@
 import { dialog, getCurrentWindow } from "@electron/remote";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import {
     observable,
@@ -171,7 +172,7 @@ export const FontEditor = observer(
                 if (
                     !fileExistsSync(projectStore.getAbsoluteFilePath(filePath))
                 ) {
-                    return "File not found";
+                    return translateProjectEditorLabel("File not found");
                 }
 
                 return null;
@@ -182,24 +183,24 @@ export const FontEditor = observer(
             const addOptionEnumItems = [
                 {
                     id: "append",
-                    label: "Add single character at the end"
+                    label: translateProjectEditorLabel("Add single character at the end")
                 },
                 {
                     id: "range",
-                    label: "Add characters from range"
+                    label: translateProjectEditorLabel("Add characters from range")
                 }
             ];
 
             if (missingEncodings.length > 0) {
                 addOptionEnumItems.push({
                     id: "missing",
-                    label: "Add missing characters"
+                    label: translateProjectEditorLabel("Add missing characters")
                 });
             }
 
             return showGenericDialog(this.context, {
                 dialogDefinition: {
-                    title: "Add Characters",
+                    title: translateProjectEditorLabel("Add Characters"),
                     fields: [
                         {
                             name: "filePath",
@@ -359,13 +360,13 @@ export const FontEditor = observer(
 
                             if (result.values.addOption === "missing") {
                                 notification.info(
-                                    `Added ${added} character(s), not found ${
-                                        missingEncodings.length - added
-                                    } character(s)`
+                                    translateProjectEditorLabel("Added {0} character(s), not found {1} character(s)")
+                                        .replace("{0}", added.toString())
+                                        .replace("{1}", (missingEncodings.length - added).toString())
                                 );
                             } else if (result.values.addOption === "range") {
                                 notification.info(
-                                    `Added ${added} character(s)`
+                                    translateProjectEditorLabel("Added {0} character(s)").replace("{0}", added.toString())
                                 );
                             }
                         })
@@ -381,10 +382,10 @@ export const FontEditor = observer(
 
                             if (errorMessage) {
                                 notification.error(
-                                    `Adding characters failed: ${errorMessage}`
+                                    translateProjectEditorLabel("Adding characters failed: {0}").replace("{0}", errorMessage)
                                 );
                             } else {
-                                notification.error(`Adding characters failed!`);
+                                notification.error(translateProjectEditorLabel("Adding characters failed!"));
                             }
 
                             return false;
@@ -845,7 +846,7 @@ export function browseGlyph(glyph: Glyph) {
         return obj["bpp"] === 1;
     }
 
-    const title = "Select Characters";
+    const title = translateProjectEditorLabel("Select Characters");
 
     const projectStore = getProjectStore(glyph);
 
@@ -856,7 +857,7 @@ export function browseGlyph(glyph: Glyph) {
             fields: [
                 {
                     name: "filePath",
-                    displayName: "Font",
+                    displayName: translateProjectEditorLabel("Font"),
                     type: RelativeFileInput,
                     options: {
                         filters: [
