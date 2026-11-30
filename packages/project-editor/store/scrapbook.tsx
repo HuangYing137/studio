@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { dialog, getCurrentWindow } from "@electron/remote";
 import { shell, ipcRenderer } from "electron";
 import fs from "fs";
@@ -326,7 +327,7 @@ class ScrapbookStore {
                 this.project.items.splice(index, 1);
                 this.selectedItem = selectedItem;
             },
-            description: "Add new item"
+            description: translateProjectEditorLabel("Add new item")
         });
     }
 
@@ -357,7 +358,7 @@ class ScrapbookStore {
                     this.selectedItem = item;
                 }
             },
-            description: "Add new item"
+            description: translateProjectEditorLabel("Add new item")
         });
     }
 
@@ -383,7 +384,7 @@ class ScrapbookStore {
 
                 item.name = oldName;
             },
-            description: "Change name"
+            description: translateProjectEditorLabel("Change name")
         });
     }
 
@@ -409,7 +410,7 @@ class ScrapbookStore {
 
                 item.description = oldDescription;
             },
-            description: "Change description"
+            description: translateProjectEditorLabel("Change description")
         });
     }
 
@@ -435,7 +436,7 @@ class ScrapbookStore {
 
                 item.eezProject = oldnewEezProject;
             },
-            description: "Change eez-project"
+            description: translateProjectEditorLabel("Change eez-project")
         });
     }
 }
@@ -510,7 +511,7 @@ class ScrapbookManagerModel {
                     const result = showDialog(<ScrapbookManagerDialog />, {
                         jsPanel: {
                             id: "scrapbook-manager-dialog",
-                            title: "Scrapbook",
+                            title: translateProjectEditorLabel("Scrapbook"),
                             width: 1280,
                             height: 800,
                             modeless: true,
@@ -565,11 +566,11 @@ class ScrapbookManagerModel {
     async createNewScrapbookFile() {
         const result = await showGenericDialog({
             dialogDefinition: {
-                title: "New Scrapbook File",
+                title: translateProjectEditorLabel("New Scrapbook File"),
                 fields: [
                     {
                         name: "name",
-                        displayName: "Scrabook file name",
+                        displayName: translateProjectEditorLabel("Scrabook file name"),
                         type: "string",
                         validators: [
                             validators.required,
@@ -584,7 +585,7 @@ class ScrapbookManagerModel {
                                             path.parse(filePath).name == value
                                     )
                                 ) {
-                                    return "Scrapbook file with the same name already exists";
+                                    return translateProjectEditorLabel("Scrapbook file with the same name already exists");
                                 }
                                 return null;
                             }
@@ -609,10 +610,10 @@ class ScrapbookManagerModel {
             properties: ["openFile"],
             filters: [
                 {
-                    name: "EEZ Scrapbook files",
+                    name: translateProjectEditorLabel("EEZ Scrapbook files"),
                     extensions: ["eez-scrapbook"]
                 },
-                { name: "All Files", extensions: ["*"] }
+                { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
             ]
         });
         const filePaths = result.filePaths;
@@ -640,7 +641,7 @@ class ScrapbookManagerModel {
     }
 
     deleteScrapbookFile(filePath: string) {
-        confirm("Are you sure?", undefined, () => {
+        confirm(translateProjectEditorLabel("Are you sure?"), undefined, () => {
             this.files = this.files.filter(
                 existingFilePath => existingFilePath != filePath
             );
@@ -795,7 +796,7 @@ const Items = observer(
                         <div>Items</div>
                         <div>
                             <IconAction
-                                title="Create a New Scrapbook Item from the Clipboard"
+                                title=translateProjectEditorLabel("Create a New Scrapbook Item from the Clipboard")
                                 icon="material:content_paste"
                                 iconSize={22}
                                 onClick={async () => {
@@ -821,7 +822,7 @@ const Items = observer(
                                         );
                                     }
                                 }}
-                                title="Delete this item"
+                                title=translateProjectEditorLabel("Delete this item")
                                 enabled={model.store.selectedItem != undefined}
                             />
                         </div>
@@ -930,8 +931,8 @@ const ItemDetails = observer(
                                 }
                             >
                                 {this.isSmallToolbar
-                                    ? "Insert"
-                                    : "Insert into Active Project"}
+                                    ? translateProjectEditorLabel("Insert")
+                                    : translateProjectEditorLabel("Insert into Active Project")}
                             </button>
                             <button
                                 className="btn btn-lg btn-secondary ms-2"
@@ -945,13 +946,13 @@ const ItemDetails = observer(
                                 disabled={model.store.selectedItem == undefined}
                             >
                                 {this.isSmallToolbar
-                                    ? "Open"
-                                    : "Open in Project Editor"}
+                                    ? translateProjectEditorLabel("Open")
+                                    : translateProjectEditorLabel("Open in Project Editor")}
                             </button>
                         </div>
                         <div>
                             <IconAction
-                                title="Paste Clipboard Content into Select Scrapbook Item"
+                                title=translateProjectEditorLabel("Paste Clipboard Content into Select Scrapbook Item")
                                 icon="material:content_paste"
                                 iconSize={22}
                                 onClick={async () => {
@@ -1073,7 +1074,7 @@ const ItemDetails = observer(
                                                         <td>
                                                             <div className="EezStudio_ProjectEditorScrapbook_ItemDetails_Resources_Group_Objects">
                                                                 {group.groupName !=
-                                                                "Flow Fragment"
+                                                                translateProjectEditorLabel("Flow Fragment")
                                                                     ? group.objects.map(
                                                                           objectInfo => (
                                                                               <div
@@ -1168,14 +1169,14 @@ export const ScrapbookManagerDialog = observer(
                                         ))}
                                 </select>
                                 <IconAction
-                                    title="Create a New Scrapbook File"
+                                    title=translateProjectEditorLabel("Create a New Scrapbook File")
                                     icon="material:add"
                                     onClick={() =>
                                         model.createNewScrapbookFile()
                                     }
                                 />
                                 <IconAction
-                                    title="Open Scrapbook File"
+                                    title=translateProjectEditorLabel("Open Scrapbook File")
                                     icon={HOME_TAB_OPEN_ICON}
                                     onClick={() => model.selectScrapbookFile()}
                                 />
@@ -1186,7 +1187,7 @@ export const ScrapbookManagerDialog = observer(
                                             model.selectedFile
                                         )
                                     }
-                                    title="Delete Scrapbook File"
+                                    title=translateProjectEditorLabel("Delete Scrapbook File")
                                     enabled={
                                         model.selectedFile !=
                                         DEFAULT_SCRAPBOOK_FILE_PATH
@@ -1200,12 +1201,12 @@ export const ScrapbookManagerDialog = observer(
                                             model.selectedFile
                                         )
                                     }
-                                    title="Show Scrapbook File in File Explorer"
+                                    title=translateProjectEditorLabel("Show Scrapbook File in File Explorer")
                                 />
                             </div>
                             <div className="btn-group" role="group">
                                 <IconAction
-                                    title="Undo"
+                                    title=translateProjectEditorLabel("Undo")
                                     icon="material:undo"
                                     onClick={() =>
                                         model.store.undoManager.undo()
@@ -1213,7 +1214,7 @@ export const ScrapbookManagerDialog = observer(
                                     enabled={model.store.undoManager.canUndo}
                                 />
                                 <IconAction
-                                    title="Redo"
+                                    title=translateProjectEditorLabel("Redo")
                                     icon="material:redo"
                                     onClick={() =>
                                         model.store.undoManager.redo()
@@ -1225,7 +1226,7 @@ export const ScrapbookManagerDialog = observer(
                         <div>
                             <div className="btn-group" role="group">
                                 <IconAction
-                                    title="Undock into Separate Window"
+                                    title=translateProjectEditorLabel("Undock into Separate Window")
                                     icon={
                                         <svg viewBox="0 0 24 24">
                                             <path d="M16 7H4c-1.103 0-2 .897-2 2v10c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2V9c0-1.103-.897-2-2-2M4 19v-8h12V9l.002 10z" />
@@ -1238,7 +1239,7 @@ export const ScrapbookManagerDialog = observer(
                                     selected={model.dockOption == "float"}
                                 />
                                 <IconAction
-                                    title="Dock to the Side"
+                                    title=translateProjectEditorLabel("Dock to the Side")
                                     icon={
                                         <svg viewBox="0 0 24 24">
                                             <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z" />
@@ -1251,7 +1252,7 @@ export const ScrapbookManagerDialog = observer(
                                 />
                             </div>
                             <IconAction
-                                title="Close"
+                                title=translateProjectEditorLabel("Close")
                                 icon="material:close"
                                 onClick={action(
                                     () => (model.isVisible = false)
