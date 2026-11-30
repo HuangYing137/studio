@@ -1,4 +1,3 @@
-import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { computed, makeObservable, observable, runInAction } from "mobx";
 
