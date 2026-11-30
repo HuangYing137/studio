@@ -328,7 +328,7 @@ const LVGLWidgetFlagsProperty = observer(
                             <Checkbox
                                 key={flagName}
                                 state={state}
-                                label={humanize(flagName)}
+                                label={translateProjectEditorLabel(humanize(flagName))}
                                 onChange={(value: boolean) => {
                                     this.context.undoManager.setCombineCommands(
                                         true
@@ -476,7 +476,7 @@ const LVGLWidgetStatesProperty = observer(
                             <Checkbox
                                 key={stateName}
                                 state={state}
-                                label={humanize(stateName)}
+                                label={translateProjectEditorLabel(humanize(stateName))}
                                 onChange={(value: boolean) => {
                                     this.context.undoManager.setCombineCommands(
                                         true
@@ -757,12 +757,12 @@ export class LVGLWidget extends Widget {
                 hideInPropertyGrid: true
             },
             ...makeLvglExpressionProperty("hiddenFlag", "boolean", "input", ["literal", "expression"], {
-                displayName: "Hidden",
+                displayName: translateProjectEditorLabel("Hidden"),
                 propertyGridGroup: flagsGroup,
                 disabled: (widget: LVGLWidget) => !flagEnabledInWidget(widget, "HIDDEN")
             }),
             ...makeLvglExpressionProperty("clickableFlag", "boolean", "input", ["literal", "expression"], {
-                displayName: "Clickable",
+                displayName: translateProjectEditorLabel("Clickable"),
                 propertyGridGroup: flagsGroup,
                 disabled: (widget: LVGLWidget) => !flagEnabledInWidget(widget, "CLICKABLE")
             }),
@@ -776,7 +776,7 @@ export class LVGLWidget extends Widget {
             },
             {
                 name: "flagScrollbarMode",
-                displayName: "Scrollbar mode",
+                displayName: translateProjectEditorLabel("Scrollbar mode"),
                 type: PropertyType.Enum,
                 enumItems: [
                     {
@@ -801,7 +801,7 @@ export class LVGLWidget extends Widget {
             },
             {
                 name: "flagScrollDirection",
-                displayName: "Scroll direction",
+                displayName: translateProjectEditorLabel("Scroll direction"),
                 type: PropertyType.Enum,
                 enumItems: [
                     {
