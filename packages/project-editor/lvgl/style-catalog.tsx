@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { observer } from "mobx-react";
 import Select from "react-select";
@@ -208,7 +209,7 @@ const height_property_info: LVGLPropertyInfo = {
 
 const min_width_property_info: LVGLPropertyInfo = {
     name: "min_width",
-    displayName: "Min. width",
+    displayName: translateProjectEditorLabel("Min. width"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_MIN_WIDTH,
@@ -223,7 +224,7 @@ const min_width_property_info: LVGLPropertyInfo = {
 
 const max_width_property_info: LVGLPropertyInfo = {
     name: "max_width",
-    displayName: "Max. width",
+    displayName: translateProjectEditorLabel("Max. width"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_MAX_WIDTH,
@@ -238,7 +239,7 @@ const max_width_property_info: LVGLPropertyInfo = {
 
 const min_height_property_info: LVGLPropertyInfo = {
     name: "min_height",
-    displayName: "Min. height",
+    displayName: translateProjectEditorLabel("Min. height"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_MIN_HEIGHT,
@@ -252,7 +253,7 @@ const min_height_property_info: LVGLPropertyInfo = {
 };
 const max_height_property_info: LVGLPropertyInfo = {
     name: "max_height",
-    displayName: "Max. height",
+    displayName: translateProjectEditorLabel("Max. height"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_MAX_HEIGHT,
@@ -266,7 +267,7 @@ const max_height_property_info: LVGLPropertyInfo = {
 };
 const length_property_info: LVGLPropertyInfo = {
     name: "length",
-    displayName: "Length",
+    displayName: translateProjectEditorLabel("Length"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_LENGTH,
@@ -376,7 +377,7 @@ const transform_height_property_info: LVGLPropertyInfo = {
 
 const translate_x_property_info: LVGLPropertyInfo = {
     name: "translate_x",
-    displayName: "Translate X",
+    displayName: translateProjectEditorLabel("Translate X"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSLATE_X,
@@ -391,7 +392,7 @@ const translate_x_property_info: LVGLPropertyInfo = {
 
 const translate_y_property_info: LVGLPropertyInfo = {
     name: "translate_y",
-    displayName: "Translate Y",
+    displayName: translateProjectEditorLabel("Translate Y"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSLATE_Y,
@@ -420,7 +421,7 @@ export const transform_zoom_property_info: LVGLPropertyInfo = {
 
 export const transform_scale_x_property_info: LVGLPropertyInfo = {
     name: "transform_scale_x",
-    displayName: "Transform scale X",
+    displayName: translateProjectEditorLabel("Transform scale X"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSFORM_SCALE_X,
@@ -435,7 +436,7 @@ export const transform_scale_x_property_info: LVGLPropertyInfo = {
 
 export const transform_scale_y_property_info: LVGLPropertyInfo = {
     name: "transform_scale_y",
-    displayName: "Transform scale Y",
+    displayName: translateProjectEditorLabel("Transform scale Y"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSFORM_SCALE_Y,
@@ -478,7 +479,7 @@ export const transform_rotation_property_info: LVGLPropertyInfo = {
 
 const transform_pivot_x_property_info: LVGLPropertyInfo = {
     name: "transform_pivot_x",
-    displayName: "Transform pivot X",
+    displayName: translateProjectEditorLabel("Transform pivot X"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSFORM_PIVOT_X,
@@ -492,7 +493,7 @@ const transform_pivot_x_property_info: LVGLPropertyInfo = {
 };
 const transform_pivot_y_property_info: LVGLPropertyInfo = {
     name: "transform_pivot_y",
-    displayName: "Transform pivot Y",
+    displayName: translateProjectEditorLabel("Transform pivot Y"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSFORM_PIVOT_Y,
@@ -507,7 +508,7 @@ const transform_pivot_y_property_info: LVGLPropertyInfo = {
 
 const transform_skew_x_property_info: LVGLPropertyInfo = {
     name: "transform_skew_x",
-    displayName: "Transform skew X",
+    displayName: translateProjectEditorLabel("Transform skew X"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSFORM_SKEW_X,
@@ -520,7 +521,7 @@ const transform_skew_x_property_info: LVGLPropertyInfo = {
 };
 const transform_skew_y_property_info: LVGLPropertyInfo = {
     name: "transform_skew_y",
-    displayName: "Transform skew Y",
+    displayName: translateProjectEditorLabel("Transform skew Y"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TRANSFORM_SKEW_Y,
@@ -647,7 +648,7 @@ const flex_track_place_property_info = makeEnumPropertyInfo(
 
 const flex_grow_property_info: LVGLPropertyInfo = {
     name: "flex_grow",
-    displayName: "Flex grow",
+    displayName: translateProjectEditorLabel("Flex grow"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_FLEX_GROW,
@@ -794,7 +795,7 @@ function dscArrayIsInt16(projectStore: ProjectStore) {
 
 export const grid_row_dsc_array_property_info: LVGLPropertyInfo = {
     name: "grid_row_dsc_array",
-    displayName: "Grid row descriptor",
+    displayName: translateProjectEditorLabel("Grid row descriptor"),
     type: PropertyType.NumberArrayAsString,
     formText: "Defines the size of grid rows as a comma or space-separated list of values. Options: fixed value in pixels (e.g. 50), FR(x) (e.g. FR(1), FR(2), etc.) or CONTENT.",
     lvglStyleProp: {
@@ -814,7 +815,7 @@ export const grid_row_dsc_array_property_info: LVGLPropertyInfo = {
 
 export const grid_column_dsc_array_property_info: LVGLPropertyInfo = {
     name: "grid_column_dsc_array",
-    displayName: "Grid column descriptor",
+    displayName: translateProjectEditorLabel("Grid column descriptor"),
     type: PropertyType.NumberArrayAsString,
     formText: "Defines the size of grid columns as a comma or space-separated list of values. Options: fixed value in pixels (e.g. 50), FR(x) (e.g. FR(1), FR(2), etc.) or CONTENT. ",
     lvglStyleProp: {
@@ -834,7 +835,7 @@ export const grid_column_dsc_array_property_info: LVGLPropertyInfo = {
 
 export const grid_cell_column_pos_property_info: LVGLPropertyInfo = {
     name: "grid_cell_column_pos",
-    displayName: "Grid cell column pos",
+    displayName: translateProjectEditorLabel("Grid cell column pos"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_GRID_CELL_COLUMN_POS,
@@ -848,7 +849,7 @@ export const grid_cell_column_pos_property_info: LVGLPropertyInfo = {
 
 export const grid_cell_column_span_property_info: LVGLPropertyInfo = {
     name: "grid_cell_column_span",
-    displayName: "Grid cell column span",
+    displayName: translateProjectEditorLabel("Grid cell column span"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_GRID_CELL_COLUMN_SPAN,
@@ -886,7 +887,7 @@ const grid_cell_x_align_property_info: LVGLPropertyInfo = makeEnumPropertyInfo(
 
 export const grid_cell_row_pos_property_info: LVGLPropertyInfo = {
     name: "grid_cell_row_pos",
-    displayName: "Grid cell row pos",
+    displayName: translateProjectEditorLabel("Grid cell row pos"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_GRID_CELL_ROW_POS,
@@ -900,7 +901,7 @@ export const grid_cell_row_pos_property_info: LVGLPropertyInfo = {
 
 export const grid_cell_row_span_property_info: LVGLPropertyInfo = {
     name: "grid_cell_row_span",
-    displayName: "Grid cell row span",
+    displayName: translateProjectEditorLabel("Grid cell row span"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_GRID_CELL_ROW_SPAN,
@@ -942,7 +943,7 @@ const grid_cell_y_align_property_info: LVGLPropertyInfo = makeEnumPropertyInfo(
 
 export const pad_top_property_info: LVGLPropertyInfo = {
     name: "pad_top",
-    displayName: "Pad Top",
+    displayName: translateProjectEditorLabel("Pad Top"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_PAD_TOP,
@@ -956,7 +957,7 @@ export const pad_top_property_info: LVGLPropertyInfo = {
 };
 export const pad_bottom_property_info: LVGLPropertyInfo = {
     name: "pad_bottom",
-    displayName: "Pad Bottom",
+    displayName: translateProjectEditorLabel("Pad Bottom"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_PAD_BOTTOM,
@@ -970,7 +971,7 @@ export const pad_bottom_property_info: LVGLPropertyInfo = {
 };
 export const pad_left_property_info: LVGLPropertyInfo = {
     name: "pad_left",
-    displayName: "Pad Left",
+    displayName: translateProjectEditorLabel("Pad Left"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_PAD_LEFT,
@@ -984,7 +985,7 @@ export const pad_left_property_info: LVGLPropertyInfo = {
 };
 export const pad_right_property_info: LVGLPropertyInfo = {
     name: "pad_right",
-    displayName: "Pad Right",
+    displayName: translateProjectEditorLabel("Pad Right"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_PAD_RIGHT,
@@ -998,7 +999,7 @@ export const pad_right_property_info: LVGLPropertyInfo = {
 };
 const pad_radial_property_info: LVGLPropertyInfo = {
     name: "pad_radial",
-    displayName: "Pad Radial",
+    displayName: translateProjectEditorLabel("Pad Radial"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_PAD_RADIAL,
@@ -1011,7 +1012,7 @@ const pad_radial_property_info: LVGLPropertyInfo = {
 };
 const pad_row_property_info: LVGLPropertyInfo = {
     name: "pad_row",
-    displayName: "Pad Row",
+    displayName: translateProjectEditorLabel("Pad Row"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_PAD_ROW,
@@ -1024,7 +1025,7 @@ const pad_row_property_info: LVGLPropertyInfo = {
 };
 const pad_column_property_info: LVGLPropertyInfo = {
     name: "pad_column",
-    displayName: "Pad Column",
+    displayName: translateProjectEditorLabel("Pad Column"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_PAD_COLUMN,
@@ -1042,7 +1043,7 @@ const pad_column_property_info: LVGLPropertyInfo = {
 //
 const margin_top_property_info: LVGLPropertyInfo = {
     name: "margin_top",
-    displayName: "Margin Top",
+    displayName: translateProjectEditorLabel("Margin Top"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_MARGIN_TOP,
@@ -1056,7 +1057,7 @@ const margin_top_property_info: LVGLPropertyInfo = {
 };
 const margin_bottom_property_info: LVGLPropertyInfo = {
     name: "margin_bottom",
-    displayName: "Margin Bottom",
+    displayName: translateProjectEditorLabel("Margin Bottom"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_MARGIN_BOTTOM,
@@ -1070,7 +1071,7 @@ const margin_bottom_property_info: LVGLPropertyInfo = {
 };
 const margin_left_property_info: LVGLPropertyInfo = {
     name: "margin_left",
-    displayName: "Margin Left",
+    displayName: translateProjectEditorLabel("Margin Left"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_MARGIN_LEFT,
@@ -1084,7 +1085,7 @@ const margin_left_property_info: LVGLPropertyInfo = {
 };
 const margin_right_property_info: LVGLPropertyInfo = {
     name: "margin_right",
-    displayName: "Margin Right",
+    displayName: translateProjectEditorLabel("Margin Right"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_MARGIN_RIGHT,
@@ -1103,7 +1104,7 @@ const margin_right_property_info: LVGLPropertyInfo = {
 
 const bg_color_property_info: LVGLPropertyInfo = {
     name: "bg_color",
-    displayName: "Bg Color",
+    displayName: translateProjectEditorLabel("Bg Color"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_COLOR,
@@ -1116,7 +1117,7 @@ const bg_color_property_info: LVGLPropertyInfo = {
 };
 export const bg_opa_property_info: LVGLPropertyInfo = {
     name: "bg_opa",
-    displayName: "Bg Opacity",
+    displayName: translateProjectEditorLabel("Bg Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_OPA,
@@ -1130,7 +1131,7 @@ export const bg_opa_property_info: LVGLPropertyInfo = {
 };
 const bg_grad_color_property_info: LVGLPropertyInfo = {
     name: "bg_grad_color",
-    displayName: "Bg Grad. color",
+    displayName: translateProjectEditorLabel("Bg Grad. color"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_GRAD_COLOR,
@@ -1163,7 +1164,7 @@ const bg_grad_dir_property_info = makeEnumPropertyInfo(
 );
 const bg_main_stop_property_info: LVGLPropertyInfo = {
     name: "bg_main_stop",
-    displayName: "Bg Main Stop",
+    displayName: translateProjectEditorLabel("Bg Main Stop"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_MAIN_STOP,
@@ -1177,7 +1178,7 @@ const bg_main_stop_property_info: LVGLPropertyInfo = {
 };
 const bg_grad_stop_property_info: LVGLPropertyInfo = {
     name: "bg_grad_stop",
-    displayName: "Bg Gradient Stop",
+    displayName: translateProjectEditorLabel("Bg Gradient Stop"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_GRAD_STOP,
@@ -1247,7 +1248,7 @@ const bg_dither_mode_property_info = makeEnumPropertyInfo(
 );
 const bg_img_src_property_info: LVGLPropertyInfo = {
     name: "bg_img_src",
-    displayName: "Bg Image Source",
+    displayName: translateProjectEditorLabel("Bg Image Source"),
     type: PropertyType.ObjectReference,
     referencedObjectCollectionPath: "bitmaps",
     lvglStyleProp: {
@@ -1262,7 +1263,7 @@ const bg_img_src_property_info: LVGLPropertyInfo = {
 };
 const bg_img_opa_property_info: LVGLPropertyInfo = {
     name: "bg_img_opa",
-    displayName: "Bg Image Opacity",
+    displayName: translateProjectEditorLabel("Bg Image Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_IMG_OPA,
@@ -1276,7 +1277,7 @@ const bg_img_opa_property_info: LVGLPropertyInfo = {
 };
 const bg_img_recolor_property_info: LVGLPropertyInfo = {
     name: "bg_img_recolor",
-    displayName: "Bg Image Recolor",
+    displayName: translateProjectEditorLabel("Bg Image Recolor"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_IMG_RECOLOR,
@@ -1289,7 +1290,7 @@ const bg_img_recolor_property_info: LVGLPropertyInfo = {
 };
 const bg_img_recolor_opa_property_info: LVGLPropertyInfo = {
     name: "bg_img_recolor_opa",
-    displayName: "Bg Image Recolor Opa.",
+    displayName: translateProjectEditorLabel("Bg Image Recolor Opa."),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BG_IMG_RECOLOR_OPA,
@@ -1303,7 +1304,7 @@ const bg_img_recolor_opa_property_info: LVGLPropertyInfo = {
 };
 const bg_img_tiled_property_info: LVGLPropertyInfo = {
     name: "bg_img_tiled",
-    displayName: "Bg Image Tiled",
+    displayName: translateProjectEditorLabel("Bg Image Tiled"),
     type: PropertyType.Boolean,
     checkboxStyleSwitch: true,
     lvglStyleProp: {
@@ -1323,7 +1324,7 @@ const bg_img_tiled_property_info: LVGLPropertyInfo = {
 
 const border_color_property_info: LVGLPropertyInfo = {
     name: "border_color",
-    displayName: "Border Color",
+    displayName: translateProjectEditorLabel("Border Color"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BORDER_COLOR,
@@ -1336,7 +1337,7 @@ const border_color_property_info: LVGLPropertyInfo = {
 };
 const border_opa_property_info: LVGLPropertyInfo = {
     name: "border_opa",
-    displayName: "Border Opacity",
+    displayName: translateProjectEditorLabel("Border Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BORDER_OPA,
@@ -1350,7 +1351,7 @@ const border_opa_property_info: LVGLPropertyInfo = {
 };
 export const border_width_property_info: LVGLPropertyInfo = {
     name: "border_width",
-    displayName: "Border Width",
+    displayName: translateProjectEditorLabel("Border Width"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_BORDER_WIDTH,
@@ -1675,7 +1676,7 @@ const border_side_property_info = makeEnumPropertyInfo(
 
 const border_post_property_info: LVGLPropertyInfo = {
     name: "border_post",
-    displayName: "Border Post",
+    displayName: translateProjectEditorLabel("Border Post"),
     type: PropertyType.Boolean,
     checkboxStyleSwitch: true,
     lvglStyleProp: {
@@ -1695,7 +1696,7 @@ const border_post_property_info: LVGLPropertyInfo = {
 
 const outline_width_property_info: LVGLPropertyInfo = {
     name: "outline_width",
-    displayName: "Outline Width",
+    displayName: translateProjectEditorLabel("Outline Width"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_OUTLINE_WIDTH,
@@ -1708,7 +1709,7 @@ const outline_width_property_info: LVGLPropertyInfo = {
 };
 const outline_color_property_info: LVGLPropertyInfo = {
     name: "outline_color",
-    displayName: "Outline Color",
+    displayName: translateProjectEditorLabel("Outline Color"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_OUTLINE_COLOR,
@@ -1721,7 +1722,7 @@ const outline_color_property_info: LVGLPropertyInfo = {
 };
 const outline_opa_property_info: LVGLPropertyInfo = {
     name: "outline_opa",
-    displayName: "Outline Opacity",
+    displayName: translateProjectEditorLabel("Outline Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_OUTLINE_OPA,
@@ -1735,7 +1736,7 @@ const outline_opa_property_info: LVGLPropertyInfo = {
 };
 const outline_pad_property_info: LVGLPropertyInfo = {
     name: "outline_pad",
-    displayName: "Outline Padding",
+    displayName: translateProjectEditorLabel("Outline Padding"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_OUTLINE_PAD,
@@ -1754,7 +1755,7 @@ const outline_pad_property_info: LVGLPropertyInfo = {
 
 const shadow_width_property_info: LVGLPropertyInfo = {
     name: "shadow_width",
-    displayName: "Shadow Width",
+    displayName: translateProjectEditorLabel("Shadow Width"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_SHADOW_WIDTH,
@@ -1768,7 +1769,7 @@ const shadow_width_property_info: LVGLPropertyInfo = {
 };
 const shadow_ofs_x_property_info: LVGLPropertyInfo = {
     name: "shadow_ofs_x",
-    displayName: "Shadow X Offset",
+    displayName: translateProjectEditorLabel("Shadow X Offset"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_SHADOW_OFS_X,
@@ -1781,7 +1782,7 @@ const shadow_ofs_x_property_info: LVGLPropertyInfo = {
 };
 const shadow_ofs_y_property_info: LVGLPropertyInfo = {
     name: "shadow_ofs_y",
-    displayName: "Shadow Y Offset",
+    displayName: translateProjectEditorLabel("Shadow Y Offset"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_SHADOW_OFS_Y,
@@ -1794,7 +1795,7 @@ const shadow_ofs_y_property_info: LVGLPropertyInfo = {
 };
 const shadow_spread_property_info: LVGLPropertyInfo = {
     name: "shadow_spread",
-    displayName: "Shadow Spread",
+    displayName: translateProjectEditorLabel("Shadow Spread"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_SHADOW_SPREAD,
@@ -1808,7 +1809,7 @@ const shadow_spread_property_info: LVGLPropertyInfo = {
 };
 const shadow_color_property_info: LVGLPropertyInfo = {
     name: "shadow_color",
-    displayName: "Shadow Color",
+    displayName: translateProjectEditorLabel("Shadow Color"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_SHADOW_COLOR,
@@ -1821,7 +1822,7 @@ const shadow_color_property_info: LVGLPropertyInfo = {
 };
 const shadow_opa_property_info: LVGLPropertyInfo = {
     name: "shadow_opa",
-    displayName: "Shadow Opacity",
+    displayName: translateProjectEditorLabel("Shadow Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_SHADOW_OPA,
@@ -1840,7 +1841,7 @@ const shadow_opa_property_info: LVGLPropertyInfo = {
 
 const img_opa_property_info: LVGLPropertyInfo = {
     name: "img_opa",
-    displayName: "Image Opacity",
+    displayName: translateProjectEditorLabel("Image Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_IMG_OPA,
@@ -1854,7 +1855,7 @@ const img_opa_property_info: LVGLPropertyInfo = {
 };
 const img_recolor_property_info: LVGLPropertyInfo = {
     name: "img_recolor",
-    displayName: "Image Recolor",
+    displayName: translateProjectEditorLabel("Image Recolor"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_IMG_RECOLOR,
@@ -1867,7 +1868,7 @@ const img_recolor_property_info: LVGLPropertyInfo = {
 };
 const img_recolor_opa_property_info: LVGLPropertyInfo = {
     name: "img_recolor_opa",
-    displayName: "Image Recolor Opa.",
+    displayName: translateProjectEditorLabel("Image Recolor Opa."),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_IMG_RECOLOR_OPA,
@@ -1886,7 +1887,7 @@ const img_recolor_opa_property_info: LVGLPropertyInfo = {
 
 const line_width_property_info: LVGLPropertyInfo = {
     name: "line_width",
-    displayName: "Line Width",
+    displayName: translateProjectEditorLabel("Line Width"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_LINE_WIDTH,
@@ -1899,7 +1900,7 @@ const line_width_property_info: LVGLPropertyInfo = {
 };
 const line_dash_width_property_info: LVGLPropertyInfo = {
     name: "line_dash_width",
-    displayName: "Line Dash Width",
+    displayName: translateProjectEditorLabel("Line Dash Width"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_LINE_DASH_WIDTH,
@@ -1913,7 +1914,7 @@ const line_dash_width_property_info: LVGLPropertyInfo = {
 };
 const line_dash_gap_property_info: LVGLPropertyInfo = {
     name: "line_dash_gap",
-    displayName: "Line Dash Gap",
+    displayName: translateProjectEditorLabel("Line Dash Gap"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_LINE_DASH_GAP,
@@ -1927,7 +1928,7 @@ const line_dash_gap_property_info: LVGLPropertyInfo = {
 };
 const line_rounded_property_info: LVGLPropertyInfo = {
     name: "line_rounded",
-    displayName: "Line Rounded",
+    displayName: translateProjectEditorLabel("Line Rounded"),
     type: PropertyType.Boolean,
     checkboxStyleSwitch: true,
     lvglStyleProp: {
@@ -1942,7 +1943,7 @@ const line_rounded_property_info: LVGLPropertyInfo = {
 };
 const line_color_property_info: LVGLPropertyInfo = {
     name: "line_color",
-    displayName: "Line Color",
+    displayName: translateProjectEditorLabel("Line Color"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_LINE_COLOR,
@@ -1955,7 +1956,7 @@ const line_color_property_info: LVGLPropertyInfo = {
 };
 const line_opa_property_info: LVGLPropertyInfo = {
     name: "line_opa",
-    displayName: "Line Opacity",
+    displayName: translateProjectEditorLabel("Line Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_LINE_OPA,
@@ -1973,7 +1974,7 @@ const line_opa_property_info: LVGLPropertyInfo = {
 
 const arc_width_property_info: LVGLPropertyInfo = {
     name: "arc_width",
-    displayName: "Arc Width",
+    displayName: translateProjectEditorLabel("Arc Width"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_ARC_WIDTH,
@@ -1986,7 +1987,7 @@ const arc_width_property_info: LVGLPropertyInfo = {
 };
 const arc_rounded_property_info: LVGLPropertyInfo = {
     name: "arc_rounded",
-    displayName: "Arc Rounded",
+    displayName: translateProjectEditorLabel("Arc Rounded"),
     type: PropertyType.Boolean,
     checkboxStyleSwitch: true,
     lvglStyleProp: {
@@ -2001,7 +2002,7 @@ const arc_rounded_property_info: LVGLPropertyInfo = {
 };
 const arc_color_property_info: LVGLPropertyInfo = {
     name: "arc_color",
-    displayName: "Arc Color",
+    displayName: translateProjectEditorLabel("Arc Color"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_ARC_COLOR,
@@ -2014,7 +2015,7 @@ const arc_color_property_info: LVGLPropertyInfo = {
 };
 const arc_opa_property_info: LVGLPropertyInfo = {
     name: "arc_opa",
-    displayName: "Arc Opacity",
+    displayName: translateProjectEditorLabel("Arc Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_ARC_OPA,
@@ -2027,7 +2028,7 @@ const arc_opa_property_info: LVGLPropertyInfo = {
 };
 const arc_img_src_property_info: LVGLPropertyInfo = {
     name: "arc_img_src",
-    displayName: "Arc Image Source",
+    displayName: translateProjectEditorLabel("Arc Image Source"),
     type: PropertyType.ObjectReference,
     referencedObjectCollectionPath: "bitmaps",
     lvglStyleProp: {
@@ -2047,7 +2048,7 @@ const arc_img_src_property_info: LVGLPropertyInfo = {
 
 const text_color_property_info: LVGLPropertyInfo = {
     name: "text_color",
-    displayName: "Text Color",
+    displayName: translateProjectEditorLabel("Text Color"),
     type: PropertyType.ThemedColor,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TEXT_COLOR,
@@ -2060,7 +2061,7 @@ const text_color_property_info: LVGLPropertyInfo = {
 };
 const text_opa_property_info: LVGLPropertyInfo = {
     name: "text_opa",
-    displayName: "Text Opacity",
+    displayName: translateProjectEditorLabel("Text Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TEXT_OPA,
@@ -2074,7 +2075,7 @@ const text_opa_property_info: LVGLPropertyInfo = {
 };
 export const text_font_property_info: LVGLPropertyInfo = {
     name: "text_font",
-    displayName: "Text Font",
+    displayName: translateProjectEditorLabel("Text Font"),
     type: PropertyType.Enum,
     referencedObjectCollectionPath: "fonts",
     enumItems: (propertyValueHolder: PropertyValueHolder) => {
@@ -2101,7 +2102,7 @@ export const text_font_property_info: LVGLPropertyInfo = {
 };
 const text_letter_space_property_info: LVGLPropertyInfo = {
     name: "text_letter_space",
-    displayName: "Text Letter Space",
+    displayName: translateProjectEditorLabel("Text Letter Space"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TEXT_LETTER_SPACE,
@@ -2114,7 +2115,7 @@ const text_letter_space_property_info: LVGLPropertyInfo = {
 };
 const text_line_space_property_info: LVGLPropertyInfo = {
     name: "text_line_space",
-    displayName: "Text Line Space",
+    displayName: translateProjectEditorLabel("Text Line Space"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_TEXT_LINE_SPACE,
@@ -2382,7 +2383,7 @@ const text_align_property_info = makeEnumPropertyInfo(
 
 export const radius_property_info: LVGLPropertyInfo = {
     name: "radius",
-    displayName: "Radius",
+    displayName: translateProjectEditorLabel("Radius"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_RADIUS,
@@ -2397,7 +2398,7 @@ export const radius_property_info: LVGLPropertyInfo = {
 
 const radial_offset_property_info: LVGLPropertyInfo = {
     name: "radial_offset",
-    displayName: "Radial Offset",
+    displayName: translateProjectEditorLabel("Radial Offset"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_RADIAL_OFFSET,
@@ -2412,7 +2413,7 @@ const radial_offset_property_info: LVGLPropertyInfo = {
 
 const clip_corner_property_info: LVGLPropertyInfo = {
     name: "clip_corner",
-    displayName: "Clip corner",
+    displayName: translateProjectEditorLabel("Clip corner"),
     type: PropertyType.Boolean,
     checkboxStyleSwitch: true,
     lvglStyleProp: {
@@ -2427,7 +2428,7 @@ const clip_corner_property_info: LVGLPropertyInfo = {
 };
 export const opa_property_info: LVGLPropertyInfo = {
     name: "opa",
-    displayName: "Opacity",
+    displayName: translateProjectEditorLabel("Opacity"),
     type: PropertyType.Number,
     lvglStyleProp: {
         code: LVGL_STYLE_PROP_CODES.LV_STYLE_OPA,
