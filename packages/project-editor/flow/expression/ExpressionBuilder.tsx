@@ -921,7 +921,7 @@ const SelectItemDialog = observer(
                 nonEmpty: children.length > 0,
                 node: this.searchTreeNode({
                     id: "all",
-                    label: "All",
+                    label: t("All"),
                     children,
                     selected: false,
                     expanded: true
@@ -1060,7 +1060,7 @@ const SelectItemDialog = observer(
                 nonEmpty: children.length > 0,
                 node: this.searchTreeNode({
                     id: "all",
-                    label: "All",
+                    label: t("All"),
                     children,
                     selected: false,
                     expanded: true
@@ -1121,7 +1121,7 @@ const SelectItemDialog = observer(
                 nonEmpty: children.length > 0,
                 node: this.searchTreeNode({
                     id: "all",
-                    label: "All",
+                    label: t("All"),
                     children,
                     selected: false,
                     expanded: true
@@ -1173,7 +1173,7 @@ const SelectItemDialog = observer(
                 nonEmpty: children.length > 0,
                 node: this.searchTreeNode({
                     id: "all",
-                    label: "All",
+                    label: t("All"),
                     children,
                     selected: false,
                     expanded: true
@@ -1216,7 +1216,7 @@ const SelectItemDialog = observer(
                 nonEmpty: children.length > 0,
                 node: this.searchTreeNode({
                     id: "all",
-                    label: "All",
+                    label: t("All"),
                     children,
                     selected: false,
                     expanded: true
