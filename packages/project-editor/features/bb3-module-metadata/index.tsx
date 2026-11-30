@@ -14,6 +14,7 @@ import {
 } from "project-editor/store";
 import type { ProjectEditorFeature } from "project-editor/store/features";
 import { DataBuffer } from "project-editor/build/data-buffer";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { ProjectEditor } from "project-editor/project-editor-interface";
 import {
     BB3_MODULE_FIELD_TYPES,
@@ -113,12 +114,12 @@ export class BB3ModuleMetadata extends EezObject {
             },
             {
                 name: "scpiMaxMessageSize",
-                displayName: "SCPI max. message size (bytes)",
+                displayName: translateProjectEditorLabel("SCPI max. message size (bytes)"),
                 type: PropertyType.Number
             },
             {
                 name: "ytRateField",
-                displayName: "YT rate field",
+                displayName: translateProjectEditorLabel("YT rate field"),
                 type: PropertyType.Enum,
                 enumItems: (object: BB3ModuleMetadata) =>
                     object.bb3ModuleFields
@@ -127,25 +128,25 @@ export class BB3ModuleMetadata extends EezObject {
             },
             {
                 name: "couplingCommonGround",
-                displayName: "Coupling: common ground",
+                displayName: translateProjectEditorLabel("Coupling: common ground"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true
             },
             {
                 name: "couplingSplitRails",
-                displayName: "Coupling: split rails",
+                displayName: translateProjectEditorLabel("Coupling: split rails"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true
             },
             {
                 name: "couplingParallel",
-                displayName: "Coupling: parallel",
+                displayName: translateProjectEditorLabel("Coupling: parallel"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true
             },
             {
                 name: "couplingSeries",
-                displayName: "Coupling: series",
+                displayName: translateProjectEditorLabel("Coupling: series"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true
             }
@@ -523,7 +524,7 @@ const feature: ProjectEditorFeature = {
     description: "BB3 module metadata",
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "BB3 Module Metadata",
+    displayName: translateProjectEditorLabel("BB3 Module Metadata"),
     mandatory: false,
     key: "bb3ModuleMetadata",
     type: PropertyType.Object,

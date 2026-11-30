@@ -1284,5 +1284,12 @@
     "Uploading ...": "正在上传……",
     "Instrument not connected": "仪器未连接",
     "Error: {0}": "错误：{0}",
-    "Script started": "脚本已启动"
+    "Script started": "脚本已启动",
+    "SCPI max. message size (bytes)": "SCPI 最大消息长度（字节）",
+    "YT rate field": "YT 速率字段",
+    "Coupling: common ground": "耦合：共地",
+    "Coupling: split rails": "耦合：分离电源轨",
+    "Coupling: parallel": "耦合：并联",
+    "Coupling: series": "耦合：串联",
+    "BB3 Module Metadata": "BB3 模块元数据"
 }
