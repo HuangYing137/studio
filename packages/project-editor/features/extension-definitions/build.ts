@@ -9,6 +9,7 @@ import { objectToJS, Section } from "project-editor/store";
 import type { ProjectStore } from "project-editor/store";
 import { ExtensionDefinition } from "project-editor/features/extension-definitions/extension-definitions";
 import { ProjectEditor } from "project-editor/project-editor-interface";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 function getInstrumentExtensionProperties(
     projectStore: ProjectStore,
@@ -189,7 +190,7 @@ export async function extensionDefinitionBuild(projectStore: ProjectStore) {
             projectStore.outputSectionsStore.write(
                 Section.OUTPUT,
                 MessageType.INFO,
-                `Instrument definition file "${idfFileName}" built.`
+                translateProjectEditorLabel('Instrument definition file "{0}" built.').replace("{0}", idfFileName)
             );
         }
     }

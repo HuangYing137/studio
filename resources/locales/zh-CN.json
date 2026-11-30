@@ -1305,5 +1305,10 @@
     "Author": "作者",
     "SDL friendly name": "SDL 显示名称",
     "Dashboard projects": "仪表板项目",
-    "New Instrument Definition File": "新建仪器定义文件"
+    "New Instrument Definition File": "新建仪器定义文件",
+    "Dimension: {0} x {1} px": "尺寸：{0} × {1} 像素",
+    "Instrument definition file \"{0}\" built.": "仪器定义文件“{0}”已生成。",
+    "Readme file": "说明文件",
+    "Readme": "说明",
+    "User widgets support for your project": "项目用户控件支持"
 }

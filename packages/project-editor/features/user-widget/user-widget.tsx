@@ -2,16 +2,17 @@ import { PropertyType } from "project-editor/core/object";
 import type { ProjectEditorFeature } from "project-editor/store/features";
 
 import { Page } from "project-editor/features/page/page";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-user-widget",
     version: "0.1.0",
-    description: "User widgets support for your project",
+    description: translateProjectEditorLabel("User widgets support for your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "User Widgets",
+    displayName: translateProjectEditorLabel("User Widgets"),
     mandatory: true,
     key: "userWidgets",
     type: PropertyType.Array,
