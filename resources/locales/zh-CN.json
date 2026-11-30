@@ -1363,5 +1363,8 @@
     "New Text Resource": "新建文本资源",
     "Resource ID": "资源 ID",
     "Compare project with previous versions": "比较项目的历史版本",
-    "MOVED": "已移动"
+    "MOVED": "已移动",
+    "Keep Tab Open": "保持标签页打开",
+    "Updating...": "正在更新…",
+    "Are you sure you want to remove this feature?": "确定要移除此功能吗？"
 }
