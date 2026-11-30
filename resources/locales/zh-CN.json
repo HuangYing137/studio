@@ -968,5 +968,17 @@
     "Stop search": "停止搜索",
     "Edit note": "编辑备注",
     "Leave full screen mode": "退出全屏模式",
-    "No log item found.": "未找到日志记录。"
+    "No log item found.": "未找到日志记录。",
+    "Add note": "添加备注",
+    "Delete note": "删除备注",
+    "Add audio note": "添加音频备注",
+    "Delete audio note": "删除音频备注",
+    "Instrument {0}!": "仪器{0}！",
+    "Instrument restored!": "仪器已恢复！",
+    "Instrument deleted!": "仪器已删除！",
+    "Instrument created!": "仪器已创建！",
+    "Instrument list saved as \"{0}\"": "仪器列表已保存为“{0}”",
+    "List \"{0}\" sent to instrument": "列表“{0}”已发送至仪器",
+    "Open List in Editor": "在编辑器中打开列表",
+    "Save List": "保存列表"
 }
