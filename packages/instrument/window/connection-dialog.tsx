@@ -374,7 +374,7 @@ export const ConnectionProperties = observer(
                 this.initUsbDevices();
             } catch (err: any) {
                 if (reportError) {
-                    notification.error(err.toString());
+                    notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
                 }
             }
         }
