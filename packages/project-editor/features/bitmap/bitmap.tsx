@@ -863,10 +863,10 @@ export async function preloadAllBitmaps(projectStore: ProjectStore) {
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-bitmap",
     version: "0.1.0",
-    description: "Bitmaps support for your project",
+    description: translateProjectEditorLabel("Bitmaps support for your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Bitmaps",
+    displayName: translateProjectEditorLabel("Bitmaps"),
     mandatory: false,
     key: "bitmaps",
     type: PropertyType.Array,
