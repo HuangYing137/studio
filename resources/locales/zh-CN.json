@@ -989,5 +989,8 @@
     "Import from JSON file": "从 JSON 文件导入",
     "Num points:": "数据点数：",
     "Rate:": "速率：",
-    "points/sec": "点/秒"
+    "points/sec": "点/秒",
+    "Parameters": "参数",
+    "Result:": "结果：",
+    "Success": "成功"
 }
