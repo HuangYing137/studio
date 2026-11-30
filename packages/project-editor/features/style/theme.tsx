@@ -615,7 +615,7 @@ export class Color extends EezObject {
                                                 NamingConvention.UnderscoreUpperCase
                                             )
                                         ) {
-                                            return `Name "${KEYWORDS[i]}" is reserved.`;
+                                            return t('Name "{0}" is reserved.').replace("{0}", KEYWORDS[i]);
                                         }
                                     }
                                     return null;
@@ -1141,7 +1141,7 @@ function notMasterColorName(projectStore: ProjectStore) {
                 color => color.name == object[ruleName]
             )
         ) {
-            return "Color with this name is defined in the master project";
+            return t("Color with this name is defined in the master project");
         }
         return null;
     };
