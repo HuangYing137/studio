@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 // The style of the eez-gui-lite projects: the properties eez-gui-lite draws
 // (eezgui_style_t in eez-gui-lite.h). A copy of the EEZ-GUI Style
 // (features/style/style.tsx) with only these properties, so the EEZ-GUI styles
@@ -73,7 +74,7 @@ function findLiteStyle(project: Project, styleName: string | undefined) {
 
 const backgroundColorPropertyMenu = (props: PropertyProps): IMenuItem[] => [
     {
-        label: "Transparent",
+        label: translateProjectEditorLabel("Transparent"),
         click: () => {
             props.objects.forEach(object =>
                 updateObject(object, {
@@ -101,7 +102,7 @@ function styleNameUnique(
             return null;
         }
 
-        return "Not an unique name";
+        return translateProjectEditorLabel("Not an unique name");
     };
 }
 
@@ -163,7 +164,7 @@ const useStyleProperty: PropertyInfo = {
         }
 
         menuItems.push({
-            label: "Reset All Modifications",
+            label: translateProjectEditorLabel("Reset All Modifications"),
             click: () => {
                 const propertyValues: any = {};
                 properties.forEach(propertyInfo => {
@@ -182,11 +183,11 @@ const useStyleProperty: PropertyInfo = {
         const object = props.objects[0] as LiteStyle;
 
         menuItems.push({
-            label: "Create New Style",
+            label: translateProjectEditorLabel("Create New Style"),
             click: async () => {
                 const result = await showGenericDialog({
                     dialogDefinition: {
-                        title: "New Style",
+                        title: translateProjectEditorLabel("New Style"),
                         fields: [
                             {
                                 name: "name",
@@ -239,7 +240,7 @@ const useStyleProperty: PropertyInfo = {
         const style = object.parentStyle;
         if (style) {
             menuItems.push({
-                label: "Update Style",
+                label: translateProjectEditorLabel("Update Style"),
                 click: () => {
                     projectStore.undoManager.setCombineCommands(true);
 
@@ -320,7 +321,7 @@ const activeColorProperty: PropertyInfo = {
 
 const activeBackgroundColorProperty: PropertyInfo = {
     name: "activeBackgroundColor",
-    displayName: "Active back. color",
+    displayName: translateProjectEditorLabel("Active back. color"),
     type: PropertyType.ThemedColor,
     referencedObjectCollectionPath: "colors",
     defaultValue: "#ffffff",
@@ -360,7 +361,7 @@ const blinkProperty: PropertyInfo = {
 
 const alwaysBuildProperty: PropertyInfo = {
     name: "alwaysBuild",
-    displayName: "Always add to the generated code",
+    displayName: translateProjectEditorLabel("Always add to the generated code"),
     type: PropertyType.Boolean,
     defaultValue: false,
     inheritable: false,
@@ -490,7 +491,7 @@ export class LiteStyle extends EezObject {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Style",
+                    title: translateProjectEditorLabel("New Style"),
                     fields: [
                         {
                             name: "name",
