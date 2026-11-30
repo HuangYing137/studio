@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { findDOMNode } from "react-dom";
 import { computed, values, makeObservable } from "mobx";
@@ -46,8 +47,8 @@ const DeletedNotebooksDialog = observer(
                             <div className="EezStudio_NoWrap">
                                 <ButtonAction
                                     className="btn-sm btn-outline-success"
-                                    text="Restore"
-                                    title="Restore"
+                                    text=translateProjectEditorLabel("Restore")
+                                    title=translateProjectEditorLabel("Restore")
                                     onClick={() => {
                                         notebooksStore.undeleteObject(notebook);
                                     }}
@@ -58,12 +59,12 @@ const DeletedNotebooksDialog = observer(
                                 />
                                 <ButtonAction
                                     className="btn-sm btn-outline-danger"
-                                    text="Delete Permanently"
-                                    title="Delete notebook permanently including all the items"
+                                    text=translateProjectEditorLabel("Delete Permanently")
+                                    title=translateProjectEditorLabel("Delete notebook permanently including all the items")
                                     onClick={() => {
                                         confirm(
                                             "Are you sure?",
-                                            "It will also delete all the items in the notebbok.",
+                                            translateProjectEditorLabel("It will also delete all the items in the notebbok."),
                                             () => {
                                                 itemsStore.deleteObject(
                                                     { oid: notebook.id },
@@ -98,7 +99,7 @@ const DeletedNotebooksDialog = observer(
         deleteAllPermanently() {
             confirm(
                 "Are you sure?",
-                "It will also delete all the items.",
+                translateProjectEditorLabel("It will also delete all the items."),
                 () => {
                     let deletedNotebooks = this.deletedNotebooks.slice();
                     for (let i = 0; i < deletedNotebooks.length; i++) {
@@ -134,7 +135,7 @@ const DeletedNotebooksDialog = observer(
                             onClick: () => this.deleteAllPermanently(),
                             disabled: false,
                             style: { marginRight: "auto" },
-                            text: "Delete All Permanently"
+                            text: translateProjectEditorLabel("Delete All Permanently")
                         }
                     ]}
                 >
