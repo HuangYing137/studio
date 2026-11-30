@@ -3,6 +3,7 @@ import { computed, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
 import { formatDateTimeLong } from "eez-studio-shared/util";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { getConnectionParametersInfo } from "instrument/connection/connection-renderer";
 
@@ -57,13 +58,7 @@ export const ConnectedHistoryItemComponent = observer(
                             {formatDateTimeLong(this.props.historyItem.date)}
                         </small>
                         <span>
-                            CONNECTED
-                            {this.message.connectionParameters
-                                ? " to " +
-                                  getConnectionParametersInfo(
-                                      this.message.connectionParameters
-                                  )
-                                : ""}
+                            {translateProjectEditorLabel(this.message.connectionParameters ? "CONNECTED to {0}" : "CONNECTED").replace("{0}", this.message.connectionParameters ? getConnectionParametersInfo(this.message.connectionParameters) : "")}
                         </span>
                     </p>
                     {this.props.historyItem.getSourceDescriptionElement(
@@ -78,12 +73,7 @@ export const ConnectedHistoryItemComponent = observer(
 export class ConnectedHistoryItem extends HistoryItem {
     getClipboardText() {
         const connectionParameters = this.messageObject.connectionParameters;
-        return (
-            "CONNECTED" +
-            (connectionParameters
-                ? " to " + getConnectionParametersInfo(connectionParameters)
-                : "")
-        );
+        return translateProjectEditorLabel(connectionParameters ? "CONNECTED to {0}" : "CONNECTED").replace("{0}", connectionParameters ? getConnectionParametersInfo(connectionParameters) : "");
     }
 
     getListItemElement(appStore: IAppStore): React.ReactNode {
