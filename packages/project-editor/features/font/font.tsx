@@ -123,8 +123,8 @@ export class GlyphSource extends EezObject {
                     return object
                         ? ProjectEditor.getProjectStore(object)
                               .projectTypeTraits.isLVGL
-                            ? "In pixels"
-                            : "In points"
+                            ? t("In pixels")
+                            : t("In points")
                         : undefined;
                 }
             },
@@ -1153,7 +1153,7 @@ export class AdditionalFontSource extends EezObject {
                 messages.push(
                     new Message(
                         MessageType.ERROR,
-                        "Font file path is required",
+                        t("Font file path is required"),
                         additionalFontSource
                     )
                 );
@@ -1190,7 +1190,7 @@ const ExportFontFilePropertyGridUI = observer(
                 const bin = Buffer.from(font.embeddedFontFile!, "base64");
                 try {
                     await fs.promises.writeFile(filePath, bin);
-                    notification.info(`Font file exported.`);
+                    notification.info(t("Font file exported."));
                 } catch (error: any) {
                     notification.error(error.toString());
                 }
@@ -1920,7 +1920,7 @@ export class Font extends EezObject {
                     messages.push(
                         new Message(
                             MessageType.ERROR,
-                            "Vector fonts are only for EEZ-GUI projects (v3)",
+                            t("Vector fonts are only for EEZ-GUI projects (v3)"),
                             getChildOfObject(font, "vector")
                         )
                     );
@@ -1928,7 +1928,7 @@ export class Font extends EezObject {
                     messages.push(
                         new Message(
                             MessageType.ERROR,
-                            "A vector font needs a font file",
+                            t("A vector font needs a font file"),
                             getChildOfObject(font, "source")
                         )
                     );
@@ -2724,7 +2724,7 @@ export function validateRanges(object: any, ruleName: string) {
         return VALIDATION_MESSAGE_REQUIRED;
     }
 
-    return getEncodings(ranges) ? null : "Invalid range";
+    return getEncodings(ranges) ? null : t("Invalid range");
 }
 
 export function requiredRangesOrSymbols(object: any, ruleName: string) {
@@ -2732,7 +2732,7 @@ export function requiredRangesOrSymbols(object: any, ruleName: string) {
     const symbols = object["symbols"];
 
     if (!ranges && !symbols) {
-        return "Either ranges or symbols are required";
+        return t("Either ranges or symbols are required");
     }
 
     return null;
@@ -2843,7 +2843,7 @@ export async function onEditGlyphs(object: Font | AdditionalFontSource) {
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-font",
     version: "0.1.0",
-    description: "Fonts support for your project",
+    description: t("Fonts support for your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
     displayName: t("Fonts"),
