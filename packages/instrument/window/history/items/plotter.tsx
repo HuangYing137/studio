@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { computed, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
@@ -196,19 +197,19 @@ export const PlotterHistoryItemComponent = observer(
 
             let body;
             if (!this.variableNames) {
-                body = <p>Waiting for data ...</p>;
+                body = <p>{translateProjectEditorLabel("Waiting for data ...")}</p>;
             } else {
                 const numPoints = (
                     <p>
-                        <span>Num points: </span>
+                        <span>{translateProjectEditorLabel("Num points:")} </span>
                         {this.numPoints}
                     </p>
                 );
 
                 const rate = (
                     <p>
-                        <span>Rate: </span>
-                        {Math.round(this.rate)} points/sec
+                        <span>{translateProjectEditorLabel("Rate:")} </span>
+                        {Math.round(this.rate)} {translateProjectEditorLabel("points/sec")}
                     </p>
                 );
 
