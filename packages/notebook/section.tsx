@@ -266,21 +266,21 @@ const MasterView = observer(
                             key="notebook/export"
                             icon="material:add"
                             iconSize={16}
-                            title=translateProjectEditorLabel("Add notebook")
+                            title={translateProjectEditorLabel("Add notebook")}
                         >
                             <DropdownItem
-                                text=translateProjectEditorLabel("Add an empty notebook")
+                                text={translateProjectEditorLabel("Add an empty notebook")}
                                 onClick={this.addNotebook}
                             />
                             <DropdownItem
-                                text=translateProjectEditorLabel("Import notebook from file")
+                                text={translateProjectEditorLabel("Import notebook from file")}
                                 onClick={this.importNotebook}
                             />
                         </DropdownIconAction>
                         <IconAction
                             icon="material:delete"
                             iconSize={16}
-                            title=translateProjectEditorLabel("Remove notebook")
+                            title={translateProjectEditorLabel("Remove notebook")}
                             enabled={
                                 !!notebooksHomeSectionStore.selectedNotebook
                             }
@@ -289,7 +289,7 @@ const MasterView = observer(
                         <IconAction
                             icon="material:edit"
                             iconSize={16}
-                            title=translateProjectEditorLabel("Change notebook name")
+                            title={translateProjectEditorLabel("Change notebook name")}
                             enabled={
                                 !!notebooksHomeSectionStore.selectedNotebook
                             }
@@ -298,7 +298,7 @@ const MasterView = observer(
                         <IconAction
                             icon="material:delete_sweep"
                             iconSize={16}
-                            title=translateProjectEditorLabel("Show deleted notebooks")
+                            title={translateProjectEditorLabel("Show deleted notebooks")}
                             enabled={deletedNotebooks.size > 0}
                             onClick={this.showDeletedNotebooks}
                         />
