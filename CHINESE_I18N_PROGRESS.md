@@ -218,6 +218,13 @@
 - `packages/home/instruments/instrument-object-details.tsx`：扩展安装进度、成功和未找到扩展通知接入翻译。
 - 本批语言包累计 1,612 条；JSON 解析有效。目标文件翻译 key 逐项核对，详情见本轮验证；尚未执行 TypeScript 构建或 Windows 安装验证。
 
+## 第二阶段追加记录：LVGL 动作编辑与模拟器
+
+- `packages/project-editor/lvgl/actions.tsx`：新建 LVGL 动作对话框、动作类型、目标、屏幕/时间/速度等属性标签接入统一翻译。
+- `packages/project-editor/lvgl/expression-property.tsx`：表达式构建器标题接入翻译。
+- `packages/project-editor/lvgl/docker-build/DockerSimulatorLogsPanel.tsx`：模拟器构建、清理、停止和日志操作标签接入翻译。
+- 语言包累计 1,622 条；JSON 解析有效；本批目标文件翻译 key 缺失数均为 0。
+
 ## 阶段状态
 
 - **第一阶段：完成。** 已完成仓库规模基线、模块分区、主要遗漏区域盘点和第二阶段优先级清单。
