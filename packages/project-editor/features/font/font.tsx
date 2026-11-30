@@ -1192,7 +1192,7 @@ const ExportFontFilePropertyGridUI = observer(
                     await fs.promises.writeFile(filePath, bin);
                     notification.info(t("Font file exported."));
                 } catch (error: any) {
-                    notification.error(error.toString());
+                    notification.error(t("Error: {0}").replace("{0}", error.toString()));
                 }
             }
         };
@@ -1399,9 +1399,7 @@ const ChangeBitsPerPixel = observer(
                     }
                 }
             } catch (error) {
-                notification.error(
-                    `Failed to change bits per pixel: ${error}`
-                );
+                notification.error(t("Failed to change bits per pixel: {0}").replace("{0}", String(error)));
                 return;
             }
 
@@ -2384,7 +2382,7 @@ export class Font extends EezObject {
                             );
                         }
 
-                        notification.info(`Added ${result.values.name} font.`);
+                        notification.info(t("Added {0} font.").replace("{0}", result.values.name));
 
                         return font;
                     } catch (err: any) {
@@ -2398,11 +2396,9 @@ export class Font extends EezObject {
                         }
 
                         if (errorMessage) {
-                            notification.error(
-                                `Adding ${Font.name} failed: ${errorMessage}!`
-                            );
+                            notification.error(t("Adding {0} failed: {1}!").replace("{0}", Font.name).replace("{1}", errorMessage));
                         } else {
-                            notification.error(`Adding ${Font.name} failed!`);
+                            notification.error(t("Adding {0} failed!").replace("{0}", Font.name));
                         }
                     }
                 }
