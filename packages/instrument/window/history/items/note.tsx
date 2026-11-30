@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { formatDateTimeLong } from "eez-studio-shared/util";
@@ -78,7 +79,7 @@ export const NoteHistoryItemComponent = observer(
                     <Toolbar>
                         <IconAction
                             icon="material:edit"
-                            title="Edit note"
+                            title={translateProjectEditorLabel("Edit note")}
                             onClick={this.handleEditNote}
                         />
                     </Toolbar>
