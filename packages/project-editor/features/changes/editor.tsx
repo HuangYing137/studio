@@ -1005,7 +1005,7 @@ export const ArrayChangesComponent = observer(
                                   }
                               }}
                           >
-                              <span className="array-shuffled">MOVED</span>
+                              <span className="array-shuffled">{t("MOVED")}</span>
                           </div>
                       ]
                     : [])*/
