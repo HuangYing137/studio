@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 import classNames from "classnames";
 
@@ -61,7 +62,7 @@ const OtherReleases = observer(
                     <table className="table table-bordered">
                         <thead>
                             <tr>
-                                <th scope="col">Version</th>
+                                <th scope="col">{translateProjectEditorLabel("Version")}</th>
                                 <th scope="col"></th>
                             </tr>
                         </thead>
@@ -121,9 +122,7 @@ export const ReleaseInfo = observer(
                 <div
                     className="alert alert-danger border border mb-0"
                     role="alert"
-                >
-                    Failed to get info about the latest firmware version!
-                </div>
+                >{translateProjectEditorLabel("Failed to get info about the latest firmware version!")}</div>
             );
         }
 
@@ -135,9 +134,7 @@ export const ReleaseInfo = observer(
 
         if (!latestFirmwareVersion) {
             return (
-                <div className="alert alert-danger border mb-0" role="alert">
-                    Could not get info about the latest firmware version!
-                </div>
+                <div className="alert alert-danger border mb-0" role="alert">{translateProjectEditorLabel("Could not get info about the latest firmware version!")}</div>
             );
         }
 
@@ -145,11 +142,9 @@ export const ReleaseInfo = observer(
             return (
                 <>
                     <div className="d-flex align-items-center fs-5">
-                        <span className="badge rounded-pill bg-warning text-dark fs-5 me-3">
-                            New release!
-                        </span>
+                        <span className="badge rounded-pill bg-warning text-dark fs-5 me-3">{translateProjectEditorLabel("New release!")}</span>
                         <span>
-                            A new firmware version{" "}
+                            {translateProjectEditorLabel("A new firmware version")}{" "}
                             <b>{latestFirmwareVersion}</b> is available (
                             <a
                                 href="#"
@@ -160,9 +155,7 @@ export const ReleaseInfo = observer(
                                             latestFirmwareVersion
                                     )
                                 }
-                            >
-                                release notes
-                            </a>
+                            >{translateProjectEditorLabel("release notes")}</a>
                             ).
                             {compareVersions(firmwareVersion, "1.7.1") < 0 && (
                                 <span>
@@ -173,9 +166,7 @@ export const ReleaseInfo = observer(
                                         onClick={() =>
                                             openLink(FIRMWARE_UPGRADE_PAGE)
                                         }
-                                    >
-                                        this instructions
-                                    </a>{" "}
+                                    >{translateProjectEditorLabel("this instructions")}</a>{" "}
                                     how to install it.
                                 </span>
                             )}
@@ -190,9 +181,7 @@ export const ReleaseInfo = observer(
                                         latestFirmwareVersion
                                     )
                                 }
-                            >
-                                Upgrade
-                            </button>
+                            >{translateProjectEditorLabel("Upgrade")}</button>
                         )}
                     </div>
                     <OtherReleases bb3Instrument={bb3Instrument} />
@@ -202,9 +191,7 @@ export const ReleaseInfo = observer(
 
         return (
             <>
-                <div className="text-success fs-5">
-                    This is the latest firmware version!
-                </div>
+                <div className="text-success fs-5">{translateProjectEditorLabel("This is the latest firmware version!")}</div>
                 <OtherReleases bb3Instrument={bb3Instrument} />
             </>
         );
@@ -234,7 +221,7 @@ export const FirmwareVersionSection = observer(
                             key="bb3-instrument/upgrade-firmware-with-local-file"
                             icon="material:more_vert"
                             iconSize={16}
-                            title="Load firmware from the file on the local disk"
+                            title={translateProjectEditorLabel("Load firmware from the file on the local disk")}
                         >
                             <DropdownItem
                                 text="Load firmware ..."

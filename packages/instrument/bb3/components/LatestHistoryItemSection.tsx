@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { computed, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
@@ -38,7 +39,7 @@ export const LatestHistoryItemSection = observer(
 
             return (
                 <Section
-                    title="Latest history event"
+                    title={translateProjectEditorLabel("Latest history event")}
                     body={
                         <div className="EezStudio_LatestHistoryItemSection">
                             {this.listItemElement}

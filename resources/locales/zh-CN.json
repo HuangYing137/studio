@@ -1182,5 +1182,21 @@
     "Failed to open VISA resource: {0}": "打开 VISA 资源失败：{0}",
     "Write error: VISA Error 0x{0}": "写入错误：VISA 错误 0x{0}",
     "Write error: uncomplete, only {0} of {1} written": "写入错误：写入不完整，仅写入 {0}/{1}",
-    "Failed to write to VISA resource: {0}": "写入 VISA 资源失败：{0}"
+    "Failed to write to VISA resource: {0}": "写入 VISA 资源失败：{0}",
+    "Other versions": "其他版本",
+    "Upgrade": "升级",
+    "Downgrade": "降级",
+    "Failed to get info about the latest firmware version!": "获取最新固件版本信息失败！",
+    "Could not get info about the latest firmware version!": "无法获取最新固件版本信息！",
+    "New release!": "有新版本！",
+    "A new firmware version": "有新固件版本",
+    "Follow": "请参阅",
+    "this instructions": "此说明",
+    "how to install it.": "了解如何安装。",
+    "This is the latest firmware version!": "当前已是最新固件版本！",
+    "Firmware version {0}": "固件版本 {0}",
+    "Load firmware from the file on the local disk": "从本地磁盘文件加载固件",
+    "Load firmware ...": "加载固件……",
+    "Latest history event": "最近的历史事件",
+    "Failed to get info about lists on the instruments!": "获取仪器上的列表信息失败！"
 }
