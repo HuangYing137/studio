@@ -8,6 +8,7 @@ import {
 } from "eez-studio-shared/util-electron";
 
 import * as notification from "eez-studio-ui/notification";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { IExtension } from "eez-studio-shared/extensions/extension";
 
@@ -38,7 +39,10 @@ class ExtensionsCatalog {
             })
             .catch(error =>
                 notification.error(
-                    `Failed to load extensions catalog (${error})`
+                    translateProjectEditorLabel("Failed to load extensions catalog ({0})").replace(
+                        "{0}",
+                        String(error)
+                    )
                 )
             );
 
@@ -49,7 +53,7 @@ class ExtensionsCatalog {
                 this.checkNewVersionOfCatalog();
             })
             .catch(error =>
-                notification.error(`Failed to load catalog version (${error})`)
+                notification.error(translateProjectEditorLabel("Failed to load catalog version ({0})").replace("{0}", String(error)))
             );
     }
 
@@ -107,7 +111,9 @@ class ExtensionsCatalog {
             }
         } catch (error) {
             console.error(error);
-            notification.error(`Failed to download extensions catalog version`);
+            notification.error(
+                translateProjectEditorLabel("Failed to download extensions catalog version")
+            );
         }
 
         return true;
@@ -133,7 +139,7 @@ class ExtensionsCatalog {
 
             req.addEventListener("error", error => {
                 console.error(
-                    "Failed to download catalog-version.json for extensions",
+                    translateProjectEditorLabel("Failed to download catalog-version.json for extensions"),
                     error
                 );
                 reject(error);
@@ -149,7 +155,7 @@ class ExtensionsCatalog {
         req.open("GET", DEFAULT_EXTENSIONS_CATALOG_DOWNLOAD_URL);
 
         const progressToastId = notification.info(
-            "Downloading extensions catalog ...",
+            translateProjectEditorLabel("Downloading extensions catalog ..."),
             {
                 autoClose: false,
                 hideProgressBar: false
@@ -159,8 +165,13 @@ class ExtensionsCatalog {
         req.addEventListener("progress", event => {
             notification.update(progressToastId, {
                 render: event.total
-                    ? `Downloading extensions catalog: ${event.loaded} of ${event.total}`
-                    : `Downloading extensions catalog: ${event.loaded}`
+                    ? translateProjectEditorLabel("Downloading extensions catalog: {0} of {1}")
+                          .replace("{0}", event.loaded.toString())
+                          .replace("{1}", event.total.toString())
+                    : translateProjectEditorLabel("Downloading extensions catalog: {0}").replace(
+                          "{0}",
+                          event.loaded.toString()
+                      )
             });
         });
 
@@ -177,7 +188,7 @@ class ExtensionsCatalog {
 
             notification.update(progressToastId, {
                 type: notification.SUCCESS,
-                render: `The latest extensions catalog successfully downloaded.`,
+                render: translateProjectEditorLabel("The latest extensions catalog successfully downloaded."),
                 autoClose: 5000
             });
         });
@@ -186,7 +197,7 @@ class ExtensionsCatalog {
             console.error("ExtensionsCatalog download error", error);
             notification.update(progressToastId, {
                 type: notification.ERROR,
-                render: `Failed to download extensions catalog.`,
+                render: translateProjectEditorLabel("Failed to download extensions catalog."),
                 autoClose: 5000
             });
         });

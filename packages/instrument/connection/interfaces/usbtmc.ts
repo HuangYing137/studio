@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 type UsbDeviceType = any;
 
 function getUsbModule() {
@@ -244,11 +245,11 @@ export class Instrument {
         if (resource) {
             const res = parse_visa_resource_string(resource);
             if (!res) {
-                throw new UsbtmcException("Invalid resource string", "init");
+                throw new UsbtmcException(translateProjectEditorLabel("Invalid resource string"), "init");
             }
 
             if (res.arg1 === undefined && res.arg2 === undefined) {
-                throw new UsbtmcException("Invalid resource string", "init");
+                throw new UsbtmcException(translateProjectEditorLabel("Invalid resource string"), "init");
             }
 
             this.idVendor = parseInt(res.arg1);
@@ -333,14 +334,14 @@ export class Instrument {
         // find device if not already set
         if (!this.device) {
             if (this.idVendor === undefined || this.idProduct === undefined) {
-                throw new UsbtmcException("No device specified", "init");
+                throw new UsbtmcException(translateProjectEditorLabel("No device specified"), "init");
             }
             this.device = await nativeFindDeviceByIds(
                 this.idVendor,
                 this.idProduct
             );
             if (!this.device) {
-                throw new UsbtmcException("Device not found", "init");
+                throw new UsbtmcException(translateProjectEditorLabel("Device not found"), "init");
             }
         }
 
@@ -400,7 +401,7 @@ export class Instrument {
 
             if (!this.device) {
                 throw new UsbtmcException(
-                    "Agilent U27xx modular device initialization failed"
+                    translateProjectEditorLabel("Agilent U27xx modular device initialization failed")
                 );
             }
         }
@@ -435,7 +436,7 @@ export class Instrument {
         }
 
         if (this.interfaceNumber === undefined) {
-            throw new UsbtmcException("Not a USBTMC device", "init");
+            throw new UsbtmcException(translateProjectEditorLabel("Not a USBTMC device"), "init");
         }
 
         // claim interface
@@ -480,7 +481,7 @@ export class Instrument {
 
         console.log(`Using endpoints: bulk_in=${this.bulk_in_ep}, bulk_out=${this.bulk_out_ep}`);
         if (!this.bulk_in_ep || !this.bulk_out_ep) {
-            throw new UsbtmcException("Invalid endpoint configuration", "init");
+            throw new UsbtmcException(translateProjectEditorLabel("Invalid endpoint configuration"), "init");
         }
 
         // set quirk flags if necessary
@@ -568,7 +569,7 @@ export class Instrument {
             }
         } else {
             throw new UsbtmcException(
-                "Get capabilities failed",
+                translateProjectEditorLabel("Get capabilities failed"),
                 "get_capabilities"
             );
         }
@@ -599,7 +600,7 @@ export class Instrument {
                 !(result.buffer instanceof Buffer) ||
                 result.buffer[0] != USBTMC_STATUS_SUCCESS
             ) {
-                throw new UsbtmcException("Pulse failed", "pulse");
+                throw new UsbtmcException(translateProjectEditorLabel("Pulse failed"), "pulse");
             }
         }
     }
@@ -1005,7 +1006,7 @@ export class Instrument {
             // @todo
             // this.bulk_out_ep.clear_halt();
         } else {
-            throw new UsbtmcException("Clear failed", "clear");
+            throw new UsbtmcException(translateProjectEditorLabel("Clear failed"), "clear");
         }
     }
 

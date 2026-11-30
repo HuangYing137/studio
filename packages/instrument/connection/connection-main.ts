@@ -33,6 +33,7 @@ import type {
     ConnectionParameters
 } from "instrument/connection/interface";
 import { ConnectionErrorCode } from "instrument/connection/ConnectionErrorCode";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { FileDownload } from "instrument/connection/file-download";
 import {
     IFileUploadInstructions,
@@ -200,7 +201,7 @@ export class Connection
         if (!this.connectionParameters) {
             this.setError(
                 ConnectionErrorCode.NOT_FOUND,
-                "No connection interface defined"
+                translateProjectEditorLabel("No connection interface defined")
             );
             this.disconnected();
             return;
@@ -358,7 +359,7 @@ export class Connection
     }
 
     sendTimeout(query: string) {
-        this.sendError(`Timeout while executing query: ${query}`);
+        this.sendError(translateProjectEditorLabel("Timeout while executing query: {0}").replace("{0}", query));
     }
 
     longOperationDone() {
@@ -402,7 +403,7 @@ export class Connection
                 if (typeof value !== "string") {
                     this.setError(
                         ConnectionErrorCode.NONE,
-                        "Invalid IDN value."
+                        translateProjectEditorLabel("Invalid IDN value.")
                     );
                     this.disconnect();
                 } else {
@@ -602,7 +603,7 @@ export class Connection
         ) {
             this.logAnswer("**ERROR: not connected\n");
             if (options?.isQuery) {
-                this.sendError("not connected");
+                this.sendError(translateProjectEditorLabel("not connected"));
             }
             return;
         }
@@ -672,7 +673,7 @@ export class Connection
 
             this.setError(
                 ConnectionErrorCode.NONE,
-                "Timeout (no response to IDN query)."
+                translateProjectEditorLabel("Timeout (no response to IDN query).")
             );
             this.disconnect();
         }, CONF_IDN_EXPECTED_TIMEOUT);
@@ -1051,7 +1052,7 @@ export function setupIpcServer() {
                                 {
                                     instrumentId: arg.instrumentId,
                                     // renderer treats a missing error as success
-                                    error: error || "Unknown error"
+                                    error: error || translateProjectEditorLabel("Unknown error")
                                 }
                             );
                         }

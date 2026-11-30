@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import React from "react";
 import { observer } from "mobx-react";
 import {
@@ -315,7 +316,7 @@ const AddInstrumentDialog = observer(
             return (
                 <BootstrapDialog
                     modal={true}
-                    title="Add Instrument"
+                    title={t("Add Instrument")}
                     open={this.open}
                     size={"large"}
                     onCancel={this.onCancel}
@@ -333,7 +334,7 @@ const AddInstrumentDialog = observer(
                                 setupState.extensionInstalling.infoType !==
                                     notification.ERROR,
                             style: {},
-                            text: "Cancel"
+                            text: t("Cancel")
                         },
                         {
                             id: "ok",
@@ -343,7 +344,7 @@ const AddInstrumentDialog = observer(
                             disabled:
                                 setupState.extensionInstalling != undefined,
                             style: {},
-                            text: "OK"
+                            text: t("OK")
                         }
                     ]}
                 >

@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import React from "react";
 import {
     makeObservable,
@@ -603,7 +604,7 @@ export const ChangesEditor = observer(
 
             const changesEditor =
                 this.projectChanges?.changes.length == 0 ? (
-                    <div>No changes</div>
+                    <div>{t("No changes")}</div>
                 ) : (
                     <div className="EezStudio_ChangesEditor">
                         <ObjectChangesComponent
@@ -1004,7 +1005,7 @@ export const ArrayChangesComponent = observer(
                                   }
                               }}
                           >
-                              <span className="array-shuffled">MOVED</span>
+                              <span className="array-shuffled">{t("MOVED")}</span>
                           </div>
                       ]
                     : [])*/

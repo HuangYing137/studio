@@ -17,6 +17,7 @@ import * as path from "path";
 import { dockerBuildState } from "project-editor/lvgl/docker-build/docker-build-state";
 
 import { onSimpleMessage } from "eez-studio-shared/util-renderer";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import {
     loadPreinstalledExtension,
@@ -89,7 +90,7 @@ export class HomeTab implements IHomeTab {
     modified: boolean = false;
 
     id = "home";
-    title = "Home";
+    title = translateProjectEditorLabel("Home");
     icon = "material:home";
     category: HomeTabCategory = "none";
 
@@ -126,7 +127,7 @@ class HistoryTab implements IHomeTab {
     modified: boolean = false;
 
     id = "history";
-    title = "History";
+    title = translateProjectEditorLabel("History");
     icon = "material:history";
     category: HomeTabCategory = "instrument";
 
@@ -223,7 +224,7 @@ class ShortcutsAndGroupsTab implements IHomeTab {
     modified: boolean = false;
 
     id = "shortcutsAndGroups";
-    title = "Shortcuts and Groups";
+    title = translateProjectEditorLabel("Shortcuts and Groups");
     icon = "material:playlist_play";
     category: HomeTabCategory = "instrument";
 
@@ -543,7 +544,7 @@ export class ProjectEditorTab implements IHomeTab {
                 this.error =
                     err instanceof Error && err.name == "ProjectLoadError"
                         ? err.message
-                        : "Failed to load file!";
+                        : translateProjectEditorLabel("Failed to load file!");
             });
         }
     }
@@ -869,11 +870,12 @@ export class ProjectEditorTab implements IHomeTab {
                 return path.basename(this.filePath, ".eez-project");
             }
             return (
-                path.basename(this.filePath, ".eez-dashboard") + " dashboard"
+                path.basename(this.filePath, ".eez-dashboard") +
+                    " " + translateProjectEditorLabel("Dashboard")
             );
         }
 
-        return "Untitled project";
+        return translateProjectEditorLabel("Untitled project");
     }
 
     get tooltipTitle() {
@@ -1035,7 +1037,7 @@ export class ProjectEditorTab implements IHomeTab {
             this.addListeners();
         }
 
-        notification.info("Project reloaded");
+        notification.info(translateProjectEditorLabel("Project reloaded"));
     }
 
     loadDebugInfo(filePath: string) {

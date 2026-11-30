@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { Loader } from "eez-studio-ui/loader";
@@ -12,7 +13,7 @@ import { ListsSectionList } from "instrument/bb3/components/lists-section/ListsS
 export const ListsSection = observer(({ bb3Instrument }: { bb3Instrument: BB3Instrument }) => {
     return (
         <Section
-            title="Lists"
+            title={translateProjectEditorLabel("Lists")}
             titleControls={
                 bb3Instrument.refreshInProgress ? null : (
                     <ListsSectionGlobalActions bb3Instrument={bb3Instrument} />
@@ -24,9 +25,7 @@ export const ListsSection = observer(({ bb3Instrument }: { bb3Instrument: BB3Ins
                 ) : (
                     <>
                         {bb3Instrument.listsOnInstrumentFetchError && (
-                            <div className="alert alert-danger" role="alert">
-                                Failed to get info about lists on the instruments!
-                            </div>
+                            <div className="alert alert-danger" role="alert">{translateProjectEditorLabel("Failed to get info about lists on the instruments!")}</div>
                         )}
                         {bb3Instrument.lists && (
                             <ListsSectionList lists={bb3Instrument.sortedLists} />

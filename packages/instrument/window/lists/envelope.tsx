@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     observable,
     computed,
@@ -356,7 +357,7 @@ const EditEnvelopeValue = observer(
                     this.timeError = this.powerLimitError;
                 }
             } else {
-                this.timeError = "Invalid value";
+                this.timeError = translateProjectEditorLabel("Invalid value");
                 this.props.onTimeChange(this.props.time!);
             }
         };
@@ -381,7 +382,7 @@ const EditEnvelopeValue = observer(
                     this.valueError = this.powerLimitError;
                 }
             } else {
-                this.valueError = "Invalid value";
+                this.valueError = translateProjectEditorLabel("Invalid value");
                 this.props.onValueChange(this.props.value);
             }
         };
@@ -623,7 +624,7 @@ export class DragEnvelopePointMouseHandler implements MouseHandler {
             // join this point with previous point
             const removedPoint = this.values[index - 1];
             this.appStore.undoManager!.addCommand(
-                "Edit envelope list",
+                translateProjectEditorLabel("Edit envelope list"),
                 this.appStore.instrumentListStore!,
                 this.list,
                 {
@@ -647,7 +648,7 @@ export class DragEnvelopePointMouseHandler implements MouseHandler {
             // join this point with next point
             const removedPoint = this.values[index + 1];
             this.appStore.undoManager!.addCommand(
-                "Edit envelope list",
+                translateProjectEditorLabel("Edit envelope list"),
                 this.appStore.instrumentListStore!,
                 this.list,
                 {
@@ -672,7 +673,7 @@ export class DragEnvelopePointMouseHandler implements MouseHandler {
             const removedPoint1 = this.values[index - 2];
             const removedPoint2 = this.values[index - 1];
             this.appStore.undoManager!.addCommand(
-                "Edit envelope list",
+                translateProjectEditorLabel("Edit envelope list"),
                 this.appStore.instrumentListStore!,
                 this.list,
                 {
@@ -702,7 +703,7 @@ export class DragEnvelopePointMouseHandler implements MouseHandler {
             const removedPoint1 = this.values[index + 1];
             const removedPoint2 = this.values[index + 2];
             this.appStore.undoManager!.addCommand(
-                "Edit envelope list",
+                translateProjectEditorLabel("Edit envelope list"),
                 this.appStore.instrumentListStore!,
                 this.list,
                 {
@@ -727,7 +728,7 @@ export class DragEnvelopePointMouseHandler implements MouseHandler {
             // remove previous point
             const removedPoint = this.values[index - 1];
             this.appStore.undoManager!.addCommand(
-                "Edit envelope list",
+                translateProjectEditorLabel("Edit envelope list"),
                 this.appStore.instrumentListStore!,
                 this.list,
                 {
@@ -750,7 +751,7 @@ export class DragEnvelopePointMouseHandler implements MouseHandler {
             // remove next point
             const removedPoint = this.values[index + 1];
             this.appStore.undoManager!.addCommand(
-                "Edit envelope list",
+                translateProjectEditorLabel("Edit envelope list"),
                 this.appStore.instrumentListStore!,
                 this.list,
                 {
@@ -769,7 +770,7 @@ export class DragEnvelopePointMouseHandler implements MouseHandler {
         } else {
             // just change this point
             this.appStore.undoManager!.addCommand(
-                "Edit envelope list",
+                translateProjectEditorLabel("Edit envelope list"),
                 this.appStore.instrumentListStore!,
                 this.list,
                 {
@@ -844,7 +845,7 @@ export class DragEnvelopePointMouseHandler implements MouseHandler {
                     const value = values[this.valueIndex];
 
                     this.appStore.undoManager!.addCommand(
-                        "Edit envelope list",
+                        translateProjectEditorLabel("Edit envelope list"),
                         this.appStore.instrumentListStore!,
                         this.list,
                         {
@@ -1124,7 +1125,7 @@ export class EnvelopeLineController extends LineController {
             valueIndex--;
             const oldValue = this.values[valueIndex];
             this.appStore.undoManager!.addCommand(
-                "Edit envelope list",
+                translateProjectEditorLabel("Edit envelope list"),
                 this.appStore.instrumentListStore!,
                 this.list,
                 {
@@ -1138,7 +1139,7 @@ export class EnvelopeLineController extends LineController {
             );
         } else {
             this.appStore.undoManager!.addCommand(
-                "Edit envelope list",
+                translateProjectEditorLabel("Edit envelope list"),
                 this.appStore.instrumentListStore!,
                 this.list,
                 {
@@ -1474,7 +1475,7 @@ const EnvelopeChartsHeader = observer(
                         },
                         {
                             name: "numSamples",
-                            displayName: "No. of samples",
+                            displayName: translateProjectEditorLabel("No. of samples"),
                             type: "integer",
                             validators: [
                                 validators.rangeInclusive(
@@ -1514,7 +1515,7 @@ const EnvelopeChartsHeader = observer(
                         oldNumSamples !== newNumSamples
                     ) {
                         this.props.appStore.undoManager!.addCommand(
-                            "Edit envelope list",
+                            translateProjectEditorLabel("Edit envelope list"),
                             this.props.appStore.instrumentListStore!,
                             list,
                             {
@@ -1559,7 +1560,7 @@ const EnvelopeChartsHeader = observer(
                 newCurrent[1].time = this.list.data.duration;
 
                 this.props.appStore.undoManager!.addCommand(
-                    "Edit envelope list",
+                    translateProjectEditorLabel("Edit envelope list"),
                     this.props.appStore.instrumentListStore!,
                     this.list,
                     {
@@ -1595,7 +1596,7 @@ const EnvelopeChartsHeader = observer(
                 newVoltage[1].time = this.list.data.duration;
 
                 this.props.appStore.undoManager!.addCommand(
-                    "Edit envelope list",
+                    translateProjectEditorLabel("Edit envelope list"),
                     this.props.appStore.instrumentListStore!,
                     this.list,
                     {
@@ -1629,7 +1630,7 @@ const EnvelopeChartsHeader = observer(
                 newCurrent[1].time = this.list.data.duration;
 
                 this.props.appStore.undoManager!.addCommand(
-                    "Edit envelope list",
+                    translateProjectEditorLabel("Edit envelope list"),
                     this.props.appStore.instrumentListStore!,
                     this.list,
                     {
@@ -1650,28 +1651,28 @@ const EnvelopeChartsHeader = observer(
                     <Toolbar>
                         <Toolbar>
                             <ButtonAction
-                                text="Edit Properties"
+                                text={translateProjectEditorLabel("Edit Properties")}
                                 className="btn-secondary"
-                                title="Edit properties"
+                                title={translateProjectEditorLabel("Edit properties")}
                                 onClick={this.editProperties}
                             />
                             <DropdownButtonAction
-                                text="Clear Points"
-                                title="Clear points"
+                                text={translateProjectEditorLabel("Clear Points")}
+                                title={translateProjectEditorLabel("Clear points")}
                                 className="btn-secondary"
                             >
                                 <DropdownItem
-                                    text="Clear All Points"
+                                    text={translateProjectEditorLabel("Clear All Points")}
                                     onClick={this.clearAllPoints}
                                     disabled={!this.canClearAllPoints}
                                 />
                                 <DropdownItem
-                                    text="Clear All Voltage Points"
+                                    text={translateProjectEditorLabel("Clear All Voltage Points")}
                                     onClick={this.clearAllVoltagePoints}
                                     disabled={!this.canClearAllVoltagePoints}
                                 />
                                 <DropdownItem
-                                    text="Clear All Current Points"
+                                    text={translateProjectEditorLabel("Clear All Current Points")}
                                     onClick={this.clearAllCurrentPoints}
                                     disabled={!this.canClearAllCurrentPoints}
                                 />

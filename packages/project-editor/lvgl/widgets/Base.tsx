@@ -5,6 +5,7 @@ import { observer } from "mobx-react";
 import { Rect } from "eez-studio-shared/geometry";
 
 import { humanize } from "eez-studio-shared/string";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { Checkbox } from "project-editor/ui-components/PropertyGrid/Checkbox";
 
 import {
@@ -102,25 +103,25 @@ import type { IMenuItem } from "project-editor/core/menu";
 
 const generalGroup: IPropertyGridGroupDefinition = {
     id: "lvgl-general",
-    title: "General",
+    title: translateProjectEditorLabel("General"),
     position: 0
 };
 
 export const flagsGroup: IPropertyGridGroupDefinition = {
     id: "lvgl-flags",
-    title: "Flags",
+    title: translateProjectEditorLabel("Flags"),
     position: 4
 };
 
 const styleGroup: IPropertyGridGroupDefinition = {
     id: "lvgl-style",
-    title: "Style",
+    title: translateProjectEditorLabel("Style"),
     position: 3
 };
 
 export const statesGroup: IPropertyGridGroupDefinition = {
     id: "lvgl-states",
-    title: "States",
+    title: translateProjectEditorLabel("States"),
     position: 4
 };
 
@@ -660,8 +661,8 @@ export class LVGLWidget extends Widget {
                 name: "leftUnit",
                 type: PropertyType.Enum,
                 enumItems: [
-                    { id: "px", label: "Pixels", icon: PX_ICON },
-                    { id: "%", label: "Percent", icon: PERCENT_ICON }
+                    { id: "px", label: translateProjectEditorLabel("Pixels"), icon: PX_ICON },
+                    { id: "%", label: translateProjectEditorLabel("Percent"), icon: PERCENT_ICON }
                 ],
                 enumDisallowUndefined: true,
                 propertyGridGroup: geometryGroup,
@@ -680,8 +681,8 @@ export class LVGLWidget extends Widget {
                 name: "topUnit",
                 type: PropertyType.Enum,
                 enumItems: [
-                    { id: "px", label: "Pixels", icon: PX_ICON },
-                    { id: "%", label: "Percent", icon: PERCENT_ICON }
+                    { id: "px", label: translateProjectEditorLabel("Pixels"), icon: PX_ICON },
+                    { id: "%", label: translateProjectEditorLabel("Percent"), icon: PERCENT_ICON }
                 ],
                 enumDisallowUndefined: true,
                 propertyGridGroup: geometryGroup,
@@ -700,9 +701,9 @@ export class LVGLWidget extends Widget {
                 name: "widthUnit",
                 type: PropertyType.Enum,
                 enumItems: [
-                    { id: "px", label: "Pixels", icon: PX_ICON },
-                    { id: "%", label: "Percent", icon: PERCENT_ICON },
-                    { id: "content", label: "Content", icon: FIT_WIDTH_TO_CONTENT_ICON }
+                    { id: "px", label: translateProjectEditorLabel("Pixels"), icon: PX_ICON },
+                    { id: "%", label: translateProjectEditorLabel("Percent"), icon: PERCENT_ICON },
+                    { id: "content", label: translateProjectEditorLabel("Content"), icon: FIT_WIDTH_TO_CONTENT_ICON }
                 ],
                 enumDisallowUndefined: true,
                 propertyGridGroup: geometryGroup,
@@ -721,9 +722,9 @@ export class LVGLWidget extends Widget {
                 name: "heightUnit",
                 type: PropertyType.Enum,
                 enumItems: [
-                    { id: "px", label: "Pixels", icon: PX_ICON },
-                    { id: "%", label: "Percent", icon: PERCENT_ICON },
-                    { id: "content", label: "Content", icon: FIT_HEIGHT_TO_CONTENT_ICON }
+                    { id: "px", label: translateProjectEditorLabel("Pixels"), icon: PX_ICON },
+                    { id: "%", label: translateProjectEditorLabel("Percent"), icon: PERCENT_ICON },
+                    { id: "content", label: translateProjectEditorLabel("Content"), icon: FIT_HEIGHT_TO_CONTENT_ICON }
                 ],
                 enumDisallowUndefined: true,
                 propertyGridGroup: geometryGroup,

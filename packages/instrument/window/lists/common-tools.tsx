@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, action, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
@@ -78,7 +79,7 @@ export const CommonTools = observer(
                                 <td>
                                     <button
                                         className="btn btn-secondary"
-                                        title="Zoom to fit range"
+                                        title={translateProjectEditorLabel("Zoom to fit range")}
                                         onClick={
                                             this.props.chartsController.zoomAll
                                         }
@@ -90,7 +91,7 @@ export const CommonTools = observer(
                                     </button>
                                     <button
                                         className="btn btn-secondary"
-                                        title="Zoom to fit range"
+                                        title={translateProjectEditorLabel("Zoom to fit range")}
                                         onClick={this.zoomToFitRange}
                                     >
                                         Zoom to Fit Range
@@ -98,7 +99,7 @@ export const CommonTools = observer(
                                 </td>
                             )}
                             <td>
-                                <label>Display</label>
+                                <label>{translateProjectEditorLabel("Display")}</label>
                             </td>
                             <td>
                                 <label className="form-check-label">
@@ -107,10 +108,10 @@ export const CommonTools = observer(
                                         value={displayOption.get()}
                                         onChange={this.onDisplayOptionChange}
                                     >
-                                        <option value="split">Split</option>
-                                        <option value="voltage">Voltage</option>
-                                        <option value="current">Current</option>
-                                        <option value="both">Both</option>
+                                        <option value="split">{translateProjectEditorLabel("Split")}</option>
+                                        <option value="voltage">{translateProjectEditorLabel("Voltage")}</option>
+                                        <option value="current">{translateProjectEditorLabel("Current")}</option>
+                                        <option value="both">{translateProjectEditorLabel("Both")}</option>
                                     </select>
                                 </label>
                             </td>

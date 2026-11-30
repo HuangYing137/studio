@@ -28,6 +28,7 @@ import type { InstrumentAppStore } from "instrument/window/app-store";
 import type { IScriptHistoryItemMessage } from "instrument/window/history/items/script";
 
 import { isArray } from "eez-studio-shared/util";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -577,18 +578,18 @@ export function executeShortcut(
     shortcut: IShortcut
 ) {
     if (isShorcutRunning()) {
-        error("Shortcut is running!", undefined);
+        error(translateProjectEditorLabel("Shortcut is running!"), undefined);
         return;
     }
 
     if (!appStore.instrument.isConnected) {
-        info("Not connected to the instrument.", undefined);
+        info(translateProjectEditorLabel("Not connected to the instrument."), undefined);
         return;
     }
 
     if (shortcut.requiresConfirmation) {
         confirm(
-            `Do you want to execute "${shortcut.name}" shortcut?`,
+            translateProjectEditorLabel('Do you want to execute "{0}" shortcut?').replace("{0}", shortcut.name),
             undefined,
             () => doExecuteShortcut(appStore, shortcut)
         );

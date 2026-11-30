@@ -13,6 +13,7 @@ import { ProjectContext } from "project-editor/project/context";
 import type { IEezObject } from "./object";
 
 import { isArray } from "eez-studio-shared/util";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 export async function confirm(
     message: string,
@@ -25,7 +26,7 @@ export async function confirm(
         message: message,
         detail: detail,
         noLink: true,
-        buttons: ["Yes", "No"],
+        buttons: [translateProjectEditorLabel("Yes"), translateProjectEditorLabel("No")],
         cancelId: 1
     });
     const buttonIndex = result.response;
@@ -41,7 +42,7 @@ export function info(message: string, detail?: string) {
         message: message,
         detail: detail,
         noLink: true,
-        buttons: ["OK"],
+        buttons: [translateProjectEditorLabel("OK")],
         cancelId: 1
     });
 }

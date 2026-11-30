@@ -1,5 +1,6 @@
 import path from "path";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     observable,
     action,
@@ -217,7 +218,7 @@ export class InputActionComponent extends ActionComponent {
             },
             {
                 name: "inputType",
-                displayName: "Type",
+                displayName: translateProjectEditorLabel("Type"),
                 type: PropertyType.String,
                 propertyGridColumnComponent: VariableTypeUI,
                 propertyGridGroup: specificGroup
@@ -310,7 +311,7 @@ export class OutputActionComponent extends ActionComponent {
             },
             {
                 name: "outputType",
-                displayName: "Type",
+                displayName: translateProjectEditorLabel("Type"),
                 type: PropertyType.String,
                 propertyGridColumnComponent: VariableTypeUI,
                 propertyGridGroup: specificGroup
@@ -394,8 +395,8 @@ export class EvalExprActionComponent extends ActionComponent {
         enabledInComponentPalette: (projectType: ProjectType, projectStore?: ProjectStore) =>
             projectType !== ProjectType.EEZ_GUI_LITE &&
             (!projectStore || !projectStore.projectTypeTraits.isEezFlowLite),
-        label: () => "Evaluate",
-        componentPaletteLabel: "Evaluate",
+        label: () => translateProjectEditorLabel("Evaluate"),
+        componentPaletteLabel: translateProjectEditorLabel("Evaluate"),
         properties: [
             makeExpressionProperty(
                 {
@@ -468,13 +469,13 @@ export class EvalExprActionComponent extends ActionComponent {
 export class WatchVariableActionComponent extends ActionComponent {
     static classInfo = makeDerivedClassInfo(ActionComponent.classInfo, {
         flowComponentId: COMPONENT_TYPE_WATCH_VARIABLE_ACTION,
-        label: () => "Watch",
-        componentPaletteLabel: "Watch",
+        label: () => translateProjectEditorLabel("Watch"),
+        componentPaletteLabel: translateProjectEditorLabel("Watch"),
         properties: [
             makeExpressionProperty(
                 {
                     name: "variable",
-                    displayName: "Expression",
+                    displayName: translateProjectEditorLabel("Expression"),
                     type: PropertyType.MultilineText,
                     propertyGridGroup: specificGroup
                 },
@@ -541,7 +542,7 @@ export class WatchVariableActionComponent extends ActionComponent {
             },
             {
                 name: "variable",
-                displayName: "changed",
+                displayName: translateProjectEditorLabel("changed"),
                 type: "any" as ValueType,
                 isSequenceOutput: false,
                 isOptionalOutput: false
@@ -563,8 +564,8 @@ export class WatchVariableActionComponent extends ActionComponent {
 
 export class EvalJSExprActionComponent extends ActionComponent {
     static classInfo = makeDerivedClassInfo(ActionComponent.classInfo, {
-        label: () => "Eval JS",
-        componentPaletteLabel: "Eval JS",
+        label: () => translateProjectEditorLabel("Eval JS"),
+        componentPaletteLabel: translateProjectEditorLabel("Eval JS"),
         componentPaletteGroupName: "Dashboard Specific",
         properties: [
             {
@@ -821,7 +822,7 @@ export class SetVariableActionComponent extends ActionComponent {
         properties: [
             {
                 name: "entries",
-                displayName: "Set variable entries",
+                displayName: translateProjectEditorLabel("Set variable entries"),
                 type: PropertyType.Array,
                 typeClass: SetVariableEntry,
                 propertyGridGroup: specificGroup,
@@ -940,21 +941,21 @@ class SwitchTest extends EezObject {
             makeExpressionProperty(
                 {
                     name: "condition",
-                    displayName: "When",
+                    displayName: translateProjectEditorLabel("When"),
                     type: PropertyType.MultilineText
                 },
                 "boolean"
             ),
             {
                 name: "outputName",
-                displayName: "Then output",
+                displayName: translateProjectEditorLabel("Then output"),
                 type: PropertyType.String,
                 unique: componentOutputUnique
             },
             makeExpressionProperty(
                 {
                     name: "outputValue",
-                    displayName: "With value",
+                    displayName: translateProjectEditorLabel("With value"),
                     type: PropertyType.MultilineText
                 },
                 "any"
@@ -1046,12 +1047,12 @@ class SwitchTest extends EezObject {
 export class SwitchActionComponent extends ActionComponent {
     static classInfo = makeDerivedClassInfo(ActionComponent.classInfo, {
         flowComponentId: COMPONENT_TYPE_SWITCH_ACTION,
-        label: () => "SwitchCase",
-        componentPaletteLabel: "SwitchCase",
+        label: () => translateProjectEditorLabel("SwitchCase"),
+        componentPaletteLabel: translateProjectEditorLabel("SwitchCase"),
         properties: [
             {
                 name: "tests",
-                displayName: "Cases",
+                displayName: translateProjectEditorLabel("Cases"),
                 type: PropertyType.Array,
                 typeClass: SwitchTest,
                 propertyGridGroup: specificGroup,
@@ -1174,7 +1175,7 @@ export class CompareActionComponent extends ActionComponent {
             makeExpressionProperty(
                 {
                     name: "A",
-                    displayName: "A",
+                    displayName: translateProjectEditorLabel("A"),
                     type: PropertyType.MultilineText,
                     propertyGridGroup: specificGroup
                 },
@@ -1183,7 +1184,7 @@ export class CompareActionComponent extends ActionComponent {
             makeExpressionProperty(
                 {
                     name: "B",
-                    displayName: "B",
+                    displayName: translateProjectEditorLabel("B"),
                     type: PropertyType.MultilineText,
                     propertyGridGroup: specificGroup,
                     disabled: (object: CompareActionComponent) => {
@@ -1195,7 +1196,7 @@ export class CompareActionComponent extends ActionComponent {
             makeExpressionProperty(
                 {
                     name: "C",
-                    displayName: "C",
+                    displayName: translateProjectEditorLabel("C"),
                     type: PropertyType.MultilineText,
                     propertyGridGroup: specificGroup,
                     disabled: (object: CompareActionComponent) => {
@@ -1424,14 +1425,14 @@ export class IsTrueActionComponent extends ActionComponent {
             },
             {
                 name: "True",
-                displayName: "Yes",
+                displayName: translateProjectEditorLabel("Yes"),
                 type: "boolean",
                 isSequenceOutput: true,
                 isOptionalOutput: outputIsOptionalIfAtLeastOneOutputExists
             },
             {
                 name: "False",
-                displayName: "No",
+                displayName: translateProjectEditorLabel("No"),
                 type: "boolean",
                 isSequenceOutput: true,
                 isOptionalOutput: outputIsOptionalIfAtLeastOneOutputExists
@@ -1850,7 +1851,7 @@ export class ReadSettingActionComponent extends ActionComponent {
                 typeof key != "string" ||
                 key.trim() == ""
             ) {
-                context.throwError(`Invalid key property`);
+                context.throwError(translateProjectEditorLabel("Invalid key property"));
                 return;
             }
 
@@ -1926,7 +1927,7 @@ export class ReadSettingActionComponent extends ActionComponent {
 export class WriteSettingsActionComponent extends ActionComponent {
     static classInfo = makeDerivedClassInfo(ActionComponent.classInfo, {
         componentPaletteGroupName: "Dashboard Specific",
-        componentPaletteLabel: "WriteSetting",
+        componentPaletteLabel: translateProjectEditorLabel("WriteSetting"),
         properties: [
             makeExpressionProperty(
                 {
@@ -1959,7 +1960,7 @@ export class WriteSettingsActionComponent extends ActionComponent {
                 typeof key != "string" ||
                 key.trim() == ""
             ) {
-                context.throwError(`Invalid key property`);
+                context.throwError(translateProjectEditorLabel("Invalid key property"));
                 return;
             }
 
@@ -2101,7 +2102,7 @@ export class PlayAudioActionComponent extends ActionComponent {
         execute: (context: IDashboardComponentContext) => {
             const audioFile = context.evalProperty<string>("audioFile");
             if (audioFile == undefined) {
-                context.throwError(`Invalid Audio file property`);
+                context.throwError(translateProjectEditorLabel("Invalid Audio file property"));
                 return;
             }
 
@@ -2504,14 +2505,14 @@ export class DynamicCallActionActionComponent extends ActionComponent {
             const actionName = context.evalProperty<string>("action");
 
             if (actionName == undefined || typeof actionName != "string") {
-                context.throwError(`Invalid action name property`);
+                context.throwError(translateProjectEditorLabel("Invalid action name property"));
                 return;
             }
 
             const flowIndex =
                 context.WasmFlowRuntime.assetsMap.actionFlowIndexes[actionName];
             if (flowIndex == undefined) {
-                context.throwError(`Invalid action name: ${actionName}`);
+                context.throwError(translateProjectEditorLabel("Invalid action name: {0}").replace("{0}", actionName));
                 return;
             }
 
@@ -3022,14 +3023,14 @@ export class OnEventActionComponent extends ActionComponent {
                             .isDashboard
                     ) {
                         return [
-                            { id: "page_open", label: "Page open" },
-                            { id: "page_close", label: "Page close" },
-                            { id: "keydown", label: "Keydown" }
+                            { id: "page_open", label: translateProjectEditorLabel("Page open") },
+                            { id: "page_close", label: translateProjectEditorLabel("Page close") },
+                            { id: "keydown", label: translateProjectEditorLabel("Keydown") }
                         ];
                     }
                     return [
-                        { id: "page_open", label: "Page open" },
-                        { id: "page_close", label: "Page close" }
+                        { id: "page_open", label: translateProjectEditorLabel("Page open") },
+                        { id: "page_close", label: translateProjectEditorLabel("Page close") }
                     ];
                 },
                 propertyGridGroup: specificGroup
@@ -3133,9 +3134,9 @@ export class ShowPageActionComponent extends ActionComponent {
                 name: "mode",
                 type: PropertyType.Enum,
                 enumItems: [
-                    { id: "replace", label: "Replace" },
-                    { id: "push", label: "Push" },
-                    { id: "set", label: "Set" }
+                    { id: "replace", label: translateProjectEditorLabel("Replace") },
+                    { id: "push", label: translateProjectEditorLabel("Push") },
+                    { id: "set", label: translateProjectEditorLabel("Set") }
                 ],
                 enumDisallowUndefined: true,
                 propertyGridGroup: specificGroup,
@@ -3253,9 +3254,9 @@ export class ShowMessageBoxActionComponent extends ActionComponent {
                 name: "messageType",
                 type: PropertyType.Enum,
                 enumItems: [
-                    { id: MESSAGE_BOX_TYPE_INFO, label: "Info" },
-                    { id: MESSAGE_BOX_TYPE_ERROR, label: "Error" },
-                    { id: MESSAGE_BOX_TYPE_QUESTION, label: "Question" }
+                    { id: MESSAGE_BOX_TYPE_INFO, label: translateProjectEditorLabel("Info") },
+                    { id: MESSAGE_BOX_TYPE_ERROR, label: translateProjectEditorLabel("Error") },
+                    { id: MESSAGE_BOX_TYPE_QUESTION, label: translateProjectEditorLabel("Question") }
                 ],
                 propertyGridGroup: specificGroup
             },
@@ -3690,8 +3691,8 @@ export class SetPageDirectionActionComponent extends ActionComponent {
                 name: "direction",
                 type: PropertyType.Enum,
                 enumItems: [
-                    { id: "LTR", label: "LTR" },
-                    { id: "RTL", label: "RTL" }
+                    { id: "LTR", label: translateProjectEditorLabel("Left to right (LTR)") },
+                    { id: "RTL", label: translateProjectEditorLabel("Right to left (RTL)") }
                 ],
                 propertyGridGroup: specificGroup
             }
@@ -4067,7 +4068,7 @@ export class ClipboardWriteActionComponent extends ActionComponent {
                     data instanceof Uint8Array
                 )
             ) {
-                context.throwError(`Invalid data property`);
+                context.throwError(translateProjectEditorLabel("Invalid data property"));
                 return;
             }
 
@@ -4124,7 +4125,7 @@ export class ClipboardWriteActionComponent extends ActionComponent {
 export class NoopActionComponent extends ActionComponent {
     static classInfo = makeDerivedClassInfo(ActionComponent.classInfo, {
         flowComponentId: COMPONENT_TYPE_NOOP_ACTION,
-        componentPaletteLabel: "NoOp",
+        componentPaletteLabel: translateProjectEditorLabel("NoOp"),
         properties: [
             {
                 name: "name",
@@ -4614,7 +4615,7 @@ export class LabelOutActionComponent extends ActionComponent {
             </svg>
         ),
         componentHeaderColor: "#c9e4de",
-        componentPaletteLabel: "Label OUT",
+        componentPaletteLabel: translateProjectEditorLabel("Label OUT"),
 
         properties: [
             {
@@ -4749,11 +4750,11 @@ export class LabelOutActionComponent extends ActionComponent {
                     </svg>
                     <ComponentInputSpan
                         componentInput={this.inputs[0]}
-                        title="Sequence input"
+                        title={translateProjectEditorLabel("Sequence input")}
                     />
                     <div className="title empty-content" style={titleStyle}>
                         <span className="title-text">
-                            {this.label ? this.label : "<No Label>"}
+                            {this.label ? this.label : translateProjectEditorLabel("<No Label>")}
                         </span>
                     </div>
                 </div>
@@ -4774,7 +4775,7 @@ export class LabelInActionComponent extends ActionComponent {
             </svg>
         ),
         componentHeaderColor: "#c9e4de",
-        componentPaletteLabel: "Label IN",
+        componentPaletteLabel: translateProjectEditorLabel("Label IN"),
 
         properties: [
             {
@@ -4881,7 +4882,7 @@ export class LabelInActionComponent extends ActionComponent {
                 <div className="title-enclosure">
                     <div className="title empty-content" style={titleStyle}>
                         <span className="title-text">
-                            {this.label ? this.label : "<No Label>"}
+                            {this.label ? this.label : translateProjectEditorLabel("<No Label>")}
                         </span>
                     </div>
                     <svg
@@ -4899,7 +4900,7 @@ export class LabelInActionComponent extends ActionComponent {
                     </svg>
                     <ComponentOutputSpan
                         componentOutput={this.outputs[0]}
-                        title="Sequence output"
+                        title={translateProjectEditorLabel("Sequence output")}
                     />
                 </div>
             </>
@@ -4948,7 +4949,7 @@ export class PrintToPDFActionComponent extends ActionComponent {
         execute: (context: IDashboardComponentContext) => {
             const widget = context.evalProperty<number>("widget");
             if (widget == undefined) {
-                context.throwError(`Invalid Widget property`);
+                context.throwError(translateProjectEditorLabel("Invalid Widget property"));
                 return;
             }
 
@@ -4956,7 +4957,7 @@ export class PrintToPDFActionComponent extends ActionComponent {
                 context.WasmFlowRuntime.getWidgetHandleInfo(widget);
 
             if (!widgetInfo) {
-                context.throwError(`Invalid Widget handle`);
+                context.throwError(translateProjectEditorLabel("Invalid Widget handle"));
                 return;
             }
 
@@ -4970,18 +4971,18 @@ export class PrintToPDFActionComponent extends ActionComponent {
                 widgetContext.getComponentExecutionState<any>();
 
             if (!executionState) {
-                context.throwError(`Widget not initialized`);
+                context.throwError(translateProjectEditorLabel("Widget not initialized"));
                 return;
             }
 
             if (!executionState.printWidget) {
-                context.throwError(`Widget doesn't support printing`);
+                context.throwError(translateProjectEditorLabel("Widget doesn't support printing"));
                 return;
             }
 
             const options = context.evalProperty<any>("options");
             if (options != undefined && typeof options != "object") {
-                context.throwError(`Invalid Options property`);
+                context.throwError(translateProjectEditorLabel("Invalid Options property"));
                 return;
             }
 
@@ -5047,7 +5048,7 @@ export class FocusWidgetActionComponent extends ActionComponent {
         execute: (context: IDashboardComponentContext) => {
             const widget = context.evalProperty<number>("widget");
             if (widget == undefined) {
-                context.throwError(`Invalid Widget property`);
+                context.throwError(translateProjectEditorLabel("Invalid Widget property"));
                 return;
             }
 
@@ -5055,7 +5056,7 @@ export class FocusWidgetActionComponent extends ActionComponent {
                 context.WasmFlowRuntime.getWidgetHandleInfo(widget);
 
             if (!widgetInfo) {
-                context.throwError(`Invalid Widget handle`);
+                context.throwError(translateProjectEditorLabel("Invalid Widget handle"));
                 return;
             }
 
@@ -5069,12 +5070,12 @@ export class FocusWidgetActionComponent extends ActionComponent {
                 widgetContext.getComponentExecutionState<any>();
 
             if (!executionState) {
-                context.throwError(`Widget not initialized`);
+                context.throwError(translateProjectEditorLabel("Widget not initialized"));
                 return;
             }
 
             if (!executionState.focus) {
-                context.throwError(`Widget doesn't support focus`);
+                context.throwError(translateProjectEditorLabel("Widget doesn't support focus"));
                 return;
             }
 

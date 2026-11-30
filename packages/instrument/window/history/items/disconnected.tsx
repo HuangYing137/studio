@@ -3,6 +3,7 @@ import { computed, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
 import { formatDuration, formatDateTimeLong } from "eez-studio-shared/util";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import type { IAppStore } from "instrument/window/history/history";
 import { HistoryItem } from "instrument/window/history/item";
@@ -57,11 +58,7 @@ export const DisconnectedHistoryItemComponent = observer(
                         </small>
                         <PreventDraggable tag="span">
                             <span>
-                                DISCONNECTED
-                                {this.message.duration !== undefined
-                                    ? " after " +
-                                      formatDuration(this.message.duration)
-                                    : ""}
+                                {translateProjectEditorLabel(this.message.duration !== undefined ? "DISCONNECTED after {0}" : "DISCONNECTED").replace("{0}", this.message.duration !== undefined ? formatDuration(this.message.duration) : "")}
                             </span>
 
                             {this.message.error && (
@@ -91,9 +88,9 @@ export class DisconnectedHistoryItem extends HistoryItem {
             }
         }
 
-        let text = "DISCONNECTED";
+        let text = translateProjectEditorLabel("DISCONNECTED");
         if (message.duration !== undefined) {
-            text += " after " + formatDuration(message.duration);
+            text = translateProjectEditorLabel("DISCONNECTED after {0}").replace("{0}", formatDuration(message.duration));
         }
         if (message.error) {
             text += " / " + message.error;

@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { dialog, getCurrentWindow } from "@electron/remote";
 import React from "react";
 import {
@@ -152,14 +153,14 @@ const MasterView = observer(
                     fields: [
                         {
                             name: "name",
-                            displayName: "Notebook name",
+                            displayName: translateProjectEditorLabel("Notebook name"),
                             type: "string",
                             validators: [
                                 validators.required,
                                 validators.unique(
                                     {},
                                     values(notebooks),
-                                    "Notebook with the same name already exists"
+                                    translateProjectEditorLabel("Notebook with the same name already exists")
                                 )
                             ]
                         }
@@ -170,7 +171,7 @@ const MasterView = observer(
                 }
             })
                 .then(result => {
-                    beginTransaction("Add notebook");
+                    beginTransaction(translateProjectEditorLabel("Add notebook"));
                     const notebookId = addNotebook(result.values);
                     commitTransaction();
 
@@ -196,10 +197,10 @@ const MasterView = observer(
                 properties: ["openFile"],
                 filters: [
                     {
-                        name: "EEZ Notebook files",
+                        name: translateProjectEditorLabel("EEZ Notebook files"),
                         extensions: ["eez-notebook"]
                     },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                 ]
             });
             const filePaths = result.filePaths;
@@ -210,7 +211,7 @@ const MasterView = observer(
 
         removeNotebook = () => {
             confirm("Are you sure?", undefined, () => {
-                beginTransaction("Remove notebook");
+                beginTransaction(translateProjectEditorLabel("Remove notebook"));
                 deleteNotebook(
                     toJS(notebooksHomeSectionStore.selectedNotebook!)
                 );
@@ -228,14 +229,14 @@ const MasterView = observer(
                     fields: [
                         {
                             name: "name",
-                            displayName: "Name",
+                            displayName: translateProjectEditorLabel("Name"),
                             type: "string",
                             validators: [
                                 validators.required,
                                 validators.unique(
                                     notebooksHomeSectionStore.selectedNotebook,
                                     values(notebooks),
-                                    "Notebook with the same name already exists"
+                                    translateProjectEditorLabel("Notebook with the same name already exists")
                                 )
                             ]
                         }
@@ -244,7 +245,7 @@ const MasterView = observer(
                 values: notebooksHomeSectionStore.selectedNotebook
             })
                 .then(result => {
-                    beginTransaction("Rename notebook");
+                    beginTransaction(translateProjectEditorLabel("Rename notebook"));
                     updateNotebook(
                         Object.assign(
                             {},
@@ -265,21 +266,21 @@ const MasterView = observer(
                             key="notebook/export"
                             icon="material:add"
                             iconSize={16}
-                            title="Add notebook"
+                            title=translateProjectEditorLabel("Add notebook")
                         >
                             <DropdownItem
-                                text="Add an empty notebook"
+                                text=translateProjectEditorLabel("Add an empty notebook")
                                 onClick={this.addNotebook}
                             />
                             <DropdownItem
-                                text="Import notebook from file"
+                                text=translateProjectEditorLabel("Import notebook from file")
                                 onClick={this.importNotebook}
                             />
                         </DropdownIconAction>
                         <IconAction
                             icon="material:delete"
                             iconSize={16}
-                            title="Remove notebook"
+                            title=translateProjectEditorLabel("Remove notebook")
                             enabled={
                                 !!notebooksHomeSectionStore.selectedNotebook
                             }
@@ -288,7 +289,7 @@ const MasterView = observer(
                         <IconAction
                             icon="material:edit"
                             iconSize={16}
-                            title="Change notebook name"
+                            title=translateProjectEditorLabel("Change notebook name")
                             enabled={
                                 !!notebooksHomeSectionStore.selectedNotebook
                             }
@@ -297,7 +298,7 @@ const MasterView = observer(
                         <IconAction
                             icon="material:delete_sweep"
                             iconSize={16}
-                            title="Show deleted notebooks"
+                            title=translateProjectEditorLabel("Show deleted notebooks")
                             enabled={deletedNotebooks.size > 0}
                             onClick={this.showDeletedNotebooks}
                         />

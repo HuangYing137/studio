@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import fs from "fs";
 import path from "path";
 import { observable, computed, makeObservable } from "mobx";
@@ -84,7 +85,7 @@ const propertyMenu = (props: PropertyProps): IMenuItem[] => {
         const cssAttributeName = props.propertyInfo.cssAttributeName;
         if (cssAttributeName) {
             menuItems.push({
-                label: "Help",
+                label: t("Help"),
                 click: () => {
                     openCssHelpPage(cssAttributeName);
                 }
@@ -99,7 +100,7 @@ const backgroundColorPropertyMenu = (props: PropertyProps): IMenuItem[] => {
     let menuItems: IMenuItem[] = [];
 
     menuItems.push({
-        label: "Transparent",
+        label: t("Transparent"),
         click: () => {
             props.objects.forEach(object =>
                 updateObject(object, {
@@ -111,7 +112,7 @@ const backgroundColorPropertyMenu = (props: PropertyProps): IMenuItem[] => {
 
     if (isDashboardProject(props.objects[0])) {
         menuItems.push({
-            label: "Help",
+            label: t("Help"),
             click: () => {
                 openCssHelpPage("background-color");
             }
@@ -276,7 +277,7 @@ export class VariantRule extends EezObject {
                 type: PropertyType.Enum,
                 enumItems: (object: IEezObject) => [
                     ...getStyleVariantEnumItems(object),
-                    { id: WIDGET_VARIANT_NONE, label: "None" }
+                    { id: WIDGET_VARIANT_NONE, label: t("None") }
                 ]
             },
             variantRuleConditionProperty
@@ -435,7 +436,7 @@ const useStyleProperty: PropertyInfo = {
 
         if (isAnyPropertyModified(props)) {
             menuItems.push({
-                label: "Reset All Modifications",
+                label: t("Reset All Modifications"),
                 click: () => {
                     const propertyValues: any = {};
                     properties.forEach(propertyInfo => {
@@ -451,11 +452,11 @@ const useStyleProperty: PropertyInfo = {
                 const object = props.objects[0] as Style;
 
                 menuItems.push({
-                    label: "Create New Style",
+                    label: t("Create New Style"),
                     click: () => {
                         return showGenericDialog({
                             dialogDefinition: {
-                                title: "New Style",
+                                title: t("New Style"),
                                 fields: [
                                     {
                                         name: "name",
@@ -526,7 +527,7 @@ const useStyleProperty: PropertyInfo = {
                 const style = (props.objects[0] as Style).parentStyle;
                 if (style) {
                     menuItems.push({
-                        label: "Update Style",
+                        label: t("Update Style"),
                         click: () => {
                             projectStore.undoManager.setCombineCommands(true);
 
@@ -792,7 +793,7 @@ const activeColorProperty: PropertyInfo = {
 
 const activeBackgroundColorProperty: PropertyInfo = {
     name: "activeBackgroundColor",
-    displayName: "Active back. color",
+    displayName: t("Active back. color"),
     type: PropertyType.ThemedColor,
     referencedObjectCollectionPath: "colors",
     defaultValue: "#ffffff",
@@ -815,7 +816,7 @@ const focusColorProperty: PropertyInfo = {
 
 const focusBackgroundColorProperty: PropertyInfo = {
     name: "focusBackgroundColor",
-    displayName: "Focus back. color",
+    displayName: t("Focus back. color"),
     type: PropertyType.ThemedColor,
     referencedObjectCollectionPath: "colors",
     defaultValue: "#000000",
@@ -1009,7 +1010,7 @@ const variantProperty: PropertyInfo = {
 const letterSpacingProperty: PropertyInfo = {
     name: "letterSpacing",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Letter spacing",
+    displayName: t("Letter spacing"),
     type: PropertyType.Number,
     defaultValue: 0,
     inheritable: true,
@@ -1019,7 +1020,7 @@ const letterSpacingProperty: PropertyInfo = {
 const lineHeightProperty: PropertyInfo = {
     name: "lineHeight",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Line height",
+    displayName: t("Line height"),
     type: PropertyType.Number,
     defaultValue: 0,
     inheritable: true,
@@ -1039,7 +1040,7 @@ const ellipsisProperty: PropertyInfo = {
 const focusRingWidthProperty: PropertyInfo = {
     name: "focusRingWidth",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Focus ring width",
+    displayName: t("Focus ring width"),
     type: PropertyType.Number,
     defaultValue: 0,
     inheritable: true,
@@ -1049,7 +1050,7 @@ const focusRingWidthProperty: PropertyInfo = {
 const focusRingOffsetProperty: PropertyInfo = {
     name: "focusRingOffset",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Focus ring offset",
+    displayName: t("Focus ring offset"),
     type: PropertyType.Number,
     defaultValue: 0,
     inheritable: true,
@@ -1059,7 +1060,7 @@ const focusRingOffsetProperty: PropertyInfo = {
 const focusRingColorProperty: PropertyInfo = {
     name: "focusRingColor",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Focus ring color",
+    displayName: t("Focus ring color"),
     type: PropertyType.ThemedColor,
     referencedObjectCollectionPath: "colors",
     defaultValue: "transparent",
@@ -1071,7 +1072,7 @@ const focusRingColorProperty: PropertyInfo = {
 const shadowOffsetXProperty: PropertyInfo = {
     name: "shadowOffsetX",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Shadow offset X",
+    displayName: t("Shadow offset X"),
     type: PropertyType.Number,
     defaultValue: 0,
     inheritable: true,
@@ -1081,7 +1082,7 @@ const shadowOffsetXProperty: PropertyInfo = {
 const shadowOffsetYProperty: PropertyInfo = {
     name: "shadowOffsetY",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Shadow offset Y",
+    displayName: t("Shadow offset Y"),
     type: PropertyType.Number,
     defaultValue: 0,
     inheritable: true,
@@ -1091,7 +1092,7 @@ const shadowOffsetYProperty: PropertyInfo = {
 const shadowBlurProperty: PropertyInfo = {
     name: "shadowBlur",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Shadow blur",
+    displayName: t("Shadow blur"),
     type: PropertyType.Number,
     defaultValue: 0,
     inheritable: true,
@@ -1101,7 +1102,7 @@ const shadowBlurProperty: PropertyInfo = {
 const shadowSpreadProperty: PropertyInfo = {
     name: "shadowSpread",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Shadow spread",
+    displayName: t("Shadow spread"),
     type: PropertyType.Number,
     defaultValue: 0,
     inheritable: true,
@@ -1111,7 +1112,7 @@ const shadowSpreadProperty: PropertyInfo = {
 const shadowColorProperty: PropertyInfo = {
     name: "shadowColor",
     shownInOtherPropertyGridRow: isInStyleSection,
-    displayName: "Shadow color",
+    displayName: t("Shadow color"),
     type: PropertyType.ThemedColor,
     referencedObjectCollectionPath: "colors",
     defaultValue: "transparent",
@@ -1129,19 +1130,19 @@ const NUMBER_PROPERTY_RANGES: {
     max: number;
     integer: boolean;
 }[] = [
-    { name: "letterSpacing", label: "Letter spacing", min: -100, max: 100, integer: false },
-    { name: "lineHeight", label: "Line height", min: 0, max: 1000, integer: true },
-    { name: "focusRingWidth", label: "Focus ring width", min: 0, max: 255, integer: true },
-    { name: "focusRingOffset", label: "Focus ring offset", min: 0, max: 255, integer: true },
-    { name: "shadowOffsetX", label: "Shadow offset X", min: -128, max: 127, integer: true },
-    { name: "shadowOffsetY", label: "Shadow offset Y", min: -128, max: 127, integer: true },
-    { name: "shadowBlur", label: "Shadow blur", min: 0, max: 255, integer: true },
-    { name: "shadowSpread", label: "Shadow spread", min: -128, max: 127, integer: true }
+    { name: "letterSpacing", label: t("Letter spacing"), min: -100, max: 100, integer: false },
+    { name: "lineHeight", label: t("Line height"), min: 0, max: 1000, integer: true },
+    { name: "focusRingWidth", label: t("Focus ring width"), min: 0, max: 255, integer: true },
+    { name: "focusRingOffset", label: t("Focus ring offset"), min: 0, max: 255, integer: true },
+    { name: "shadowOffsetX", label: t("Shadow offset X"), min: -128, max: 127, integer: true },
+    { name: "shadowOffsetY", label: t("Shadow offset Y"), min: -128, max: 127, integer: true },
+    { name: "shadowBlur", label: t("Shadow blur"), min: 0, max: 255, integer: true },
+    { name: "shadowSpread", label: t("Shadow spread"), min: -128, max: 127, integer: true }
 ];
 
 const cssProperty: PropertyInfo = {
     name: "css",
-    displayName: "Additional CSS",
+    displayName: t("Additional CSS"),
     type: PropertyType.CSS,
     cssAttributeName: "css",
     nonInheritable: true,
@@ -1152,7 +1153,7 @@ const cssProperty: PropertyInfo = {
 export const dynamicCssProperty = makeExpressionProperty(
     {
         name: "dynamicCSS",
-        displayName: "Dynamic CSS",
+        displayName: t("Dynamic CSS"),
         type: PropertyType.MultilineText,
         disabled: (object: IEezObject, propertyInfo: PropertyInfo) => {
             if (isNotDashboardProject(object)) {
@@ -1169,7 +1170,7 @@ export const dynamicCssProperty = makeExpressionProperty(
 
 const cssPreviewProperty: PropertyInfo = {
     name: "cssPreview",
-    displayName: "CSS preview",
+    displayName: t("CSS preview"),
     type: PropertyType.CSS,
     disabled: isNotDashboardProject,
     readOnlyInPropertyGrid: true,
@@ -1178,7 +1179,7 @@ const cssPreviewProperty: PropertyInfo = {
 
 const alwaysBuildProperty: PropertyInfo = {
     name: "alwaysBuild",
-    displayName: "Always add to the generated code",
+    displayName: t("Always add to the generated code"),
     type: PropertyType.Boolean,
     defaultValue: false,
     inheritable: false,
@@ -1520,7 +1521,7 @@ export class Style extends EezObject {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Style",
+                    title: t("New Style"),
                     fields: [
                         {
                             name: "name",
@@ -4046,10 +4047,10 @@ export function getAdditionalStyleFlowProperties(widget: Widget) {
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-style",
     version: "0.1.0",
-    description: "Styles support for your project",
+    description: t("Styles support for your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Styles",
+    displayName: t("Styles"),
     mandatory: true,
     key: "styles",
     type: PropertyType.Array,

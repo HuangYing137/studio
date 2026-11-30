@@ -25,6 +25,7 @@ import { settings } from "main/settings";
 import { APP_NAME } from "main/util";
 import { undoManager } from "eez-studio-shared/store";
 import { isDev } from "eez-studio-shared/util-electron";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -55,12 +56,12 @@ async function openProjectWithFileDialog(focusedWindow: BaseWindow) {
     const result = await dialog.showOpenDialog(focusedWindow, {
         properties: ["openFile"],
         filters: [
-            { name: "EEZ Project", extensions: ["eez-project"] },
+            { name: translateProjectEditorLabel("EEZ Project"), extensions: ["eez-project"] },
             {
-                name: "EEZ Dashboard",
+                name: translateProjectEditorLabel("EEZ Dashboard"),
                 extensions: ["eez-dashboard"]
             },
-            { name: "All Files", extensions: ["*"] }
+            { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
         ]
     });
     const filePaths = result.filePaths;
@@ -125,14 +126,14 @@ function buildMacOSAppMenu(
         label: APP_NAME,
         submenu: [
             {
-                label: "About " + APP_NAME,
+                label: translateProjectEditorLabel("About {0}").replace("{0}", APP_NAME),
                 click: showAboutBox
             },
             {
                 type: "separator"
             },
             {
-                label: "Services",
+                label: translateProjectEditorLabel("Services"),
                 role: "services",
                 submenu: []
             },
@@ -140,24 +141,24 @@ function buildMacOSAppMenu(
                 type: "separator"
             },
             {
-                label: "Hide " + APP_NAME,
+                label: translateProjectEditorLabel("Hide {0}").replace("{0}", APP_NAME),
                 accelerator: "Command+H",
                 role: "hide"
             },
             {
-                label: "Hide Others",
+                label: translateProjectEditorLabel("Hide Others"),
                 accelerator: "Command+Alt+H",
                 role: "hideOthers"
             },
             {
-                label: "Show All",
+                label: translateProjectEditorLabel("Show All"),
                 role: "unhide"
             },
             {
                 type: "separator"
             },
             {
-                label: "Quit",
+                label: translateProjectEditorLabel("Quit"),
                 accelerator: "Command+Q",
                 click: function () {
                     setForceQuit();
@@ -175,21 +176,21 @@ function buildFileMenu(win: IWindow | undefined) {
 
     fileMenuSubmenu.push(
         {
-            label: "New Project...",
+            label: translateProjectEditorLabel("New Project..."),
             accelerator: "CmdOrCtrl+N",
             click: function (item, focusedWindow) {
                 createNewProject();
             }
         },
         {
-            label: "Add Instrument...",
+            label: translateProjectEditorLabel("Add Instrument..."),
             accelerator: "CmdOrCtrl+Alt+N",
             click: function (item, focusedWindow) {
                 addInstrument();
             }
         },
         {
-            label: "New Window",
+            label: translateProjectEditorLabel("New Window"),
             accelerator: "CmdOrCtrl+Shift+N",
             click: function (item, focusedWindow) {
                 openHomeWindow();
@@ -199,7 +200,7 @@ function buildFileMenu(win: IWindow | undefined) {
             type: "separator"
         },
         {
-            label: "Open...",
+            label: translateProjectEditorLabel("Open..."),
             accelerator: "CmdOrCtrl+O",
             click: (item, focusedWindow) => {
                 if (!focusedWindow) {
@@ -213,7 +214,7 @@ function buildFileMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "Open Recent",
+            label: translateProjectEditorLabel("Open Recent"),
             submenu: settings.mru.map(mru => ({
                 label: mru.filePath,
                 click: function () {
@@ -234,8 +235,8 @@ function buildFileMenu(win: IWindow | undefined) {
                             {
                                 type: "error",
                                 title: "EEZ Studio",
-                                message: "File does not exist.",
-                                detail: `The file '${mru.filePath}' does not seem to exist anymore.`
+                                message: translateProjectEditorLabel("File does not exist."),
+                                detail: translateProjectEditorLabel("The file '{0}' does not seem to exist anymore.").replace("{0}", mru.filePath)
                             }
                         );
                     }
@@ -253,7 +254,7 @@ function buildFileMenu(win: IWindow | undefined) {
                 type: "separator"
             },
             {
-                label: "Reload Project",
+                label: translateProjectEditorLabel("Reload Project"),
                 click: function (item: any, focusedWindow: any) {
                     focusedWindow.webContents.send("reload-project");
                 }
@@ -265,20 +266,20 @@ function buildFileMenu(win: IWindow | undefined) {
                 type: "separator"
             },
             {
-                label: "Load Debug Info...",
+                label: translateProjectEditorLabel("Load Debug Info..."),
                 click: async function (item: any, focusedWindow: any) {
                     const result = await dialog.showOpenDialog(focusedWindow, {
                         properties: ["openFile"],
                         filters: [
                             {
-                                name: "EEZ Debug Info",
+                                name: translateProjectEditorLabel("EEZ Debug Info"),
                                 extensions: ["eez-debug-info"]
                             },
                             {
-                                name: "EEZ Debug Info",
+                                name: translateProjectEditorLabel("EEZ Debug Info"),
                                 extensions: ["eez-debug-info"]
                             },
-                            { name: "All Files", extensions: ["*"] }
+                            { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                         ]
                     });
                     const filePaths = result.filePaths;
@@ -291,7 +292,7 @@ function buildFileMenu(win: IWindow | undefined) {
 
         if (win.state.isDebuggerActive) {
             fileMenuSubmenu.push({
-                label: "Save Debug Info...",
+                label: translateProjectEditorLabel("Save Debug Info..."),
                 click: function (item: any, focusedWindow: any) {
                     saveDebugInfo(focusedWindow);
                 }
@@ -304,16 +305,16 @@ function buildFileMenu(win: IWindow | undefined) {
             type: "separator"
         },
         {
-            label: "Import Instrument Definition...",
+            label: translateProjectEditorLabel("Import Instrument Definition..."),
             click: async function (item: any, focusedWindow: any) {
                 const result = await dialog.showOpenDialog(focusedWindow, {
                     properties: ["openFile"],
                     filters: [
                         {
-                            name: "Instrument Definition Files",
+                            name: translateProjectEditorLabel("Instrument Definition Files"),
                             extensions: ["zip"]
                         },
-                        { name: "All Files", extensions: ["*"] }
+                        { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                     ]
                 });
                 const filePaths = result.filePaths;
@@ -331,7 +332,7 @@ function buildFileMenu(win: IWindow | undefined) {
             },
             {
                 id: "save",
-                label: "Save",
+                label: translateProjectEditorLabel("Save"),
                 accelerator: "CmdOrCtrl+S",
                 click: function (item: any, focusedWindow: any) {
                     if (focusedWindow) {
@@ -340,7 +341,7 @@ function buildFileMenu(win: IWindow | undefined) {
                 }
             },
             {
-                label: "Save As",
+                label: translateProjectEditorLabel("Save As"),
                 accelerator: "CmdOrCtrl+Shift+S",
                 click: function (item: any, focusedWindow: any) {
                     if (focusedWindow) {
@@ -353,7 +354,7 @@ function buildFileMenu(win: IWindow | undefined) {
                 type: "separator"
             },
             {
-                label: "Check",
+                label: translateProjectEditorLabel("Check"),
                 accelerator: "CmdOrCtrl+K",
                 click: function (item: any, focusedWindow: any) {
                     if (focusedWindow) {
@@ -362,7 +363,7 @@ function buildFileMenu(win: IWindow | undefined) {
                 }
             },
             {
-                label: "Build",
+                label: translateProjectEditorLabel("Build"),
                 accelerator: "CmdOrCtrl+B",
                 click: function (item: any, focusedWindow: any) {
                     if (focusedWindow) {
@@ -375,7 +376,7 @@ function buildFileMenu(win: IWindow | undefined) {
         if (win.state.hasExtensionDefinitions) {
             fileMenuSubmenu.push(
                 {
-                    label: "Build Extensions",
+                    label: translateProjectEditorLabel("Build Extensions"),
                     click: function (item: any, focusedWindow: any) {
                         if (focusedWindow) {
                             focusedWindow.webContents.send("build-extensions");
@@ -383,7 +384,7 @@ function buildFileMenu(win: IWindow | undefined) {
                     }
                 },
                 {
-                    label: "Build and Install Extensions",
+                    label: translateProjectEditorLabel("Build and Install Extensions"),
                     click: function (item: any, focusedWindow: any) {
                         if (focusedWindow) {
                             focusedWindow.webContents.send(
@@ -401,7 +402,7 @@ function buildFileMenu(win: IWindow | undefined) {
             },
             {
                 id: "save",
-                label: "Save",
+                label: translateProjectEditorLabel("Save"),
                 accelerator: "CmdOrCtrl+S",
                 click: function (item: any, focusedWindow: any) {
                     if (focusedWindow) {
@@ -421,7 +422,7 @@ function buildFileMenu(win: IWindow | undefined) {
                 type: "separator"
             },
             {
-                label: "Close Window",
+                label: translateProjectEditorLabel("Close Window"),
                 accelerator: "CmdOrCtrl+W",
                 click: function (item: any, focusedWindow: any) {
                     if (focusedWindow) {
@@ -442,7 +443,7 @@ function buildFileMenu(win: IWindow | undefined) {
                 type: "separator"
             },
             {
-                label: "Exit",
+                label: translateProjectEditorLabel("Exit"),
                 click: function (item: any, focusedWindow: any) {
                     if (isCrashed(focusedWindow)) {
                         app.exit();
@@ -456,7 +457,7 @@ function buildFileMenu(win: IWindow | undefined) {
     }
 
     return {
-        label: "File",
+        label: translateProjectEditorLabel("File"),
         submenu: fileMenuSubmenu
     };
 }
@@ -467,7 +468,7 @@ function buildEditMenu(win: IWindow | undefined) {
     const editSubmenu: Electron.MenuItemConstructorOptions[] = [
         {
             id: "undo",
-            label: "Undo",
+            label: translateProjectEditorLabel("Undo"),
             accelerator: "CmdOrCtrl+Z",
             role: "undo",
             click: function (item, focusedWindow) {
@@ -484,7 +485,7 @@ function buildEditMenu(win: IWindow | undefined) {
         },
         {
             id: "redo",
-            label: "Redo",
+            label: translateProjectEditorLabel("Redo"),
             accelerator: "CmdOrCtrl+Y",
             role: "redo",
             click: function (item, focusedWindow) {
@@ -503,7 +504,7 @@ function buildEditMenu(win: IWindow | undefined) {
             type: "separator"
         },
         {
-            label: "Cut",
+            label: translateProjectEditorLabel("Cut"),
             accelerator: "CmdOrCtrl+X",
             role: "cut",
             click: function (item) {
@@ -513,7 +514,7 @@ function buildEditMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "Copy",
+            label: translateProjectEditorLabel("Copy"),
             accelerator: "CmdOrCtrl+C",
             role: "copy",
             click: function (item) {
@@ -523,7 +524,7 @@ function buildEditMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "Paste",
+            label: translateProjectEditorLabel("Paste"),
             accelerator: "CmdOrCtrl+V",
             role: "paste",
             click: function (item) {
@@ -533,7 +534,7 @@ function buildEditMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "Delete",
+            label: translateProjectEditorLabel("Delete"),
             accelerator: "Delete",
             role: "delete",
             click: function (item) {
@@ -546,7 +547,7 @@ function buildEditMenu(win: IWindow | undefined) {
             type: "separator"
         },
         {
-            label: "Select All",
+            label: translateProjectEditorLabel("Select All"),
             accelerator: "CmdOrCtrl+A",
             role: "selectAll",
             click: function (item) {
@@ -562,7 +563,7 @@ function buildEditMenu(win: IWindow | undefined) {
             type: "separator"
         });
         editSubmenu.push({
-            label: "Find Project Component",
+            label: translateProjectEditorLabel("Find Project Component"),
             accelerator: "CmdOrCtrl+Shift+F",
             click: function (item) {
                 if (win) {
@@ -573,7 +574,7 @@ function buildEditMenu(win: IWindow | undefined) {
     }
 
     const editMenu: Electron.MenuItemConstructorOptions = {
-        label: "Edit",
+        label: translateProjectEditorLabel("Edit"),
         submenu: editSubmenu
     };
 
@@ -603,7 +604,7 @@ function buildViewMenu(win: IWindow | undefined) {
 
     viewSubmenu.push(
         {
-            label: "Home",
+            label: translateProjectEditorLabel("Home"),
             click: function (item) {
                 if (win) {
                     win.browserWindow.webContents.send("openTab", "home");
@@ -611,7 +612,7 @@ function buildViewMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "History",
+            label: translateProjectEditorLabel("History"),
             click: function (item) {
                 if (win) {
                     win.browserWindow.webContents.send("openTab", "history");
@@ -619,7 +620,7 @@ function buildViewMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "Shortcuts and Groups",
+            label: translateProjectEditorLabel("Shortcuts and Groups"),
             click: function (item) {
                 if (win) {
                     win.browserWindow.webContents.send(
@@ -630,7 +631,7 @@ function buildViewMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "Noteboooks",
+            label: translateProjectEditorLabel("Notebooks"),
             click: function (item) {
                 if (win) {
                     win.browserWindow.webContents.send(
@@ -641,7 +642,7 @@ function buildViewMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "Extensions",
+            label: translateProjectEditorLabel("Extensions"),
             click: function (item) {
                 if (win) {
                     win.browserWindow.webContents.send("openTab", "extensions");
@@ -649,7 +650,7 @@ function buildViewMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "Settings",
+            label: translateProjectEditorLabel("Settings"),
             click: function (item) {
                 if (win) {
                     win.browserWindow.webContents.send("openTab", "settings");
@@ -660,7 +661,7 @@ function buildViewMenu(win: IWindow | undefined) {
             type: "separator"
         },
         {
-            label: "Scrapbook for Project Editor",
+            label: translateProjectEditorLabel("Scrapbook for Project Editor"),
             click: function (item) {
                 if (win) {
                     win.browserWindow.webContents.send("showScrapbookManager");
@@ -674,7 +675,7 @@ function buildViewMenu(win: IWindow | undefined) {
 
     viewSubmenu.push(
         {
-            label: "Toggle Full Screen",
+            label: translateProjectEditorLabel("Toggle Full Screen"),
             accelerator: (function () {
                 if (isMacOs()) {
                     return "Ctrl+Command+F";
@@ -689,7 +690,7 @@ function buildViewMenu(win: IWindow | undefined) {
             }
         },
         {
-            label: "Toggle Developer Tools",
+            label: translateProjectEditorLabel("Toggle Developer Tools"),
             accelerator: (function () {
                 if (isMacOs()) {
                     return "Alt+Command+I";
@@ -724,15 +725,15 @@ function buildViewMenu(win: IWindow | undefined) {
             type: "separator"
         },
         {
-            label: "Zoom In",
+            label: translateProjectEditorLabel("Zoom In"),
             role: "zoomIn"
         },
         {
-            label: "Zoom Out",
+            label: translateProjectEditorLabel("Zoom Out"),
             role: "zoomOut"
         },
         {
-            label: "Reset Zoom",
+            label: translateProjectEditorLabel("Reset Zoom"),
             role: "resetZoom"
         },
         {
@@ -746,7 +747,7 @@ function buildViewMenu(win: IWindow | undefined) {
         });
 
         viewSubmenu.push({
-            label: "Go to Object...",
+            label: translateProjectEditorLabel("Go to Object..."),
             accelerator: "CmdOrCtrl+P",
             click: function (item) {
                 if (win) {
@@ -756,7 +757,7 @@ function buildViewMenu(win: IWindow | undefined) {
         });
 
         viewSubmenu.push({
-            label: "Command Palette...",
+            label: translateProjectEditorLabel("Command Palette..."),
             accelerator: "CmdOrCtrl+Shift+P",
             click: function (item) {
                 if (win) {
@@ -783,7 +784,7 @@ function buildViewMenu(win: IWindow | undefined) {
         });
 
         viewSubmenu.push({
-            label: "Reset Layout",
+            label: translateProjectEditorLabel("Reset Layout"),
             click: function (item) {
                 if (win) {
                     win.browserWindow.webContents.send("resetLayoutModels");
@@ -797,7 +798,7 @@ function buildViewMenu(win: IWindow | undefined) {
     }
 
     viewSubmenu.push({
-        label: "Next Tab",
+        label: translateProjectEditorLabel("Next Tab"),
         accelerator: "Ctrl+Tab",
         click: function (item) {
             if (win) {
@@ -807,7 +808,7 @@ function buildViewMenu(win: IWindow | undefined) {
     });
 
     viewSubmenu.push({
-        label: "Previous Tab",
+        label: translateProjectEditorLabel("Previous Tab"),
         accelerator: "Ctrl+Shift+Tab",
         click: function (item) {
             if (win) {
@@ -821,7 +822,7 @@ function buildViewMenu(win: IWindow | undefined) {
     });
 
     viewSubmenu.push({
-        label: "Reload",
+        label: translateProjectEditorLabel("Reload"),
         accelerator: "CmdOrCtrl+R",
         click: function (item) {
             if (win) {
@@ -833,7 +834,7 @@ function buildViewMenu(win: IWindow | undefined) {
     });
 
     return {
-        label: "View",
+        label: translateProjectEditorLabel("View"),
         submenu: viewSubmenu
     };
 }
@@ -844,16 +845,16 @@ function buildMacOSWindowMenu(
     win: IWindow | undefined
 ): Electron.MenuItemConstructorOptions {
     return {
-        label: "Window",
+        label: translateProjectEditorLabel("Window"),
         role: "window",
         submenu: [
             {
-                label: "Minimize",
+                label: translateProjectEditorLabel("Minimize"),
                 accelerator: "CmdOrCtrl+M",
                 role: "minimize"
             },
             {
-                label: "Close",
+                label: translateProjectEditorLabel("Close"),
                 accelerator: "CmdOrCtrl+W",
                 role: "close"
             },
@@ -861,7 +862,7 @@ function buildMacOSWindowMenu(
                 type: "separator"
             },
             {
-                label: "Bring All to Front",
+                label: translateProjectEditorLabel("Bring All to Front"),
                 role: "front"
             }
         ]
@@ -877,7 +878,7 @@ function buildHelpMenu(
 
     if (isDev) {
         helpMenuSubmenu.push({
-            label: "Documentation",
+            label: translateProjectEditorLabel("Documentation"),
             accelerator: "F1",
             click: function (item: any, focusedWindow: any) {
                 focusedWindow.webContents.send("show-documentation-browser");
@@ -889,12 +890,12 @@ function buildHelpMenu(
     }
 
     helpMenuSubmenu.push({
-        label: "About",
+        label: translateProjectEditorLabel("About"),
         click: showAboutBox
     });
 
     return {
-        label: "Help",
+        label: translateProjectEditorLabel("Help"),
         role: "help",
         submenu: helpMenuSubmenu
     };
@@ -926,11 +927,105 @@ function buildMenuTemplate(win: IWindow | undefined) {
 
 ////////////////////////////////////////////////////////////////////////////////
 
+// The upstream locale setting formats dates and times, but does not translate
+// the application chrome. This catalog changes visible menu labels only.
+const zhCNMenuLabels: Record<string, string> = {
+    "About": "关于",
+    "Add Instrument...": "添加仪器...",
+    "All Files": "所有文件",
+    "Build": "构建",
+    "Bring All to Front": "将所有窗口置于最前",
+    "Build and Install Extensions": "构建并安装扩展",
+    "Build Extensions": "构建扩展",
+    "Check": "检查",
+    "Close": "关闭",
+    "Close Window": "关闭窗口",
+    "Command Palette...": "命令面板...",
+    "Copy": "复制",
+    "Cut": "剪切",
+    "Delete": "删除",
+    "Documentation": "文档",
+    "Edit": "编辑",
+    "Extensions": "扩展",
+    "EEZ Dashboard": "EEZ 仪表板项目",
+    "EEZ Debug Info": "EEZ 调试信息",
+    "EEZ Project": "EEZ 项目",
+    "Exit": "退出",
+    "File": "文件",
+    "Find Project Component": "查找项目组件",
+    "Go to Object...": "转到对象...",
+    "Help": "帮助",
+    "Hide Others": "隐藏其他窗口",
+    "Hide Components Palette": "隐藏控件面板",
+    "History": "历史记录",
+    "Home": "主页",
+    "Import Instrument Definition...": "导入仪器定义...",
+    "Instrument Definition Files": "仪器定义文件",
+    "Load Debug Info...": "加载调试信息...",
+    "Minimize": "最小化",
+    "New Project...": "新建项目...",
+    "New Window": "新建窗口",
+    "Next Tab": "下一个标签页",
+    "Notebooks": "笔记本",
+    "Open...": "打开...",
+    "Open Recent": "最近打开",
+    "Paste": "粘贴",
+    "Previous Tab": "上一个标签页",
+    "Quit": "退出",
+    "Redo": "重做",
+    "Reload": "重新加载",
+    "Reload Project": "重新加载项目",
+    "Reset Layout": "重置布局",
+    "Reset Zoom": "重置缩放",
+    "Save": "保存",
+    "Save As": "另存为",
+    "Save Debug Info...": "保存调试信息...",
+    "Scrapbook for Project Editor": "项目编辑器素材库",
+    "Select All": "全选",
+    "Services": "服务",
+    "Settings": "设置",
+    "Show All": "显示全部",
+    "Show Components Palette": "显示控件面板",
+    "Shortcuts and Groups": "快捷方式和分组",
+    "Switch to Dark Theme": "切换到深色主题",
+    "Switch to Light Theme": "切换到浅色主题",
+    "Toggle Developer Tools": "切换开发者工具",
+    "Toggle Full Screen": "切换全屏",
+    "Undo": "撤销",
+    "View": "视图",
+    "Window": "窗口",
+    "Zoom In": "放大",
+    "Zoom Out": "缩小"
+};
+
+function translateMenuTemplate(items: Electron.MenuItemConstructorOptions[], locale: string) {
+    if (!locale.toLowerCase().startsWith("zh")) return items;
+    for (const item of items) {
+        if (typeof item.label === "string") {
+            const translated = zhCNMenuLabels[item.label];
+            if (translated) {
+                item.label = translated;
+            } else {
+                for (const [english, chinese] of Object.entries(zhCNMenuLabels)) {
+                    if (item.label.startsWith(english + " ")) {
+                        item.label = chinese + item.label.substring(english.length);
+                        break;
+                    }
+                }
+            }
+        }
+        if (item.submenu && "length" in item.submenu) {
+            translateMenuTemplate(item.submenu as Electron.MenuItemConstructorOptions[], locale);
+        }
+    }
+    return items;
+}
+
 autorun(() => {
     for (let i = 0; i < windows.length; i++) {
         const win = windows[i];
         if (win.focused) {
-            let menuTemplate = buildMenuTemplate(win);
+            let menuTemplate = translateMenuTemplate(buildMenuTemplate(win), settings.locale || app.getLocale());
             let menu = Menu.buildFromTemplate(menuTemplate);
             Menu.setApplicationMenu(menu);
         }

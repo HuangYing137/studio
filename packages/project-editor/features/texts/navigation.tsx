@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import * as FlexLayout from "flexlayout-react";
 import { observer } from "mobx-react";
 
@@ -30,7 +31,7 @@ export const TextsTab = observer(
         export = () => {
             showGenericDialog({
                 dialogDefinition: {
-                    title: "Export to XLIFF",
+                    title: t("Export to XLIFF"),
                     fields: [
                         {
                             name: "filePath",
@@ -80,7 +81,7 @@ export const TextsTab = observer(
                         },
                         {
                             name: "xliffVersion",
-                            displayName: "XLIFF file format version",
+                            displayName: t("XLIFF file format version"),
                             type: "enum",
                             enumItems: [
                                 { id: "1.2", label: "1.2" },
@@ -91,7 +92,7 @@ export const TextsTab = observer(
                     ]
                 },
 
-                okButtonText: "Export",
+                okButtonText: t("Export"),
 
                 values: {
                     sourceLanguage:
@@ -146,7 +147,7 @@ export const TextsTab = observer(
 
                     jsToXliff(js, async (err: any, res: any) => {
                         if (err) {
-                            notification.error(err.toString());
+                            notification.error(t("Error: {0}").replace("{0}", err.toString()));
                         } else {
                             try {
                                 let filePath: string = result.values.filePath;
@@ -160,9 +161,9 @@ export const TextsTab = observer(
                                 }
 
                                 await writeTextFile(filePath, res);
-                                notification.info("File saved!");
+                                notification.info(t("File saved!"));
                             } catch (err: any) {
-                                notification.error(err.toString());
+                                notification.error(t("Error: {0}").replace("{0}", err.toString()));
                             }
                         }
                     });
@@ -173,7 +174,7 @@ export const TextsTab = observer(
         import = () => {
             showGenericDialog({
                 dialogDefinition: {
-                    title: "Import from XLIFF",
+                    title: t("Import from XLIFF"),
                     fields: [
                         {
                             name: "filePath",
@@ -191,7 +192,7 @@ export const TextsTab = observer(
                         },
                         {
                             name: "targetLanguage",
-                            displayName: "Import into language",
+                            displayName: t("Import into language"),
                             type: "enum",
                             enumItems: (values: any) =>
                                 this.context.project.texts.languages.map(
@@ -207,7 +208,7 @@ export const TextsTab = observer(
 
                 values: {},
 
-                okButtonText: "Import"
+                okButtonText: t("Import")
             })
                 .then(async result => {
                     try {
@@ -255,7 +256,9 @@ export const TextsTab = observer(
                             this.context.undoManager.setCombineCommands(false);
 
                             notification.info(
-                                `Updated ${updated} translation(s) in language ${result.values.targetLanguage}`
+                                t("Updated {0} translation(s) in language {1}")
+                                    .replace("{0}", updated.toString())
+                                    .replace("{1}", result.values.targetLanguage)
                             );
                         };
 
@@ -267,7 +270,7 @@ export const TextsTab = observer(
                             xliff.xliff12ToJs(xliffDoc, doit);
                         }
                     } catch (err: any) {
-                        notification.error(err.toString());
+                        notification.error(t("Error: {0}").replace("{0}", err.toString()));
                     }
                 })
                 .catch(() => {});
@@ -309,13 +312,13 @@ export const TextsTab = observer(
                                       <TextAction
                                           key="export"
                                           text="Export"
-                                          title="Export to XLIFF"
+                                          title={t("Export to XLIFF")}
                                           onClick={this.export}
                                       />,
                                       <TextAction
                                           key="import"
                                           text="Import"
-                                          title="Import from XLIFF"
+                                          title={t("Import from XLIFF")}
                                           onClick={this.import}
                                       />
                                   ]
@@ -383,23 +386,23 @@ export const Statistics = observer(
             return (
                 <div className="EezStudio_TextsStatistics">
                     <LabelWithProgress
-                        label="Progress"
+                        label={t("Progress")}
                         progress={this.progress}
                     />
                     <LabelWithInfo
-                        label="Available languages"
+                        label={t("Available languages")}
                         info={this.context.project.texts.languages.length}
                     />
                     <LabelWithInfo
-                        label="Available text resources"
+                        label={t("Available text resources")}
                         info={this.context.project.texts.resources.length}
                     />
                     <LabelWithInfo
-                        label="Total strings"
+                        label={t("Total strings")}
                         info={this.totalStrings}
                     />
                     <LabelWithInfo
-                        label="No. translations"
+                        label={t("No. translations")}
                         info={this.numTranslated}
                     />
                 </div>

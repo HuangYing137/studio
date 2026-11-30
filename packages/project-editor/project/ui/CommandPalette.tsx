@@ -1,5 +1,6 @@
 import os from "os";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { createRoot, Root } from "react-dom/client";
 import {
     action,
@@ -1208,11 +1209,9 @@ const CommandPalette = observer(
                         type="text"
                         spellCheck={false}
                         value={state.text}
-                        placeholder={
-                            "Search objects by name, type " +
-                            COMMANDS_PREFIX +
-                            " to search commands"
-                        }
+                        placeholder={translateProjectEditorLabel(
+                            "Search objects by name, type {0} to search commands"
+                        ).replace("{0}", COMMANDS_PREFIX)}
                         onChange={this.onChange}
                         onKeyDown={this.onKeyDown}
                         onBlur={this.props.onBlur}
@@ -1244,7 +1243,7 @@ const CommandPalette = observer(
                                 </span>
                                 <span className="EezStudio_CommandPalette_ItemLabel">
                                     <HighlightedLabel
-                                        label={item.label}
+                                        label={translateProjectEditorLabel(item.label)}
                                         positions={positions}
                                     />
                                 </span>
@@ -1263,8 +1262,8 @@ const CommandPalette = observer(
                         {matchedItems.length == 0 && (
                             <div className="EezStudio_CommandPalette_Message">
                                 {state.mode == "commands"
-                                    ? "No matching commands"
-                                    : "No matching objects"}
+                                    ? translateProjectEditorLabel("No matching commands")
+                                    : translateProjectEditorLabel("No matching objects")}
                             </div>
                         )}
                         {matchedItems.length > visibleItems.length && (

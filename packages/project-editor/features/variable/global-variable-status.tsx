@@ -23,6 +23,7 @@ import {
 import type { Variable } from "project-editor/features/variable/variable";
 import { Loader } from "eez-studio-ui/loader";
 import { Button } from "eez-studio-ui/button";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { CodeEditor } from "eez-studio-ui/code-editor";
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -173,7 +174,7 @@ export const RenderVariableStatus = observer(
             if (value?.constructorParams != null) {
                 label = value.status.label;
             } else {
-                hint = `Select ${getObjectType(variable.type)}`;
+                hint = translateProjectEditorLabel("Select {0}").replace("{0}", getObjectType(variable.type));
             }
         } else {
             label =

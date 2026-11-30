@@ -1,3 +1,5 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
+
 import {
     IExtensionDefinition,
     IFieldProperties
@@ -37,28 +39,28 @@ const fftParametersDescription: IFieldProperties[] = [
     // },
     {
         name: "xAxis",
-        displayName: "X axis",
+        displayName: translateProjectEditorLabel("X axis"),
         type: "enum",
         defaultValue: "logarithmic",
         enumItems: [
-            { id: "logarithmic", label: "Logarithmic" },
-            { id: "linear", label: "Linear" },
-            { id: "harmonics", label: "Harmonics" }
+            { id: "logarithmic", label: translateProjectEditorLabel("Logarithmic") },
+            { id: "linear", label: translateProjectEditorLabel("Linear") },
+            { id: "harmonics", label: translateProjectEditorLabel("Harmonics") }
         ]
     },
     {
         name: "yAxis",
-        displayName: "Y axis",
+        displayName: translateProjectEditorLabel("Y axis"),
         type: "enum",
         defaultValue: "decibel",
         enumItems: [
-            { id: "decibel", label: "Decibel" },
-            { id: "linear", label: "Linear" }
+            { id: "decibel", label: translateProjectEditorLabel("Decibel") },
+            { id: "linear", label: translateProjectEditorLabel("Linear") }
         ]
     },
     {
         name: "numHarmonics",
-        displayName: "No. of harmonics",
+        displayName: translateProjectEditorLabel("No. of harmonics"),
         type: "number",
         defaultValue: 40,
         visible: values => {

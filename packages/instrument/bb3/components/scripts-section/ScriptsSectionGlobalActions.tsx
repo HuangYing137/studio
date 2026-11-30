@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { BB3Instrument } from "instrument/bb3/objects/BB3Instrument";
@@ -17,9 +18,7 @@ export const ScriptsSectionGlobalActions = observer(
             <button
                 className="btn btn-sm btn-primary text-nowrap"
                 onClick={bb3Instrument.installAllScripts}
-            >
-                Install All
-            </button>
+            >{translateProjectEditorLabel("Install All")}</button>
         );
     }
 );

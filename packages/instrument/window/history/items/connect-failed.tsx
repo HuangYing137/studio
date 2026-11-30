@@ -3,6 +3,7 @@ import { computed, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
 import { formatDateTimeLong } from "eez-studio-shared/util";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { getConnectionParametersInfo } from "instrument/connection/connection-renderer";
 
@@ -57,16 +58,7 @@ export const ConnectFailedHistoryItemComponent = observer(
                         </small>
                         <PreventDraggable tag="span">
                             <span className="text-danger">
-                                CONNECT
-                                {this.message.connectionParameters
-                                    ? " to " +
-                                      getConnectionParametersInfo(
-                                          this.message.connectionParameters
-                                      )
-                                    : " "}{" "}
-                                failed
-                                {this.message.error &&
-                                    ": " + this.message.error}
+                                {translateProjectEditorLabel(this.message.connectionParameters ? "CONNECT to {0} failed" : "CONNECT failed").replace("{0}", this.message.connectionParameters ? getConnectionParametersInfo(this.message.connectionParameters) : "")}{this.message.error && ": " + this.message.error}
                             </span>
                         </PreventDraggable>
                     </p>
@@ -82,14 +74,7 @@ export const ConnectFailedHistoryItemComponent = observer(
 export class ConnectFailedHistoryItem extends HistoryItem {
     getClipboardText() {
         const { connectionParameters, error } = this.messageObject;
-        return (
-            "CONNECT" +
-            (connectionParameters
-                ? " to " + getConnectionParametersInfo(connectionParameters)
-                : "") +
-            " failed" +
-            (error ? ": " + error : "")
-        );
+        return translateProjectEditorLabel(connectionParameters ? "CONNECT to {0} failed" : "CONNECT failed").replace("{0}", connectionParameters ? getConnectionParametersInfo(connectionParameters) : "") + (error ? ": " + error : "");
     }
 
     getListItemElement(appStore: IAppStore): React.ReactNode {

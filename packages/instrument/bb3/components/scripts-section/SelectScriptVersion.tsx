@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { action } from "mobx";
 import { observer } from "mobx-react";
 
@@ -12,7 +13,7 @@ export const SelectScriptVersion = observer(
 
         return (
             <div>
-                <label>Version:</label>
+                <label>{translateProjectEditorLabel("Version:")}</label>
                 <label style={{ paddingLeft: 15 }} className="form-check-label">
                     <select
                         className="form-select form-control-sm"

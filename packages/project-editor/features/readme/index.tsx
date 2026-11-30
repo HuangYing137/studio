@@ -8,6 +8,7 @@ import {
     registerClass
 } from "project-editor/core/object";
 import type { ProjectEditorFeature } from "project-editor/store/features";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 const README_ICON = (
     <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -51,10 +52,10 @@ registerClass("Readme", Readme);
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-readme",
     version: "0.1.0",
-    description: "Readme file",
+    description: translateProjectEditorLabel("Readme file"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Readme",
+    displayName: translateProjectEditorLabel("Readme"),
     mandatory: false,
     key: "readme",
     type: PropertyType.Object,

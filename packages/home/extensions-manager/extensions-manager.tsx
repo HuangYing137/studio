@@ -1,5 +1,6 @@
 import { dialog, getCurrentWindow } from "@electron/remote";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     observable,
     computed,
@@ -552,16 +553,14 @@ export const ExtensionInMasterView = observer(
 ////////////////////////////////////////////////////////////////////////////////
 
 function confirmMessage(extension: IExtension) {
-    return `You are about to install version ${extension.version} of the '${
-        extension.displayName || extension.name
-    }' extension.`;
+    return translateProjectEditorLabel("You are about to install version {0} of the '{1}' extension.")
+        .replace("{0}", extension.version)
+        .replace("{1}", extension.displayName || extension.name);
 }
 
-const BUTTON_INSTRUCTIONS = `
-Click 'OK' to replace the installed version.
-Click 'Cancel' to stop the installation.`;
+const BUTTON_INSTRUCTIONS = translateProjectEditorLabel("Click 'OK' to replace the installed version.\nClick 'Cancel' to stop the installation.");
 
-const BUTTONS = ["OK", "Cancel"];
+const BUTTONS = [translateProjectEditorLabel("OK"), translateProjectEditorLabel("Cancel")];
 
 export const MasterView = observer(
     class MasterView extends React.Component {
@@ -734,9 +733,9 @@ export function downloadAndInstallExtension(
     return new Promise<IExtension | undefined>(async (resolve, reject) => {
         if (extensionToInstall.extensionType == "pext") {
             progress.update(progressId, {
-                render: `Installing extension ${
-                    extensionToInstall.displayName || extensionToInstall.name
-                }@${extensionToInstall.version} ...`,
+                render: translateProjectEditorLabel("Installing extension {0}@{1} ...")
+                    .replace("{0}", extensionToInstall.displayName || extensionToInstall.name)
+                    .replace("{1}", extensionToInstall.version),
                 type: notification.INFO
             });
 
@@ -754,10 +753,9 @@ export function downloadAndInstallExtension(
                 );
 
                 progress.update(progressId, {
-                    render: `Extension ${
-                        extensionToInstall.displayName ||
-                        extensionToInstall.name
-                    }@${extensionToInstall.version} has been installed.`,
+                    render: translateProjectEditorLabel("Extension {0}@{1} has been installed.")
+                    .replace("{0}", extensionToInstall.displayName || extensionToInstall.name)
+                    .replace("{1}", extensionToInstall.version),
                     type: notification.INFO,
                     autoClose: 5000
                 });
@@ -765,10 +763,10 @@ export function downloadAndInstallExtension(
                 resolve(extension);
             } catch (err) {
                 progress.update(progressId, {
-                    render: `Failed to install ${
-                        extensionToInstall.displayName ||
-                        extensionToInstall.name
-                    }@${extensionToInstall.version} extension: ${err}`,
+                    render: translateProjectEditorLabel("Failed to install {0}@{1} extension: {2}")
+                    .replace("{0}", extensionToInstall.displayName || extensionToInstall.name)
+                    .replace("{1}", extensionToInstall.version)
+                    .replace("{2}", String(err)),
                     type: notification.ERROR,
                     autoClose: 5000
                 });
@@ -781,18 +779,16 @@ export function downloadAndInstallExtension(
             req.open("GET", extensionToInstall.download!);
 
             progress.update(progressId, {
-                render: `Downloading "${
-                    extensionToInstall.displayName || extensionToInstall.name
-                }" extension package ...`,
+                render: translateProjectEditorLabel('Downloading "{0}" extension package ...').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),
                 type: notification.INFO
             });
 
             req.addEventListener("progress", event => {
                 progress.update(progressId, {
-                    render: `Downloading "${
-                        extensionToInstall.displayName ||
-                        extensionToInstall.name
-                    }" extension package: ${event.loaded} of ${event.total}.`,
+                    render: translateProjectEditorLabel('Downloading "{0}" extension package: {1} of {2}.')
+                        .replace("{0}", extensionToInstall.displayName || extensionToInstall.name)
+                        .replace("{1}", event.loaded.toString())
+                        .replace("{2}", event.total.toString()),
                     type: notification.INFO
                 });
             });
@@ -806,10 +802,7 @@ export function downloadAndInstallExtension(
                         extensionToInstall.sha256
                     ) {
                         progress.update(progressId, {
-                            render: `Failed to install "${
-                                extensionToInstall.displayName ||
-                                extensionToInstall.name
-                            }" extension because package file hash doesn't match.`,
+                            render: translateProjectEditorLabel('Failed to install "{0}" extension because package file hash doesn\'t match.').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),
                             type: notification.ERROR,
                             autoClose: 5000
                         });
@@ -822,18 +815,13 @@ export function downloadAndInstallExtension(
                     .then(extension => {
                         if (extension) {
                             progress.update(progressId, {
-                                render: `Extension "${
-                                    extension.displayName || extension.name
-                                }" installed.`,
+                                render: translateProjectEditorLabel('Extension "{0}" installed.').replace("{0}", extension.displayName || extension.name),
                                 type: notification.SUCCESS,
                                 autoClose: 5000
                             });
                         } else {
                             progress.update(progressId, {
-                                render: `Failed to install "${
-                                    extensionToInstall.displayName ||
-                                    extensionToInstall.name
-                                }" extension.`,
+                                render: translateProjectEditorLabel('Failed to install "{0}" extension.').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),
                                 type: notification.ERROR,
                                 autoClose: 5000
                             });
@@ -843,10 +831,7 @@ export function downloadAndInstallExtension(
                     .catch(error => {
                         console.error("Extension download error", error);
                         progress.update(progressId, {
-                            render: `Failed to install "${
-                                extensionToInstall.displayName ||
-                                extensionToInstall.name
-                            }" extension.`,
+                            render: translateProjectEditorLabel('Failed to install "{0}" extension.').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),
                             type: notification.ERROR,
                             autoClose: 5000
                         });
@@ -857,10 +842,7 @@ export function downloadAndInstallExtension(
             req.addEventListener("error", error => {
                 console.error("Extension download error", error);
                 progress.update(progressId, {
-                    render: `Failed to download "${
-                        extensionToInstall.displayName ||
-                        extensionToInstall.name
-                    }" extension package.`,
+                    render: translateProjectEditorLabel('Failed to download "{0}" extension package.').replace("{0}", extensionToInstall.displayName || extensionToInstall.name),
                     type: notification.ERROR,
                     autoClose: 5000
                 });
@@ -977,7 +959,7 @@ export const DetailsView = observer(
                 }
             }
 
-            const progressToastId = notification.info("Updating...", {
+            const progressToastId = notification.info(translateProjectEditorLabel("Updating..."), {
                 autoClose: false
             });
             await new Promise(resolve => setTimeout(resolve, 500));
@@ -1006,16 +988,14 @@ export const DetailsView = observer(
                 try {
                     await uninstallExtension(extension.id);
                     notification.success(
-                        `Extension "${
-                            extension.displayName || extension.name
-                        }" uninstalled`
+                        translateProjectEditorLabel('Extension "{0}" uninstalled').replace("{0}", extension.displayName || extension.name)
                     );
                     extensionsManagerStore.selectExtensionById(extension.id);
                 } catch (err) {
                     notification.error(
-                        `Failed to uninstall extension ${
-                            extension.displayName || extension.name
-                        }: ${err}`
+                        translateProjectEditorLabel("Failed to uninstall extension {0}: {1}")
+                            .replace("{0}", extension.displayName || extension.name)
+                            .replace("{1}", String(err))
                     );
                 }
             });
@@ -1033,7 +1013,7 @@ export const DetailsView = observer(
 
             const result = await dialog.showSaveDialog(getCurrentWindow(), {
                 filters: [
-                    { name: "Extension files", extensions: ["zip"] },
+                    { name: translateProjectEditorLabel("Extension files"), extensions: ["zip"] },
                     { name: "All Files", extensions: ["*"] }
                 ],
                 defaultPath: getValidFileNameFromFileName(
@@ -1051,9 +1031,9 @@ export const DetailsView = observer(
                     const tempFilePath = await getTempFilePath();
                     await exportExtension(extension, tempFilePath);
                     await copyFile(tempFilePath, filePath);
-                    notification.success(`Saved to "${filePath}"`);
+                    notification.success(translateProjectEditorLabel('Saved to "{0}"').replace("{0}", filePath));
                 } catch (err: any) {
-                    notification.error(err.toString());
+                    notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
                 }
             }
         };
@@ -1188,40 +1168,40 @@ export const DetailsView = observer(
                             <Toolbar>
                                 {this.installEnabled && (
                                     <ButtonAction
-                                        text="Install"
-                                        title="Install extension"
+                                        text={translateProjectEditorLabel("Install")}
+                                        title={translateProjectEditorLabel("Install extension")}
                                         className="btn-success"
                                         onClick={this.handleInstall}
                                     />
                                 )}
                                 {this.updateEnabled && (
                                     <ButtonAction
-                                        text="Update"
-                                        title="Update extension to the latest version"
+                                        text={translateProjectEditorLabel("Update")}
+                                        title={translateProjectEditorLabel("Update extension to the latest version")}
                                         className="btn-success"
                                         onClick={this.handleInstall}
                                     />
                                 )}
                                 {this.replaceEnabled && (
                                     <ButtonAction
-                                        text="Replace"
-                                        title="Replace installed extension with selected version"
+                                        text={translateProjectEditorLabel("Replace")}
+                                        title={translateProjectEditorLabel("Replace installed extension with selected version")}
                                         className="btn-success"
                                         onClick={this.handleInstall}
                                     />
                                 )}
                                 {this.uninstallEnabled && (
                                     <ButtonAction
-                                        text="Uninstall"
-                                        title="Uninstall extension"
+                                        text={translateProjectEditorLabel("Uninstall")}
+                                        title={translateProjectEditorLabel("Uninstall extension")}
                                         className="btn-danger"
                                         onClick={this.handleUninstall}
                                     />
                                 )}
                                 {extension.isEditable && extension.isDirty && (
                                     <ButtonAction
-                                        text="Export"
-                                        title="Export extension"
+                                        text={translateProjectEditorLabel("Export")}
+                                        title={translateProjectEditorLabel("Export extension")}
                                         className="btn-secondary"
                                         onClick={this.handleExport}
                                     />
@@ -1267,7 +1247,7 @@ const ExtensionsManagerSubNavigation = observer(
                     const extension = await installExtension(filePath, {
                         notFound() {
                             info(
-                                "This is not a valid extension package file.",
+                                translateProjectEditorLabel("This is not a valid extension package file."),
                                 undefined
                             );
                         },
@@ -1278,7 +1258,9 @@ const ExtensionsManagerSubNavigation = observer(
                             return (
                                 (await confirmWithButtons(
                                     confirmMessage(newExtension),
-                                    `The newer version ${existingExtension.version} is already installed.${BUTTON_INSTRUCTIONS}`,
+                                    translateProjectEditorLabel("The newer version {0} is already installed.{1}")
+                                        .replace("{0}", existingExtension.version)
+                                        .replace("{1}", BUTTON_INSTRUCTIONS),
                                     BUTTONS
                                 )) === 0
                             );
@@ -1290,7 +1272,9 @@ const ExtensionsManagerSubNavigation = observer(
                             return (
                                 (await confirmWithButtons(
                                     confirmMessage(newExtension),
-                                    `The older version ${existingExtension.version} is already installed.${BUTTON_INSTRUCTIONS}`,
+                                    translateProjectEditorLabel("The older version {0} is already installed.{1}")
+                                        .replace("{0}", existingExtension.version)
+                                        .replace("{1}", BUTTON_INSTRUCTIONS),
                                     BUTTONS
                                 )) === 0
                             );
@@ -1302,7 +1286,7 @@ const ExtensionsManagerSubNavigation = observer(
                             return (
                                 (await confirmWithButtons(
                                     confirmMessage(newExtension),
-                                    `That version is already installed.${BUTTON_INSTRUCTIONS}`,
+                                    translateProjectEditorLabel("That version is already installed.{0}").replace("{0}", BUTTON_INSTRUCTIONS),
                                     BUTTONS
                                 )) === 0
                             );
@@ -1311,9 +1295,7 @@ const ExtensionsManagerSubNavigation = observer(
 
                     if (extension) {
                         notification.success(
-                            `Extension "${
-                                extension.displayName || extension.name
-                            }" installed`
+                            translateProjectEditorLabel('Extension "{0}" installed').replace("{0}", extension.displayName || extension.name)
                         );
 
                         extensionsManagerStore.selectExtensionById(
@@ -1321,7 +1303,7 @@ const ExtensionsManagerSubNavigation = observer(
                         );
                     }
                 } catch (err: any) {
-                    notification.error(err.toString());
+                    notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
                 }
             }
         };
@@ -1334,14 +1316,14 @@ const ExtensionsManagerSubNavigation = observer(
             if (result.filePaths && result.filePaths[0]) {
                 const folderPath = result.filePaths[0];
 
-                const progressToastId = notification.info("Updating...", {
+                const progressToastId = notification.info(translateProjectEditorLabel("Updating..."), {
                     autoClose: false
                 });
                 await new Promise(resolve => setTimeout(resolve, 500));
 
                 try {
                     notification.update(progressToastId, {
-                        render: `Installing extension from ${folderPath} ...`,
+                        render: translateProjectEditorLabel("Installing extension from {0} ...").replace("{0}", folderPath),
                         type: notification.INFO
                     });
 
@@ -1370,14 +1352,16 @@ const ExtensionsManagerSubNavigation = observer(
                     }
 
                     notification.update(progressToastId, {
-                        render: `Extension from ${folderPath} has been installed.`,
+                        render: translateProjectEditorLabel("Extension from {0} has been installed.").replace("{0}", folderPath),
                         type: notification.INFO,
                         autoClose: 5000
                     });
                 } catch (err) {
                     console.error(err);
                     notification.update(progressToastId, {
-                        render: `Failed to install extension from ${folderPath}: ${err}`,
+                        render: translateProjectEditorLabel("Failed to install extension from {0}: {1}")
+                            .replace("{0}", folderPath)
+                            .replace("{1}", String(err)),
                         type: notification.ERROR,
                         autoClose: 5000
                     });
@@ -1400,7 +1384,7 @@ const ExtensionsManagerSubNavigation = observer(
                         )!.latestVersion
                 );
 
-            const progressToastId = notification.info("Updating...", {
+            const progressToastId = notification.info(translateProjectEditorLabel("Updating..."), {
                 autoClose: false
             });
             await new Promise(resolve => setTimeout(resolve, 500));
@@ -1413,7 +1397,7 @@ const ExtensionsManagerSubNavigation = observer(
             }
 
             notification.update(progressToastId, {
-                render: "All extensions successfully updated!",
+                render: translateProjectEditorLabel("All extensions successfully updated!"),
                 type: notification.SUCCESS,
                 autoClose: 5000
             });
@@ -1445,7 +1429,7 @@ const ExtensionsManagerSubNavigation = observer(
                                     })}
                                 >
                                     <Count
-                                        label={"All"}
+                                        label={translateProjectEditorLabel("All")}
                                         count={
                                             extensionsManagerStore.all.length
                                         }
@@ -1471,7 +1455,7 @@ const ExtensionsManagerSubNavigation = observer(
                                         })}
                                     >
                                         <Count
-                                            label={"Installed"}
+                                            label={translateProjectEditorLabel("Installed")}
                                             count={
                                                 extensionsManagerStore.installed
                                                     .length
@@ -1499,7 +1483,7 @@ const ExtensionsManagerSubNavigation = observer(
                                         })}
                                     >
                                         <Count
-                                            label={"Not installed"}
+                                            label={translateProjectEditorLabel("Not installed")}
                                             count={
                                                 extensionsManagerStore
                                                     .notInstalled.length
@@ -1527,7 +1511,7 @@ const ExtensionsManagerSubNavigation = observer(
                                         })}
                                     >
                                         <Count
-                                            label={"New versions"}
+                                            label={translateProjectEditorLabel("New versions")}
                                             count={
                                                 extensionsManagerStore
                                                     .newVersions.length
@@ -1546,7 +1530,7 @@ const ExtensionsManagerSubNavigation = observer(
                     <div>
                         {
                             <ButtonAction
-                                text="Update All"
+                                text={translateProjectEditorLabel("Update All")}
                                 title=""
                                 className="btn-success"
                                 onClick={this.updateAll}
@@ -1564,25 +1548,25 @@ const ExtensionsManagerSubNavigation = observer(
                         }
                         <DropdownIconAction
                             icon="material:menu"
-                            title="Actions"
+                            title={translateProjectEditorLabel("Actions")}
                         >
                             <DropdownItem
-                                text="Update Catalog"
+                                text={translateProjectEditorLabel("Update Catalog")}
                                 onClick={this.updateCatalog}
                             />
                             {(extensionsManagerStore.section == "iext" ||
                                 extensionsManagerStore.section ==
                                     "measurement-functions") && (
                                 <DropdownItem
-                                    text="Install Extension"
-                                    title="Install extension from local file"
+                                    text={translateProjectEditorLabel("Install Extension")}
+                                    title={translateProjectEditorLabel("Install extension from local file")}
                                     onClick={this.installExtensionFromFile}
                                 />
                             )}
                             {extensionsManagerStore.section == "pext" && (
                                 <DropdownItem
-                                    text="Install Extension"
-                                    title="Install extension from local folder"
+                                    text={translateProjectEditorLabel("Install Extension")}
+                                    title={translateProjectEditorLabel("Install extension from local folder")}
                                     onClick={this.installExtensionFromFolder}
                                 />
                             )}
@@ -1660,7 +1644,7 @@ export const ExtensionsManager = observer(
                             }
                         >
                             <Count
-                                label="Project Editor Extensions"
+                                label={translateProjectEditorLabel("Project Editor Extensions")}
                                 count={
                                     extensionsManagerStore.searchText
                                         ? extensionsManagerStore.extensionsVersionsCatalogBuilder.get(
@@ -1692,7 +1676,7 @@ export const ExtensionsManager = observer(
                             }
                         >
                             <Count
-                                label="Instrument Extensions"
+                                label={translateProjectEditorLabel("Instrument Extensions")}
                                 count={
                                     extensionsManagerStore.searchText
                                         ? extensionsManagerStore.extensionsVersionsCatalogBuilder.get(
@@ -1725,7 +1709,7 @@ export const ExtensionsManager = observer(
                             }
                         >
                             <Count
-                                label="Measurement Extensions"
+                                label={translateProjectEditorLabel("Measurement Extensions")}
                                 count={
                                     extensionsManagerStore.searchText
                                         ? extensionsManagerStore.extensionsVersionsCatalogBuilder.get(

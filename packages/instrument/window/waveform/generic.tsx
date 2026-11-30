@@ -22,6 +22,7 @@ import { UNITS, TIME_UNIT } from "eez-studio-shared/units";
 import { scheduleTask, Priority } from "eez-studio-shared/scheduler";
 import { Point } from "eez-studio-shared/geometry";
 import type * as I10nModule from "eez-studio-shared/i10n";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { Dialog, showDialog } from "eez-studio-ui/dialog";
 import { PropertyList } from "eez-studio-ui/properties";
@@ -752,7 +753,7 @@ const WaveformConfigurationDialog = observer(
                     })
                 );
 
-                beginTransaction("Edit waveform configuration");
+                beginTransaction(translateProjectEditorLabel("Edit waveform configuration"));
                 logUpdate(
                     this.props.waveform.store,
                     {
@@ -802,7 +803,7 @@ export async function convertToCsv(waveform: Waveform) {
 
     let csv = "";
 
-    let progressToastId = notification.info("Exporting to CSV ...", {
+    let progressToastId = notification.info(translateProjectEditorLabel("Exporting to CSV ..."), {
         autoClose: false,
         closeButton: false,
         closeOnClick: false,

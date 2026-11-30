@@ -9,6 +9,7 @@ import { importExtensionToFolder } from "eez-studio-shared/extensions/extensions
 import { IExtension } from "eez-studio-shared/extensions/extension";
 
 import * as notification from "eez-studio-ui/notification";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { ExtensionDefinition } from "project-editor/features/extension-definitions/extension-definitions";
 import { Scpi } from "project-editor/features/scpi/scpi";
@@ -101,7 +102,7 @@ export async function importInstrumentDefinitionAsProject(
     instrumentDefinitionFilePath: string,
     projectFilePath: string
 ) {
-    const progressToastId = notification.info("Importing...", {
+    const progressToastId = notification.info(translateProjectEditorLabel("Importing..."), {
         autoClose: false
     });
 
@@ -120,7 +121,7 @@ export async function importInstrumentDefinitionAsProject(
         );
         if (!extension) {
             notification.update(progressToastId, {
-                render: "Failed to import instrument definition",
+                render: translateProjectEditorLabel("Failed to import instrument definition"),
                 type: notification.ERROR,
                 autoClose: 5000
             });
@@ -155,7 +156,7 @@ export async function importInstrumentDefinitionAsProject(
         await new Promise(resolve => setTimeout(resolve));
 
         notification.update(progressToastId, {
-            render: "Instrument definition imported",
+            render: translateProjectEditorLabel("Instrument definition imported"),
             type: notification.SUCCESS,
             autoClose: 1000
         });

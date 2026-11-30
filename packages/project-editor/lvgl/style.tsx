@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { computed, makeObservable, observable, toJS, untracked } from "mobx";
 import { observer } from "mobx-react";
 import * as FlexLayout from "flexlayout-react";
@@ -219,7 +220,7 @@ export class LVGLStyle extends EezObject {
                                 : " modifications"}
                         </div>
                     )}
-                    {isDefault && <div>Default</div>}
+                    {isDefault && <div>{translateProjectEditorLabel("Default")}</div>}
                 </div>
             );
         },
@@ -228,7 +229,7 @@ export class LVGLStyle extends EezObject {
 
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Style",
+                    title: translateProjectEditorLabel("New Style"),
                     fields: [
                         {
                             name: "name",
@@ -332,7 +333,7 @@ export class LVGLStyle extends EezObject {
                     type: "separator"
                 });
                 menuItems.push({
-                    label: "Remove Redundant Modifications",
+                    label: translateProjectEditorLabel("Remove Redundant Modifications"),
                     click: () => {
                         thisObject.removeRedundantModifications();
                     }
@@ -736,7 +737,7 @@ export class LVGLStyles extends EezObject {
     }
 
     static classInfo: ClassInfo = {
-        label: () => "Styles",
+        label: () => translateProjectEditorLabel("Styles"),
         properties: [
             {
                 name: "styles",
@@ -953,10 +954,10 @@ export const LVGLSelectedStyleEditor = observer(
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-lvgl-style",
     version: "0.1.0",
-    description: "Styles support for your project",
+    description: translateProjectEditorLabel("Styles support for your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Styles",
+    displayName: translateProjectEditorLabel("Styles"),
     mandatory: true,
     key: "lvglStyles",
     type: PropertyType.Object,

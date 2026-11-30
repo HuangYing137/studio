@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import type {
     IEezObject,
     IPropertyGridGroupDefinition,
@@ -7,27 +8,27 @@ import { ProjectEditor } from "project-editor/project-editor-interface";
 
 export const indentationGroup: IPropertyGridGroupDefinition = {
     id: "indentation",
-    title: "Indentation",
+    title: translateProjectEditorLabel("Indentation"),
     position: 2
 };
 
 export const generalGroup: IPropertyGridGroupDefinition = {
     id: "general",
-    title: "General",
+    title: translateProjectEditorLabel("General"),
     position: (object: IEezObject) =>
         object instanceof ProjectEditor.ActionComponentClass ? 0 : 1
 };
 
 export const specificGroup: IPropertyGridGroupDefinition = {
     id: "specific",
-    title: "Specific",
+    title: translateProjectEditorLabel("Specific"),
     position: (object: IEezObject) =>
         object instanceof ProjectEditor.ActionComponentClass ? 1 : 2
 };
 
 export const layoutGroup: IPropertyGridGroupDefinition = {
     id: "layout",
-    title: "Layout",
+    title: translateProjectEditorLabel("Layout"),
     position: (object: IEezObject) =>
         object instanceof ProjectEditor.ActionComponentClass
             ? 3
@@ -38,14 +39,14 @@ export const layoutGroup: IPropertyGridGroupDefinition = {
 
 export const flowGroup: IPropertyGridGroupDefinition = {
     id: "flow",
-    title: "Flow",
+    title: translateProjectEditorLabel("Flow"),
     position: (object: IEezObject) =>
         object instanceof ProjectEditor.ActionComponentClass ? 2 : 5
 };
 
 export const geometryGroup: IPropertyGridGroupDefinition = {
     id: "geometry",
-    title: "Position and size",
+    title: translateProjectEditorLabel("Position and size"),
     position: (object: IEezObject) =>
         object instanceof ProjectEditor.ActionComponentClass
             ? 3
@@ -57,14 +58,14 @@ export const geometryGroup: IPropertyGridGroupDefinition = {
 
 export const styleGroup: IPropertyGridGroupDefinition = {
     id: "style",
-    title: "Style",
+    title: translateProjectEditorLabel("Style"),
     position: (object: IEezObject) =>
         object instanceof ProjectEditor.ActionComponentClass ? 4 : 3
 };
 
 export const timelineGroup: IPropertyGridGroupDefinition = {
     id: "timeline",
-    title: "Timeline keyframe",
+    title: translateProjectEditorLabel("Timeline keyframe"),
     position: (object: IEezObject) => -2
 };
 

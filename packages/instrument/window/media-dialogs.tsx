@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { Dialog, showDialog } from "eez-studio-ui/dialog";
@@ -293,7 +294,7 @@ const MediaDialog = observer(
 
             let onError = (err: any) => {
                 runInAction(() => {
-                    this.error = "The following error occured: " + err;
+                    this.error = translateProjectEditorLabel("The following error occured: {0}").replace("{0}", err.toString());
                 });
             };
 
@@ -442,11 +443,11 @@ const MediaDialog = observer(
             });
             return (
                 <Dialog
-                    title={this.props.video ? "Record Video" : "Record Audio"}
+                    title={translateProjectEditorLabel(this.props.video ? "Record Video" : "Record Audio")}
                     modal={true}
                     onOk={this.handleSubmit}
                     okEnabled={() => this.blob != undefined}
-                    okButtonText="Add"
+                    okButtonText={translateProjectEditorLabel("Add")}
                 >
                     <div>
                         <select
@@ -492,38 +493,38 @@ const MediaDialog = observer(
                             <Toolbar style={{ justifyContent: "center" }}>
                                 {!this.recording && (
                                     <ButtonAction
-                                        text="Start"
+                                        text={translateProjectEditorLabel("Start")}
                                         icon="material:radio_button_checked"
                                         iconStyle={{ color: "red" }}
-                                        title="Start recording"
+                                        title={translateProjectEditorLabel("Start recording")}
                                         className={btnClassName}
                                         onClick={this.startRecording}
                                     />
                                 )}
                                 {this.recording && (
                                     <ButtonAction
-                                        text="Stop"
+                                        text={translateProjectEditorLabel("Stop")}
                                         icon="material:stop"
-                                        title="Stop recording"
+                                        title={translateProjectEditorLabel("Stop recording")}
                                         className={btnClassName}
                                         onClick={this.stopRecording}
                                     />
                                 )}
                                 {this.recording && !this.paused && (
                                     <ButtonAction
-                                        text="Pause"
+                                        text={translateProjectEditorLabel("Pause")}
                                         icon="material:pause"
-                                        title="Pause recording"
+                                        title={translateProjectEditorLabel("Pause recording")}
                                         className={btnClassName}
                                         onClick={this.pauseRecording}
                                     />
                                 )}
                                 {this.recording && this.paused && (
                                     <ButtonAction
-                                        text="Resume"
+                                        text={translateProjectEditorLabel("Resume")}
                                         icon="material:play_circle_filled"
                                         iconStyle={{ color: "red" }}
-                                        title="Resume recording"
+                                        title={translateProjectEditorLabel("Resume recording")}
                                         className={btnClassName}
                                         onClick={this.resumeRecording}
                                     />

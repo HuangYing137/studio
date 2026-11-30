@@ -18,6 +18,7 @@ import {
 } from "instrument/connection/connection-base";
 import { createHistoryItem } from "instrument/window/history/item-factory";
 import { activityLogStore } from "instrument/window/history/activity-log";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 export class IpcConnection extends ConnectionBase {
     static ipcConnections = new Map<string, IpcConnection>();
@@ -69,7 +70,7 @@ export class IpcConnection extends ConnectionBase {
 
                 if (connectionStatus.state != ConnectionState.CONNECTED) {
                     if (this.rejectCallback) {
-                        this.rejectCallback("Connection disconnected.");
+                        this.rejectCallback(translateProjectEditorLabel("Connection disconnected."));
                         this.rejectCallback = undefined;
                         this.resolveCallback = undefined;
                     }
@@ -353,7 +354,7 @@ export class IpcConnection extends ConnectionBase {
         let connectionParameters = this.instrument.lastConnection;
         if (connectionParameters) {
             return (
-                "Connected to " +
+                translateProjectEditorLabel("Connected to ") +
                 getConnectionParametersInfo(connectionParameters)
             );
         } else {

@@ -2,6 +2,7 @@ import React from "react";
 import { observer } from "mobx-react";
 
 import { formatDateTimeLong } from "eez-studio-shared/util";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import type { IAppStore } from "instrument/window/history/history";
 import { HistoryItem } from "instrument/window/history/item";
@@ -33,7 +34,7 @@ export const UnknownHistoryItemComponent = observer(
                         this.props.appStore
                     )}
                     <PreventDraggable tag="pre">
-                        Unknown history item: {message}
+                        {translateProjectEditorLabel("Unknown history item: {0}").replace("{0}", message)}
                     </PreventDraggable>
                 </div>
             );

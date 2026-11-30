@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     observable,
     computed,
@@ -67,7 +68,7 @@ export class NavigationStore {
         this.terminalNavigationItem = {
             id: "terminal",
             icon: "material:navigate_next",
-            title: "Terminal",
+            title: translateProjectEditorLabel("Terminal"),
             renderContent: () => {
                 const { render } =
                     require("instrument/window/terminal/terminal") as typeof TerminalModule;
@@ -109,7 +110,7 @@ export class NavigationStore {
         this.scriptsNavigationItem = {
             id: "scripts",
             icon: "material:slideshow",
-            title: "Scripts",
+            title: translateProjectEditorLabel("Scripts"),
             renderContent: () => {
                 const { render } =
                     require("instrument/window/scripts") as typeof ScriptsModule;
@@ -125,7 +126,7 @@ export class NavigationStore {
         this.shortcutsAndGroupsNavigationItem = {
             id: "shortcutsAndGroups",
             icon: "material:playlist_play",
-            title: "Shortcuts",
+            title: translateProjectEditorLabel("Shortcuts"),
             renderContent: () => {
                 const { render } =
                     require("instrument/window/shortcuts") as typeof ShortcutsModule;
@@ -141,7 +142,7 @@ export class NavigationStore {
         this.listsNavigationItem = {
             id: "lists",
             icon: "material:timeline",
-            title: "Lists",
+            title: translateProjectEditorLabel("Lists"),
             renderContent: () => {
                 const { render } =
                     require("instrument/window/lists/lists") as typeof ListsModule;
@@ -170,7 +171,7 @@ export class NavigationStore {
             return {
                 id: "start-page",
                 icon: "material:dashboard",
-                title: "Start Page",
+                title: translateProjectEditorLabel("Start Page"),
                 renderContent: () => {
                     const { render } =
                         require("instrument/bb3") as typeof Bb3Module;

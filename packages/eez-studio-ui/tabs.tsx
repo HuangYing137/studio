@@ -3,6 +3,7 @@ import { observer } from "mobx-react";
 import classNames from "classnames";
 
 import { Loader } from "eez-studio-ui/loader";
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import { Icon } from "eez-studio-ui/icon";
 
 import { Menu, MenuItem } from "@electron/remote";
@@ -56,7 +57,7 @@ export const TabView = observer(
             if (tab.openInWindow) {
                 menu.append(
                     new MenuItem({
-                        label: "Open in New Window",
+                        label: t("Open in New Window"),
                         click: () => tab.openInWindow!()
                     })
                 );
@@ -65,7 +66,7 @@ export const TabView = observer(
             if (tab.copyProjectPath) {
                 menu.append(
                     new MenuItem({
-                        label: "Copy Project Path",
+                        label: t("Copy Project Path"),
                         click: () => tab.copyProjectPath!()
                     })
                 );
@@ -74,7 +75,7 @@ export const TabView = observer(
             if (tab.close) {
                 menu.append(
                     new MenuItem({
-                        label: "Close",
+                        label: t("Close"),
                         click: () => tab.close!()
                     })
                 );
@@ -108,7 +109,7 @@ export const TabView = observer(
                     <i
                         className="close material-icons"
                         onClick={this.onClose}
-                        title="Close tab"
+                        title={t("Close tab")}
                     >
                         close
                     </i>

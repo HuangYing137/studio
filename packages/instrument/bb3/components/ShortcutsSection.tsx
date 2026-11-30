@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { theme } from "eez-studio-ui/theme";
@@ -14,7 +15,7 @@ export const ShortcutsSection = observer(
     ({ appStore }: { appStore: InstrumentAppStore }) => {
         return (
             <Section
-                title="Shortcuts"
+                title={translateProjectEditorLabel("Shortcuts")}
                 body={
                     <ShortcutsToolbar
                         appStore={appStore}

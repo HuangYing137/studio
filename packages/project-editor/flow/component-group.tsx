@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { observable, makeObservable, computed } from "mobx";
 import {
@@ -37,7 +38,7 @@ export class ComponentGroup extends EezObject {
             components: []
         },
         label: (group: ComponentGroup) => {
-            return group.description || "Group";
+            return translateProjectEditorLabel(group.description || "Group");
         },
         icon: (
             <svg

@@ -1,5 +1,6 @@
 import { dialog, getCurrentWindow } from "@electron/remote";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, computed, action, toJS, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
@@ -127,7 +128,7 @@ const MasterView = observer(
                         },
                         {
                             name: "numSamples",
-                            displayName: "No. of samples",
+                            displayName: translateProjectEditorLabel("No. of samples"),
                             type: "integer",
                             validators: [
                                 validators.rangeInclusive(
@@ -185,7 +186,7 @@ const MasterView = observer(
         };
 
         removeList = () => {
-            confirm("Are you sure?", undefined, () => {
+            confirm(translateProjectEditorLabel("Are you sure?"), undefined, () => {
                 beginTransaction("Remove instrument list");
                 this.props.appStore.instrumentListStore.deleteObject(
                     this.props.selectedList!.toJS()
@@ -201,13 +202,13 @@ const MasterView = observer(
                         <IconAction
                             icon="material:add"
                             iconSize={16}
-                            title="Add list"
+                            title={translateProjectEditorLabel("Add list")}
                             onClick={this.addList}
                         />
                         <IconAction
                             icon="material:delete"
                             iconSize={16}
-                            title="Remove list"
+                            title={translateProjectEditorLabel("Remove list")}
                             enabled={!!this.props.selectedList}
                             onClick={this.removeList}
                         />
@@ -429,7 +430,7 @@ export async function saveTableListData(
         defaultPath: listName
             ? getValidFileNameFromFileName(listName) + ".list"
             : undefined,
-        filters: [{ name: "EEZ List Files", extensions: ["list"] }]
+        filters: [{ name: translateProjectEditorLabel("EEZ List Files"), extensions: ["list"] }]
     });
     let filePath = result.filePath;
     if (filePath) {
@@ -443,9 +444,9 @@ export async function saveTableListData(
                 tableListData,
                 getCsvDataColumnDefinitions(instrument)
             );
-            notification.success(`List exported to "${filePath}".`);
+            notification.success(translateProjectEditorLabel('List exported to "{0}".').replace("{0}", filePath));
         } catch (err: any) {
-            error("Failed to write list file.", err.toString());
+            error(translateProjectEditorLabel("Failed to write list file."), err.toString());
         }
     }
 }
@@ -477,8 +478,8 @@ export const ListsButtons = observer(
             const result = await dialog.showOpenDialog(getCurrentWindow(), {
                 properties: ["openFile"],
                 filters: [
-                    { name: "CSV Files", extensions: ["csv"] },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: translateProjectEditorLabel("CSV Files"), extensions: ["csv"] },
+                    { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                 ]
             });
 
@@ -490,7 +491,7 @@ export const ListsButtons = observer(
                 );
 
                 if (!data) {
-                    error("Failed to load CSV file.", undefined);
+                    error(translateProjectEditorLabel("Failed to load CSV file."), undefined);
                     return;
                 }
 
@@ -572,7 +573,7 @@ export const ListsButtons = observer(
 
         getList = async () => {
             let channelIndex = await selectChannel(
-                "Get list from channel:",
+                translateProjectEditorLabel("Get list from channel:"),
                 this.numChannels
             );
 
@@ -581,7 +582,7 @@ export const ListsButtons = observer(
             try {
                 await connection.acquire(false);
             } catch (err: any) {
-                notification.error(`Failed to get list: ${err.toString()}`);
+                notification.error(translateProjectEditorLabel("Failed to get list: {0}").replace("{0}", err.toString()));
                 return;
             }
 
@@ -592,7 +593,7 @@ export const ListsButtons = observer(
                     channelIndex
                 ));
             } catch (err: any) {
-                notification.error(`Failed to get list: ${err.toString()}`);
+                notification.error(translateProjectEditorLabel("Failed to get list: {0}").replace("{0}", err.toString()));
                 return;
             } finally {
                 connection.release();
@@ -631,7 +632,7 @@ export const ListsButtons = observer(
                     tableList.name = result.values.name;
                     tableList.description = result.values.description;
 
-                    beginTransaction("Get instrument list");
+                    beginTransaction(translateProjectEditorLabel("Get instrument list"));
                     let listId =
                         this.props.appStore.instrumentListStore.createObject(
                             tableList.toJS()
@@ -675,7 +676,7 @@ export const ListsButtons = observer(
         sendList = async () => {
             if (this.selectedList) {
                 let channelIndex = await selectChannel(
-                    "Send list to channel:",
+                    translateProjectEditorLabel("Send list to channel:"),
                     this.numChannels
                 );
                 const channel = getTableListData(
@@ -689,7 +690,7 @@ export const ListsButtons = observer(
                     await connection.acquire(false);
                 } catch (err: any) {
                     notification.error(
-                        `Failed to send list: ${err.toString()}`
+                        translateProjectEditorLabel("Failed to send list: {0}").replace("{0}", err.toString())
                     );
                     return;
                 }
@@ -705,10 +706,10 @@ export const ListsButtons = observer(
                             voltage: toJS(channel.voltage)
                         }
                     );
-                    notification.success(`List sent.`);
+                    notification.success(translateProjectEditorLabel("List sent."));
                 } catch (err: any) {
                     notification.error(
-                        `Failed to send list: ${err.toString()}`
+                        translateProjectEditorLabel("Failed to send list: {0}").replace("{0}", err.toString())
                     );
                 } finally {
                     connection.release();
@@ -722,7 +723,7 @@ export const ListsButtons = observer(
                 let oldModifiedAt = list.modifiedAt;
                 let newModifedAt = new Date();
                 this.props.appStore.undoManager.addCommand(
-                    "Set list modifiedAt",
+                    translateProjectEditorLabel("Set list modifiedAt"),
                     this.props.appStore.instrumentListStore,
                     list,
                     {
@@ -742,10 +743,10 @@ export const ListsButtons = observer(
                 <React.Fragment>
                     {this.props.appStore.undoManager.modified && (
                         <ButtonAction
-                            text="Save"
+                            text={translateProjectEditorLabel("Save")}
                             icon="material:save"
                             className="btn-secondary"
-                            title="Save changes"
+                            title={translateProjectEditorLabel("Save changes")}
                             onClick={() => {
                                 this.updateModifedAt();
                                 this.props.appStore.undoManager.commit();
@@ -754,23 +755,23 @@ export const ListsButtons = observer(
                     )}
                     <ButtonAction
                         key="import"
-                        text="Import"
-                        title="Import list from file"
+                        text={translateProjectEditorLabel("Import")}
+                        title={translateProjectEditorLabel("Import list from file")}
                         className="btn-secondary"
                         onClick={this.import}
                     />
                     <ButtonAction
                         key="export"
-                        text="Export"
-                        title="Export list to file"
+                        text={translateProjectEditorLabel("Export")}
+                        title={translateProjectEditorLabel("Export list to file")}
                         className="btn-secondary"
                         enabled={this.selectedList !== undefined}
                         onClick={this.export}
                     />
                     <ButtonAction
                         key="get"
-                        text="Get"
-                        title="Get list from instrument channel"
+                        text={translateProjectEditorLabel("Get")}
+                        title={translateProjectEditorLabel("Get list from instrument channel")}
                         className="btn-secondary"
                         enabled={
                             this.props.appStore.instrument.connection
@@ -780,8 +781,8 @@ export const ListsButtons = observer(
                     />
                     <ButtonAction
                         key="send"
-                        text="Send"
-                        title="Send list to instrument channel"
+                        text={translateProjectEditorLabel("Send")}
+                        title={translateProjectEditorLabel("Send list to instrument channel")}
                         className="btn-secondary"
                         enabled={
                             this.props.appStore.instrument.connection

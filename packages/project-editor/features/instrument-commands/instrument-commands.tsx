@@ -1,4 +1,5 @@
 import { observable, makeObservable } from "mobx";
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 
 import { validators } from "eez-studio-shared/validation";
 
@@ -45,7 +46,7 @@ export class InstrumentCommand extends EezObject {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Instrument Command",
+                    title: t("New Instrument Command"),
                     fields: [
                         {
                             name: "command",
@@ -98,7 +99,7 @@ export class InstrumentCommands extends EezObject {
     commands: InstrumentCommand[];
 
     static classInfo: ClassInfo = {
-        label: () => "Instrument Commands",
+        label: () => t("Instrument Commands"),
         properties: [
             {
                 name: "commands",
@@ -126,10 +127,10 @@ registerClass("InstrumentCommands", InstrumentCommands);
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-instrument-commands",
     version: "0.1.0",
-    description: "This feature adds support for instrument commands definition",
+    description: t("This feature adds support for instrument commands definition"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Instrument Commands",
+    displayName: t("Instrument Commands"),
     mandatory: false,
     key: "instrumentCommands",
     type: PropertyType.Object,

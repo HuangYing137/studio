@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, runInAction, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 import { InstrumentObject } from "instrument/instrument-object";
@@ -104,7 +105,7 @@ export class DashboardProject {
         } catch (err) {
             console.log(err);
             runInAction(() => {
-                this.error = "Failed to load file!";
+                this.error = translateProjectEditorLabel("Failed to load file!");
             });
         }
     };
@@ -133,9 +134,7 @@ export class DashboardProject {
             setTimeout(this.close);
 
             body = (
-                <div className="alert alert-primary">
-                    Instrument is not connected
-                </div>
+                <div className="alert alert-primary">{translateProjectEditorLabel("Instrument is not connected")}</div>
             );
         } else if (!this.projectStore) {
             setTimeout(this.loadProject);
@@ -155,27 +154,23 @@ export class DashboardProject {
                 <div>
                     {this.runtime && this.runtime.error && (
                         <div className="alert alert-danger">
-                            Start error: {this.runtime.error}
+                            {translateProjectEditorLabel("Start error: {0}").replace("{0}", this.runtime.error)}
                         </div>
                     )}
-                    <button className="btn btn-primary" onClick={this.reload}>
-                        Start
-                    </button>
+                    <button className="btn btn-primary" onClick={this.reload}>{translateProjectEditorLabel("Start")}</button>
                 </div>
             );
         } else if (this.projectStore.runtime.error) {
             body = (
                 <div>
                     <div className="alert alert-danger">
-                        Execution error: {this.projectStore.runtime.error}
+                        {translateProjectEditorLabel("Execution error: {0}").replace("{0}", this.projectStore.runtime.error)}
                     </div>
                     <div>
                         <button
                             className="btn btn-primary"
                             onClick={this.reload}
-                        >
-                            Reload
-                        </button>
+                        >{translateProjectEditorLabel("Reload")}</button>
                     </div>
                 </div>
             );

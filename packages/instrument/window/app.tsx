@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { action, computed, makeObservable, observable } from "mobx";
 import { observer } from "mobx-react";
 import classNames from "classnames";
@@ -59,7 +60,7 @@ export const EditInstrumentLabelDialog = observer(
                     <PropertyList>
                         <TextInputProperty
                             key="label"
-                            name="Label"
+                            name={translateProjectEditorLabel("Label")}
                             value={this.label}
                             onChange={action(value => (this.label = value))}
                         />
@@ -93,7 +94,7 @@ export const AppBar = observer(
         };
 
         get connectShortcutTitle() {
-            return "Shortcut: Ctrl+Shift+C";
+            return translateProjectEditorLabel("Shortcut: Ctrl+Shift+C");
         }
 
         onEditInstrumentLabel = () => {
@@ -129,8 +130,8 @@ export const AppBar = observer(
                         }}
                     />
                     {this.instrument.recordHistory
-                        ? "Pause History Recording"
-                        : "Resume History Recording"}
+                        ? translateProjectEditorLabel("Pause History Recording")
+                        : translateProjectEditorLabel("Resume History Recording")}
                 </button>
             );
 
@@ -142,9 +143,7 @@ export const AppBar = observer(
                             className="btn btn-success btn-sm"
                             onClick={this.handleConnectClick}
                             title={this.connectShortcutTitle}
-                        >
-                            Connect
-                        </button>
+                        >{translateProjectEditorLabel("Connect")}</button>
                         {recordHistoryButton}
                     </div>
                 );
@@ -156,9 +155,7 @@ export const AppBar = observer(
                             className="btn btn-danger btn-sm"
                             onClick={this.handleDisconnectClick}
                             title={this.connectShortcutTitle}
-                        >
-                            Disconnect
-                        </button>
+                        >{translateProjectEditorLabel("Disconnect")}</button>
                         {recordHistoryButton}
                     </div>
                 );
@@ -172,9 +169,7 @@ export const AppBar = observer(
                             className="btn btn-danger btn-sm"
                             onClick={this.handleDisconnectClick}
                             title={this.connectShortcutTitle}
-                        >
-                            Abort
-                        </button>
+                        >{translateProjectEditorLabel("Abort")}</button>
                         {recordHistoryButton}
                     </div>
                 );
@@ -202,11 +197,11 @@ export const AppBar = observer(
                     sendFile = (
                         <ButtonAction
                             icon="material:file_upload"
-                            text="Send File"
+                            text={translateProjectEditorLabel("Send File")}
                             onClick={
                                 this.instrument.sendFileToInstrumentHandler
                             }
-                            title="Send file to instrument"
+                            title={translateProjectEditorLabel("Send file to instrument")}
                             className={"btn-primary"}
                         ></ButtonAction>
                     );
@@ -221,10 +216,10 @@ export const AppBar = observer(
             if (isShorcutRunning()) {
                 stopScriptButton = (
                     <ButtonAction
-                        text={"Stop"}
+                        text={translateProjectEditorLabel("Stop")}
                         icon="material:stop"
                         className="btn-danger"
-                        title="Stop running script"
+                        title={translateProjectEditorLabel("Stop running script")}
                         onClick={stopActiveShortcut}
                         style={{ marginRight: 20 }}
                     />
@@ -245,7 +240,7 @@ export const AppBar = observer(
                             <IconAction
                                 icon="material:edit"
                                 onClick={this.onEditInstrumentLabel}
-                                title="Edit Instrument Label"
+                                title={translateProjectEditorLabel("Edit Instrument Label")}
                             ></IconAction>
                         </div>
                         {connectionStatus}

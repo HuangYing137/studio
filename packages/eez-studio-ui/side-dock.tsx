@@ -11,6 +11,7 @@ import {
     Body
 } from "eez-studio-ui/header-with-body";
 import { FlexLayoutContainer } from "eez-studio-ui/FlexLayout";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -57,7 +58,7 @@ export class SideDockComponent2 extends React.Component<{
             <div
                 className={dockSwitcherClassName}
                 onClick={this.toggleIsOpen}
-                title={this.isOpen ? "Hide Side bar" : "Show Side bar"}
+                title={translateProjectEditorLabel(this.isOpen ? "Hide Side bar" : "Show Side bar")}
             />
         );
 
@@ -137,7 +138,7 @@ export class LayoutModels {
     static HISTORY_VIEW_SEARCH_RESULTS = {
         type: "tab",
         enableClose: false,
-        name: "Search results",
+        name: translateProjectEditorLabel("Search results"),
         id: "SearchResults",
         component: "SearchResults"
     };
@@ -145,7 +146,7 @@ export class LayoutModels {
     static HISTORY_VIEW_FILTERS = {
         type: "tab",
         enableClose: false,
-        name: "Filters",
+        name: translateProjectEditorLabel("Filters"),
         id: "Filters",
         component: "Filters"
     };
@@ -153,7 +154,7 @@ export class LayoutModels {
     static HISTORY_VIEW_CALENDAR = {
         type: "tab",
         enableClose: false,
-        name: "Calendar",
+        name: translateProjectEditorLabel("Calendar"),
         id: "Calendar",
         component: "Calendar"
     };
@@ -162,7 +163,7 @@ export class LayoutModels {
     static HISTORY_VIEW_SESSIONS = {
         type: "tab",
         enableClose: false,
-        name: "Sessions",
+        name: translateProjectEditorLabel("Sessions"),
         id: LayoutModels.HISTORY_VIEW_SESSIONS_TAB_ID,
         component: "Sessions"
     };
@@ -170,7 +171,7 @@ export class LayoutModels {
     static HISTORY_VIEW_SCRAPBOOK = {
         type: "tab",
         enableClose: false,
-        name: "Scrapbook",
+        name: translateProjectEditorLabel("Scrapbook"),
         id: "Scrapbook",
         component: "Scrapbook"
     };
@@ -178,7 +179,7 @@ export class LayoutModels {
     static CHARTS_VIEW_RULERS = {
         type: "tab",
         enableClose: false,
-        name: "Rulers",
+        name: translateProjectEditorLabel("Rulers"),
         id: "Rulers",
         component: "Rulers"
     };
@@ -186,7 +187,7 @@ export class LayoutModels {
     static CHARTS_VIEW_MEASUREMENTS = {
         type: "tab",
         enableClose: false,
-        name: "Measurements",
+        name: translateProjectEditorLabel("Measurements"),
         id: "Measurements",
         component: "Measurements"
     };
@@ -194,7 +195,7 @@ export class LayoutModels {
     static CHARTS_VIEW_OPTIONS = {
         type: "tab",
         enableClose: false,
-        name: "View Options",
+        name: translateProjectEditorLabel("View Options"),
         id: "ViewOptions",
         component: "ViewOptions"
     };
@@ -202,7 +203,7 @@ export class LayoutModels {
     static CHARTS_VIEW_BOOKMARKS = {
         type: "tab",
         enableClose: false,
-        name: "Bookmarks",
+        name: translateProjectEditorLabel("Bookmarks"),
         id: "Bookmarks",
         component: "Bookmarks"
     };
@@ -210,7 +211,7 @@ export class LayoutModels {
     static CHARTS_VIEW_HELP = {
         type: "tab",
         enableClose: false,
-        name: "Help",
+        name: translateProjectEditorLabel("Help"),
         id: "Help",
         component: "Help"
     };

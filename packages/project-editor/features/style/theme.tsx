@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import React from "react";
 import { observable, computed, action, makeObservable } from "mobx";
 import { observer } from "mobx-react";
@@ -39,6 +40,7 @@ import { ListNavigation } from "project-editor/ui-components/ListNavigation";
 
 import { ProjectContext } from "project-editor/project/context";
 import { ProjectEditor } from "project-editor/project-editor-interface";
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 
 import type { Project } from "project-editor/project/project";
 import { getName, NamingConvention } from "project-editor/build/helper";
@@ -226,7 +228,7 @@ const ColorItem = observer(
                                 (getColorAlpha(color) * 100) / 255
                             )}
                             onChange={this.onChangeAlpha}
-                            title="Alpha (%)"
+                            title={t("Alpha (%)")}
                             disabled={this.readOnly}
                         />
                     )}
@@ -491,7 +493,7 @@ export class Color extends EezObject {
             },
             {
                 name: "name",
-                displayName: "Color name",
+                displayName: t("Color name"),
                 type: PropertyType.String,
                 unique: true
             },
@@ -585,7 +587,7 @@ export class Color extends EezObject {
 
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Color",
+                    title: t("New Color"),
                     fields: [
                         {
                             name: "name",
@@ -613,7 +615,7 @@ export class Color extends EezObject {
                                                 NamingConvention.UnderscoreUpperCase
                                             )
                                         ) {
-                                            return `Name "${KEYWORDS[i]}" is reserved.`;
+                                            return t('Name "{0}" is reserved.').replace("{0}", KEYWORDS[i]);
                                         }
                                     }
                                     return null;
@@ -671,7 +673,7 @@ export class Color extends EezObject {
 
             if (editable) {
                 additionalMenuItems.push({
-                    label: "Copy to other themes",
+                    label: t("Copy to other themes"),
                     click: () => {
                         const projectStore = getProjectStore(thisObject);
 
@@ -763,7 +765,7 @@ export class Theme extends EezObject implements ITheme {
         properties: [
             {
                 name: "name",
-                displayName: "Theme name",
+                displayName: t("Theme name"),
                 type: PropertyType.String,
                 unique: true
             },
@@ -778,7 +780,7 @@ export class Theme extends EezObject implements ITheme {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Theme",
+                    title: t("New Theme"),
                     fields: [
                         {
                             name: "name",
@@ -1139,7 +1141,7 @@ function notMasterColorName(projectStore: ProjectStore) {
                 color => color.name == object[ruleName]
             )
         ) {
-            return "Color with this name is defined in the master project";
+            return t("Color with this name is defined in the master project");
         }
         return null;
     };

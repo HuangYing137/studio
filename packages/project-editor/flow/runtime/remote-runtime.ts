@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import path from "path";
 import type { Socket } from "net";
 import { action, observable, runInAction, makeObservable } from "mobx";
@@ -143,7 +144,7 @@ export class RemoteRuntime extends RuntimeBase {
             return;
         }
         if (!parts) {
-            notification.error("Build error...", {
+            notification.error(translateProjectEditorLabel("Build error..."), {
                 autoClose: false
             });
             this.projectStore.setEditorMode();
@@ -156,7 +157,7 @@ export class RemoteRuntime extends RuntimeBase {
             return;
         }
 
-        const toastId = notification.info("Uploading app...", {
+        const toastId = notification.info(translateProjectEditorLabel("Uploading app..."), {
             autoClose: false
         });
 
@@ -185,7 +186,7 @@ export class RemoteRuntime extends RuntimeBase {
         if (!instrument.isConnected) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: `Instrument not connected`,
+                render: translateProjectEditorLabel("Instrument not connected"),
                 autoClose: 1000
             });
             this.projectStore.setEditorMode();
@@ -217,7 +218,7 @@ export class RemoteRuntime extends RuntimeBase {
         if (!acquired) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: `Error: ${acquireError.toString()}`,
+                render: translateProjectEditorLabel("Error: {0}").replace("{0}", acquireError.toString()),
                 autoClose: 1000
             });
             this.projectStore.setEditorMode();
@@ -283,7 +284,7 @@ export class RemoteRuntime extends RuntimeBase {
             if (!this.isStopped) {
                 notification.update(toastId, {
                     type: notification.SUCCESS,
-                    render: `Flow started`,
+                    render: translateProjectEditorLabel("Flow started"),
                     autoClose: 1000
                 });
             }
@@ -294,7 +295,7 @@ export class RemoteRuntime extends RuntimeBase {
         } catch (err: any) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: `Error: ${err.toString()}`,
+                render: translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()),
                 autoClose: 1000
             });
 
@@ -330,14 +331,14 @@ export class RemoteRuntime extends RuntimeBase {
         if (this.error) {
             if (notifyUser) {
                 notification.error(
-                    `Flow stopped with error: ${this.error.toString()}`
+                    translateProjectEditorLabel("Flow stopped with error: {0}").replace("{0}", this.error.toString())
                 );
             }
         } else {
             try {
                 await connection.acquire(false);
             } catch (err: any) {
-                notification.error(`Error: ${err.toString()}`);
+                notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
                 return;
             }
 
@@ -346,7 +347,7 @@ export class RemoteRuntime extends RuntimeBase {
                 if (runningScript != "" && runningScript != `""`) {
                     connection.command(`SCR:STOP`);
                     if (notifyUser) {
-                        notification.success("Flow stopped", {
+                        notification.success(translateProjectEditorLabel("Flow stopped"), {
                             autoClose: 1000
                         });
                     }
@@ -354,7 +355,7 @@ export class RemoteRuntime extends RuntimeBase {
             } catch (err: any) {
                 if (notifyUser) {
                     notification.error(
-                        `Flow stopped with error: ${err.toString()}`
+                        translateProjectEditorLabel("Flow stopped with error: {0}").replace("{0}", err.toString())
                     );
                 }
             } finally {

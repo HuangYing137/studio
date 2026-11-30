@@ -1,5 +1,6 @@
 import { ipcRenderer } from "electron";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, action, runInAction, autorun, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 const os = require("os");
@@ -373,7 +374,7 @@ export const ConnectionProperties = observer(
                 this.initUsbDevices();
             } catch (err: any) {
                 if (reportError) {
-                    notification.error(err.toString());
+                    notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
                 }
             }
         }
@@ -417,13 +418,13 @@ export const ConnectionProperties = observer(
                 options = [
                     <TextInputProperty
                         key="ethernetAddress"
-                        name="Server address"
+                        name={translateProjectEditorLabel("Server address")}
                         value={this.ethernetAddress}
                         onChange={this.onEthernetAddressChange}
                     />,
                     <NumberInputProperty
                         key="ethernetPort"
-                        name="Port"
+                        name={translateProjectEditorLabel("Port")}
                         value={this.ethernetPort}
                         onChange={this.onEthernetPortChange}
                     />
@@ -432,16 +433,16 @@ export const ConnectionProperties = observer(
                 options = [
                     <SelectProperty
                         key="serialPort"
-                        name="Port"
+                        name={translateProjectEditorLabel("Port")}
                         value={this.serialParameters.port}
                         onChange={this.onSerialPortPathChange}
                         inputGroupButton={
                             <button
                                 className="btn btn-secondary"
-                                title="Refresh list of available serial ports"
+                                title={translateProjectEditorLabel("Refresh list of available serial ports")}
                                 onClick={this.onRefreshSerialPortPaths}
                             >
-                                Refresh
+                                {translateProjectEditorLabel("Refresh")}
                             </button>
                         }
                     >
@@ -456,7 +457,7 @@ export const ConnectionProperties = observer(
                     </SelectProperty>,
                     <SelectProperty
                         key="serialPortBaudRate"
-                        name="Baud rate"
+                        name={translateProjectEditorLabel("Baud rate")}
                         value={this.serialParameters.baudRate.toString()}
                         onChange={this.onSerialPortBaudRateChange}
                     >
@@ -468,7 +469,7 @@ export const ConnectionProperties = observer(
                     </SelectProperty>,
                     <SelectProperty
                         key="serialPortDataBits"
-                        name="Data bits"
+                        name={translateProjectEditorLabel("Data bits")}
                         value={this.serialParameters.dataBits.toString()}
                         onChange={this.onSerialPortDataBitsChange}
                     >
@@ -479,7 +480,7 @@ export const ConnectionProperties = observer(
                     </SelectProperty>,
                     <SelectProperty
                         key="serialPortStopBits"
-                        name="Stop bits"
+                        name={translateProjectEditorLabel("Stop bits")}
                         value={this.serialParameters.stopBits.toString()}
                         onChange={this.onSerialPortStopBitsChange}
                     >
@@ -488,23 +489,23 @@ export const ConnectionProperties = observer(
                     </SelectProperty>,
                     <SelectProperty
                         key="serialPortParity"
-                        name="Parity"
+                        name={translateProjectEditorLabel("Parity")}
                         value={this.serialParameters.parity}
                         onChange={this.onSerialPortParityChange}
                     >
-                        <option value="none">None</option>
-                        <option value="even">Even</option>
-                        <option value="odd">Odd</option>
-                        <option value="mark">Mark</option>
-                        <option value="space">Space</option>
+                        <option value="none">{translateProjectEditorLabel("None")}</option>
+                        <option value="even">{translateProjectEditorLabel("Even")}</option>
+                        <option value="odd">{translateProjectEditorLabel("Odd")}</option>
+                        <option value="mark">{translateProjectEditorLabel("Mark")}</option>
+                        <option value="space">{translateProjectEditorLabel("Space")}</option>
                     </SelectProperty>,
                     <SelectProperty
                         key="serialPortFlowControl"
-                        name="Flow control"
+                        name={translateProjectEditorLabel("Flow control")}
                         value={this.serialParameters.flowControl}
                         onChange={this.onSerialPortFlowControlChange}
                     >
-                        <option value="none">None</option>
+                        <option value="none">{translateProjectEditorLabel("None")}</option>
                         <option value="xon/xoff">XON/XOFF</option>
                         <option value="rts/cts">RTS/CTS</option>
                     </SelectProperty>
@@ -513,7 +514,7 @@ export const ConnectionProperties = observer(
                 options = [
                     <SelectProperty
                         key="usbDevice"
-                        name="Device"
+                        name={translateProjectEditorLabel("Device")}
                         value={this.selectedUsbDeviceIndex.toString()}
                         onChange={optionValue =>
                             this.onUsbDeviceChange(parseInt(optionValue))
@@ -521,10 +522,10 @@ export const ConnectionProperties = observer(
                         inputGroupButton={
                             <button
                                 className="btn btn-secondary"
-                                title="Refresh list of available USB devices"
+                                title={translateProjectEditorLabel("Refresh list of available USB devices")}
                                 onClick={this.onRefreshUsbDevices}
                             >
-                                Refresh
+                                {translateProjectEditorLabel("Refresh")}
                             </button>
                         }
                     >
@@ -558,7 +559,7 @@ export const ConnectionProperties = observer(
                 options = this.visaResources
                     ? [
                           <TextInputProperty
-                              name="Resource"
+                              name={translateProjectEditorLabel("Resource")}
                               value={this.visaResource}
                               onChange={this.onVisaResourceChange}
                               inputGroupButton={
@@ -588,10 +589,10 @@ export const ConnectionProperties = observer(
                                       </div>
                                       <button
                                           className="btn btn-outline-secondary"
-                                          title="Refresh list of available VISA resources"
+                                          title={translateProjectEditorLabel("Refresh list of available VISA resources")}
                                           onClick={this.onRefreshVisaResources}
                                       >
-                                          Refresh
+                                          {translateProjectEditorLabel("Refresh")}
                                       </button>
                                   </>
                               }
@@ -604,9 +605,9 @@ export const ConnectionProperties = observer(
                                       className="alert alert-warning"
                                       style={{ marginTop: 10 }}
                                   >
-                                      R&S® VISA was not found on your system.
-                                      For more information on how to install
-                                      R&S® VISA please visit{" "}
+                                      {translateProjectEditorLabel("R&S® VISA was not found on your system.")}
+                                      {translateProjectEditorLabel("For more information on how to install")}
+                                      {translateProjectEditorLabel("R&S® VISA please visit")}{" "}
                                       <a
                                           href="#"
                                           onClick={event => {
@@ -628,7 +629,7 @@ export const ConnectionProperties = observer(
             options.push(
                 <NumberInputProperty
                     key="timeout"
-                    name="Timeout (ms)"
+                    name={translateProjectEditorLabel("Timeout (ms)")}
                     value={this.timeout}
                     onChange={this.onTimeoutChange}
                 />
@@ -637,8 +638,8 @@ export const ConnectionProperties = observer(
             options.push(
                 <NumberInputProperty
                     key="delay"
-                    name="Delay (ms)"
-                    formText="Minimum delay between commands."
+                    name={translateProjectEditorLabel("Delay (ms)")}
+                    formText={translateProjectEditorLabel("Minimum delay between commands.")}
                     value={this.delay}
                     onChange={this.onDelayChange}
                 />
@@ -648,14 +649,14 @@ export const ConnectionProperties = observer(
                 <PropertyList>
                     <SelectProperty
                         key="interface"
-                        name="Interface"
+                        name={translateProjectEditorLabel("Interface")}
                         value={this.iface}
                         onChange={this.onIfaceChange}
                     >
                         {this.props.availableConnections.indexOf("ethernet") !==
-                            -1 && <option value="ethernet">Ethernet</option>}
+                            -1 && <option value="ethernet">{translateProjectEditorLabel("Ethernet")}</option>}
                         {this.props.availableConnections.indexOf("serial") !==
-                            -1 && <option value="serial">Serial</option>}
+                            -1 && <option value="serial">{translateProjectEditorLabel("Serial")}</option>}
                         {this.props.availableConnections.indexOf("usbtmc") !==
                             -1 && <option value="usbtmc">USBTMC</option>}
                         {this.props.availableConnections.indexOf(
@@ -745,7 +746,7 @@ const ConnectionDialog = observer(
         render() {
             return (
                 <Dialog
-                    okButtonText="Connect"
+                    okButtonText={translateProjectEditorLabel("Connect")}
                     onOk={this.handleSubmit}
                     okEnabled={this.isValidConnectionParameters}
                 >

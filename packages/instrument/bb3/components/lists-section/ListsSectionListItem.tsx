@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { formatDateTimeLong } from "eez-studio-shared/util";
@@ -11,13 +12,9 @@ export const ListsSectionListItem = observer(({ list }: { list: List }) => {
     let modifiedInfo;
     if (instrumentDate && studioDate) {
         if (instrumentDate > studioDate) {
-            modifiedInfo = `Instrument version is newer (${formatDateTimeLong(
-                instrumentDate
-            )} > ${formatDateTimeLong(studioDate)})`;
+            modifiedInfo = translateProjectEditorLabel("Instrument version is newer ({0} > {1})").replace("{0}", formatDateTimeLong(instrumentDate)).replace("{1}", formatDateTimeLong(studioDate));
         } else if (studioDate > instrumentDate) {
-            modifiedInfo = `Studio version is newer (${formatDateTimeLong(
-                studioDate
-            )} > ${formatDateTimeLong(instrumentDate)})`;
+            modifiedInfo = translateProjectEditorLabel("Studio version is newer ({0} > {1})").replace("{0}", formatDateTimeLong(studioDate)).replace("{1}", formatDateTimeLong(instrumentDate));
         } else {
             modifiedInfo = formatDateTimeLong(instrumentDate);
         }

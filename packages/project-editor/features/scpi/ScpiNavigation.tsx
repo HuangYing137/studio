@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 import * as FlexLayout from "flexlayout-react";
 
@@ -90,7 +91,7 @@ export const SubsystemsList = observer(
                 additionalButtons = [
                     <IconAction
                         key="refresh"
-                        title="Refresh with content from SCPI help folder"
+                        title={translateProjectEditorLabel("Refresh with content from SCPI help folder")}
                         icon="material:refresh"
                         iconSize={16}
                         onClick={this.handleRefresh}

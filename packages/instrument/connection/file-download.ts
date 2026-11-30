@@ -6,6 +6,7 @@ import {
 } from "instrument/window/history/activity-log";
 
 import type { FileState } from "instrument/connection/file-state";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { FileTransfer } from "instrument/connection/file-transfer";
 import type { Connection } from "instrument/connection/connection-main";
 import {
@@ -128,14 +129,14 @@ export class FileDownload extends FileTransfer {
                 let n = parseInt(this.data[1]);
                 if (isNaN(n)) {
                     this.state = "error";
-                    this.error = "Expected the number of decimal digits";
+                    this.error = translateProjectEditorLabel("Expected the number of decimal digits");
                 } else {
                     if (this.data.length >= 2 + n) {
                         let followLength = parseInt(this.data.substr(2, n));
                         if (isNaN(followLength)) {
                             this.state = "error";
                             this.error =
-                                "Expected the number of data bytes to follow";
+                                translateProjectEditorLabel("Expected the number of data bytes to follow");
                         } else {
                             this.expectedDataLength = followLength;
                             this.data = this.data.substr(2 + n);

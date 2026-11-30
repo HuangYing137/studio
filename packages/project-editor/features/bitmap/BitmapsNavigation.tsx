@@ -7,6 +7,7 @@ import { FlexLayoutContainer } from "eez-studio-ui/FlexLayout";
 import { isObjectExists } from "project-editor/store";
 import { ProjectContext } from "project-editor/project/context";
 import { Bitmap, createBitmapFromFile } from "./bitmap";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -123,8 +124,7 @@ const BitmapEditor = observer(
                     style={{ padding: 10 }}
                 >
                     <div style={{ marginBottom: 10 }}>
-                        Dimension: {bitmap.imageElement.width} x{" "}
-                        {bitmap.imageElement.height} px
+                        {translateProjectEditorLabel("Dimension: {0} x {1} px").replace("{0}", bitmap.imageElement.width.toString()).replace("{1}", bitmap.imageElement.height.toString())}
                     </div>
                     <div>
                         <img

@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, action, makeObservable, runInAction } from "mobx";
 import { observer } from "mobx-react";
 import classNames from "classnames";
@@ -361,9 +362,7 @@ export const CommandSyntax = observer(
                         <button
                             className="btn btn-secondary btn-sm"
                             onClick={this.copy}
-                        >
-                            Copy
-                        </button>
+                        >{translateProjectEditorLabel("Copy")}</button>
                         {this.props.appStore.navigationStore
                             .mainNavigationSelectedItem ===
                             this.props.appStore.navigationStore
@@ -372,9 +371,7 @@ export const CommandSyntax = observer(
                                 <button
                                     className="btn btn-secondary btn-sm ml-2"
                                     onClick={this.copyToScript}
-                                >
-                                    Copy to script
-                                </button>
+                                >{translateProjectEditorLabel("Copy to script")}</button>
                             )}
                     </div>
                 </div>
@@ -473,7 +470,7 @@ export const CommandsBrowser = observer(
                         <Header>
                             <Icon
                                 icon="material:link"
-                                title="Link the command input with the documentation browser"
+                                title={translateProjectEditorLabel("Link the command input with the documentation browser")}
                                 onClick={action(() => {
                                     this.props.terminalState.linkCommandInputWithDocumentationBrowser =
                                         !this.props.terminalState

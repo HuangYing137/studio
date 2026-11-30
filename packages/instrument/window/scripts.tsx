@@ -1,6 +1,7 @@
 import path from "path";
 
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     observable,
     computed,
@@ -188,7 +189,7 @@ export class ScriptsModel implements IModel {
                                 : [
                                       {
                                           id: "commands",
-                                          label: "Commands"
+                                          label: translateProjectEditorLabel("Commands")
                                       },
                                       {
                                           id: "javascript",
@@ -235,7 +236,7 @@ export class ScriptsModel implements IModel {
     deleteScript = () => {
         const selectedScript = this.selectedScript;
         if (selectedScript) {
-            confirm("Are you sure?", undefined, () => {
+            confirm(translateProjectEditorLabel("Are you sure?"), undefined, () => {
                 this.appStore.shortcutsStore.deleteShortcut(selectedScript);
             });
         }
@@ -271,10 +272,10 @@ export class ScriptsModel implements IModel {
                     destinationFileName: this.selectedScript!.name + ".py",
                     destinationFolderPath: "/Scripts"
                 }),
-                () => notification.success(`Script uploaded.`),
+                () => notification.success(translateProjectEditorLabel("Script uploaded.")),
                 err =>
                     notification.error(
-                        `Failed to upload script: ${err.toString()}`
+                        translateProjectEditorLabel("Failed to upload script: {0}").replace("{0}", err.toString())
                     )
             );
         }
@@ -394,13 +395,13 @@ const MasterView = observer(
                         <IconAction
                             icon="material:add"
                             iconSize={16}
-                            title="Add script"
+                            title={translateProjectEditorLabel("Add script")}
                             onClick={scriptsModel.addScript}
                         />
                         <IconAction
                             icon="material:delete"
                             iconSize={16}
-                            title="Delete script"
+                            title={translateProjectEditorLabel("Delete script")}
                             enabled={!!scriptsModel.selectedScript}
                             onClick={scriptsModel.deleteScript}
                         />
@@ -467,17 +468,17 @@ export const ScriptHeader = observer(
                         }}
                     >
                         <ButtonAction
-                            text="Edit Shortcut"
+                            text={translateProjectEditorLabel("Edit Shortcut")}
                             className="btn-secondary btn-sm"
-                            title="Edit shortcut"
+                            title={translateProjectEditorLabel("Edit shortcut")}
                             onClick={this.editShortcut}
                         />
                         <ButtonAction
-                            text="Search and replace"
+                            text={translateProjectEditorLabel("Search and replace")}
                             icon="material:search"
                             iconSize={20}
                             className="btn-secondary btn-sm"
-                            title="Search and replace"
+                            title={translateProjectEditorLabel("Search and replace")}
                             onClick={this.searchAndReplace}
                         />
                     </Toolbar>
@@ -562,19 +563,19 @@ export function toolbarButtonsRender(appStore: InstrumentAppStore) {
         <React.Fragment>
             {scriptsModel.modified && (
                 <ButtonAction
-                    text="Save"
+                    text={translateProjectEditorLabel("Save")}
                     icon="material:save"
                     className="btn-secondary"
-                    title="Save changes"
+                    title={translateProjectEditorLabel("Save changes")}
                     onClick={scriptsModel.commit}
                 />
             )}
             {scriptsModel.canUpload && (
                 <ButtonAction
-                    text="Upload"
+                    text={translateProjectEditorLabel("Upload")}
                     icon="material:file_upload"
                     className="btn-secondary"
-                    title="Upload script to instrument"
+                    title={translateProjectEditorLabel("Upload script to instrument")}
                     onClick={scriptsModel.upload}
                 />
             )}
@@ -586,10 +587,10 @@ export function toolbarButtonsRender(appStore: InstrumentAppStore) {
                     scriptsModel.selectedScript.action.type ===
                         "javascript") && (
                     <ButtonAction
-                        text="Run"
+                        text={translateProjectEditorLabel("Run")}
                         icon="material:play_arrow"
                         className="btn-secondary"
-                        title="Run"
+                        title={translateProjectEditorLabel("Run")}
                         onClick={scriptsModel.run}
                         style={{ marginRight: 20 }}
                     />
@@ -597,14 +598,14 @@ export function toolbarButtonsRender(appStore: InstrumentAppStore) {
             <ButtonAction
                 text={
                     scriptsModel.terminalVisible
-                        ? "Hide Terminal"
-                        : "Show Terminal"
+                        ? translateProjectEditorLabel("Hide Terminal")
+                        : translateProjectEditorLabel("Show Terminal")
                 }
                 className="btn-secondary"
                 title={
                     scriptsModel.terminalVisible
-                        ? "Hide terminal"
-                        : "Show terminal"
+                        ? translateProjectEditorLabel("Hide terminal")
+                        : translateProjectEditorLabel("Show terminal")
                 }
                 onClick={scriptsModel.toggleTerminal}
             />

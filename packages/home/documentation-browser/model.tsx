@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import path from "path";
 import {
     action,
@@ -965,14 +966,14 @@ class Model {
             const children = [
                 getComponentSectionTreeChild(
                     projectType + "__actionComponents",
-                    "ACTIONS",
+                    translateProjectEditorLabel("ACTIONS"),
                     components,
                     "action",
                     projectType
                 ),
                 getComponentSectionTreeChild(
                     projectType + "__widgetComponents",
-                    "WIDGETS",
+                    translateProjectEditorLabel("WIDGETS"),
                     components,
                     "widget",
                     projectType
@@ -1008,11 +1009,11 @@ class Model {
         if (this.groupByProjectType) {
             rootNode = {
                 id: "_root",
-                label: "Root",
+                label: translateProjectEditorLabel("Root"),
                 children: [
                     getProjectTypeTreeChild(
                         "__dashboardComponents",
-                        "Dashboard",
+                        translateProjectEditorLabel("Dashboard"),
                         ProjectType.DASHBOARD,
                         DASHBOARD_PROJECT_ICON(32)
                     ),
@@ -1036,18 +1037,18 @@ class Model {
         } else {
             rootNode = {
                 id: "_root",
-                label: "Root",
+                label: translateProjectEditorLabel("Root"),
                 children: [
                     getComponentSectionTreeChild(
                         "__actionComponents",
-                        "ACTIONS",
+                        translateProjectEditorLabel("ACTIONS"),
                         this.allComponents,
                         "action",
                         ProjectType.UNDEFINED
                     ),
                     getComponentSectionTreeChild(
                         "__widgetComponents",
-                        "WIDGETS",
+                        translateProjectEditorLabel("WIDGETS"),
                         this.allComponents,
                         "widget",
                         ProjectType.UNDEFINED

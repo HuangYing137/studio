@@ -1,4 +1,5 @@
 import { observable, makeObservable } from "mobx";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { stringCompare } from "eez-studio-shared/string";
 
@@ -117,7 +118,7 @@ export class ScpiEnum extends EezObject {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Enumeration",
+                    title: translateProjectEditorLabel("New Enumeration"),
                     fields: [
                         {
                             name: "name",

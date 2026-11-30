@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import React from "react";
+import { translateProjectEditorLabel as t } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 import { clipboard, nativeImage } from "@electron/remote";
 import {
@@ -113,7 +114,7 @@ export class GlyphSource extends EezObject {
             },
             {
                 name: "size",
-                displayName: "Font size",
+                displayName: t("Font size"),
                 type: PropertyType.Number,
                 formText: object => {
                     if (object && isLVGLProject(object)) {
@@ -122,8 +123,8 @@ export class GlyphSource extends EezObject {
                     return object
                         ? ProjectEditor.getProjectStore(object)
                               .projectTypeTraits.isLVGL
-                            ? "In pixels"
-                            : "In points"
+                            ? t("In pixels")
+                            : t("In points")
                         : undefined;
                 }
             },
@@ -937,16 +938,16 @@ export class FontSource extends EezObject {
                 type: PropertyType.RelativeFile,
                 fileFilters: [
                     {
-                        name: "Font files",
+                        name: t("Font files"),
                         extensions: ["ttf", "otf"]
                     },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: t("All Files"), extensions: ["*"] }
                 ],
                 readOnlyInPropertyGrid: isLVGLProject
             },
             {
                 name: "size",
-                displayName: "Font size",
+                displayName: t("Font size"),
                 type: PropertyType.Number,
                 readOnlyInPropertyGrid: (fontSource: FontSource) =>
                     isLVGLProject(fontSource) &&
@@ -1044,22 +1045,22 @@ export class AdditionalFontSource extends EezObject {
                 type: PropertyType.RelativeFile,
                 fileFilters: [
                     {
-                        name: "Font files",
+                        name: t("Font files"),
                         extensions: ["ttf", "otf", "woff"]
                     },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: t("All Files"), extensions: ["*"] }
                 ],
                 readOnlyInPropertyGrid: true
             },
             {
                 name: "lvglRanges",
-                displayName: "Ranges",
+                displayName: t("Ranges"),
                 type: PropertyType.String,
                 readOnlyInPropertyGrid: true
             },
             {
                 name: "lvglSymbols",
-                displayName: "Symbols",
+                displayName: t("Symbols"),
                 type: PropertyType.String,
                 readOnlyInPropertyGrid: true
             },
@@ -1083,21 +1084,21 @@ export class AdditionalFontSource extends EezObject {
 
             let result = await showGenericDialog(projectStore, {
                 dialogDefinition: {
-                    title: "New Additional Font Source",
+                    title: t("New Additional Font Source"),
                     fields: [
                         {
                             name: "filePath",
-                            displayName: "Font file",
+                            displayName: t("Font file"),
                             type: AbsoluteFileInput,
                             validators: [validators.required],
                             options: {
                                 filters: [
                                     {
-                                        name: "Font files",
+                                        name: t("Font files"),
                                         extensions: ["ttf", "otf", "woff"]
                                     },
                                     {
-                                        name: "All Files",
+                                        name: t("All Files"),
                                         extensions: ["*"]
                                     }
                                 ]
@@ -1152,7 +1153,7 @@ export class AdditionalFontSource extends EezObject {
                 messages.push(
                     new Message(
                         MessageType.ERROR,
-                        "Font file path is required",
+                        t("Font file path is required"),
                         additionalFontSource
                     )
                 );
@@ -1180,7 +1181,7 @@ const ExportFontFilePropertyGridUI = observer(
             const font = this.props.objects[0] as Font;
 
             const result = await dialog.showSaveDialog(getCurrentWindow(), {
-                filters: [{ name: "All Files", extensions: ["*"] }],
+                filters: [{ name: t("All Files"), extensions: ["*"] }],
                 defaultPath: font.source!.filePath
             });
             let filePath = result.filePath;
@@ -1189,9 +1190,9 @@ const ExportFontFilePropertyGridUI = observer(
                 const bin = Buffer.from(font.embeddedFontFile!, "base64");
                 try {
                     await fs.promises.writeFile(filePath, bin);
-                    notification.info(`Font file exported.`);
+                    notification.info(t("Font file exported."));
                 } catch (error: any) {
-                    notification.error(error.toString());
+                    notification.error(t("Error: {0}").replace("{0}", error.toString()));
                 }
             }
         };
@@ -1271,11 +1272,11 @@ const ChangeBitsPerPixel = observer(
 
             const result = await showGenericDialog(projectStore, {
                 dialogDefinition: {
-                    title: "Change bits per pixel",
+                    title: t("Change bits per pixel"),
                     fields: [
                         {
                             name: "bpp",
-                            displayName: "Bits per pixel",
+                            displayName: t("Bits per pixel"),
                             type: "enum",
                             enumItems: [1, 2, 4, 8]
                         }
@@ -1398,9 +1399,7 @@ const ChangeBitsPerPixel = observer(
                     }
                 }
             } catch (error) {
-                notification.error(
-                    `Failed to change bits per pixel: ${error}`
-                );
+                notification.error(t("Failed to change bits per pixel: {0}").replace("{0}", String(error)));
                 return;
             }
 
@@ -1573,11 +1572,11 @@ export class Font extends EezObject {
                 enumItems: [
                     {
                         id: "freetype",
-                        label: "FreeType"
+                        label: t("FreeType")
                     },
                     {
                         id: "opentype",
-                        label: "OpenType"
+                        label: t("OpenType")
                     }
                 ],
                 disabled: (font: Font) => isLVGLProject(font),
@@ -1596,7 +1595,7 @@ export class Font extends EezObject {
             },
             {
                 name: "bpp",
-                displayName: "Bits per pixel",
+                displayName: t("Bits per pixel"),
                 type: PropertyType.Enum,
                 enumItems: [{ id: 1 }, { id: 2 }, { id: 4 }, { id: 8 }],
                 defaultValue: 1,
@@ -1653,13 +1652,13 @@ export class Font extends EezObject {
             },
             {
                 name: "alwaysBuild",
-                displayName: "Always add to the generated code",
+                displayName: t("Always add to the generated code"),
                 type: PropertyType.Boolean,
                 disabled: isLVGLProject
             },
             {
                 name: "vector",
-                displayName: "Vector font",
+                displayName: t("Vector font"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true,
                 disabled: (font: Font) => !isVectorFontProject(font),
@@ -1668,7 +1667,7 @@ export class Font extends EezObject {
             },
             {
                 name: "vectorFeatures",
-                displayName: "OpenType features",
+                displayName: t("OpenType features"),
                 type: PropertyType.String,
                 disabled: (font: Font) =>
                     !font.vector || !isVectorFontProject(font),
@@ -1677,7 +1676,7 @@ export class Font extends EezObject {
             },
             {
                 name: "vectorLetterSpacing",
-                displayName: "Letter spacing (px)",
+                displayName: t("Letter spacing (px)"),
                 type: PropertyType.Number,
                 disabled: (font: Font) =>
                     !font.vector || !isVectorFontProject(font)
@@ -1697,7 +1696,7 @@ export class Font extends EezObject {
             },
             {
                 name: "lvglRanges",
-                displayName: "Ranges",
+                displayName: t("Ranges"),
                 type: PropertyType.String,
                 readOnlyInPropertyGrid: true,
                 disabled: (font: Font) =>
@@ -1706,7 +1705,7 @@ export class Font extends EezObject {
             },
             {
                 name: "lvglSymbols",
-                displayName: "Symbols",
+                displayName: t("Symbols"),
                 type: PropertyType.String,
                 readOnlyInPropertyGrid: true,
                 disabled: (font: Font) =>
@@ -1725,7 +1724,7 @@ export class Font extends EezObject {
             },
             {
                 name: "lvglAdditionalSources",
-                displayName: "Additional sources",
+                displayName: t("Additional sources"),
                 type: PropertyType.Array,
                 typeClass: AdditionalFontSource,
                 defaultValue: [],
@@ -1744,7 +1743,7 @@ export class Font extends EezObject {
             },
             {
                 name: "lvglFallbackFont",
-                displayName: "Fallback font",
+                displayName: t("Fallback font"),
                 type: PropertyType.String,
                 disabled: (font: Font) =>
                     !isLVGLProject(font) ||
@@ -1754,7 +1753,7 @@ export class Font extends EezObject {
             },
             {
                 name: "lvglUseFreeType",
-                displayName: "Use FreeType for rendering",
+                displayName: t("Use FreeType for rendering"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true,
                 readOnlyInPropertyGrid: true,
@@ -1763,16 +1762,16 @@ export class Font extends EezObject {
             },
             {
                 name: "lvglFreeTypeRenderMode",
-                displayName: "Render Mode",
+                displayName: t("Render Mode"),
                 type: PropertyType.Enum,
                 enumItems: [
                     {
                         id: "BITMAP",
-                        label: "Bitmap"
+                        label: t("Bitmap")
                     },
                     {
                         id: "OUTLINE",
-                        label: "Outline"
+                        label: t("Outline")
                     }
                 ],
                 disabled: (font: Font) =>
@@ -1784,24 +1783,24 @@ export class Font extends EezObject {
             },
             {
                 name: "lvglFreeTypeStyle",
-                displayName: "Style",
+                displayName: t("Style"),
                 type: PropertyType.Enum,
                 enumItems: [
                     {
                         id: "NORMAL",
-                        label: "Normal"
+                        label: t("Normal")
                     },
                     {
                         id: "ITALIC",
-                        label: "Italic"
+                        label: t("Italic")
                     },
                     {
                         id: "BOLD",
-                        label: "Bold"
+                        label: t("Bold")
                     },
                     {
                         id: "BOLD_ITALIC",
-                        label: "Bold Italic"
+                        label: t("Bold Italic")
                     }
                 ],
                 disabled: (font: Font) =>
@@ -1809,7 +1808,7 @@ export class Font extends EezObject {
             },
             {
                 name: "lvglFreeTypeFilePath",
-                displayName: "File path",
+                displayName: t("File path"),
                 type: PropertyType.String,
                 disabled: (font: Font) =>
                     !isLVGLProject(font) || !font.lvglUseFreeType
@@ -1919,7 +1918,7 @@ export class Font extends EezObject {
                     messages.push(
                         new Message(
                             MessageType.ERROR,
-                            "Vector fonts are only for EEZ-GUI projects (v3)",
+                            t("Vector fonts are only for EEZ-GUI projects (v3)"),
                             getChildOfObject(font, "vector")
                         )
                     );
@@ -1927,7 +1926,7 @@ export class Font extends EezObject {
                     messages.push(
                         new Message(
                             MessageType.ERROR,
-                            "A vector font needs a font file",
+                            t("A vector font needs a font file"),
                             getChildOfObject(font, "source")
                         )
                     );
@@ -1996,7 +1995,7 @@ export class Font extends EezObject {
                     if (projectStore.projectTypeTraits.isLVGL) {
                         result = await showGenericDialog(projectStore, {
                             dialogDefinition: {
-                                title: "New Font",
+                                title: t("New Font"),
                                 fields: [
                                     {
                                         name: "name",
@@ -2009,13 +2008,13 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "filePath",
-                                        displayName: "Font file",
+                                        displayName: t("Font file"),
                                         type: AbsoluteFileInput,
                                         validators: [validators.required],
                                         options: {
                                             filters: [
                                                 {
-                                                    name: "Font files",
+                                                    name: t("Font files"),
                                                     extensions: [
                                                         "ttf",
                                                         "otf",
@@ -2023,7 +2022,7 @@ export class Font extends EezObject {
                                                     ]
                                                 },
                                                 {
-                                                    name: "All Files",
+                                                    name: t("All Files"),
                                                     extensions: ["*"]
                                                 }
                                             ]
@@ -2031,7 +2030,7 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "bpp",
-                                        displayName: "Bits per pixel",
+                                        displayName: t("Bits per pixel"),
                                         type: "enum",
                                         enumItems: [1, 2, 4, 8],
                                         visible: values =>
@@ -2039,7 +2038,7 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "size",
-                                        displayName: "Font size (pixels)",
+                                        displayName: t("Font size (pixels)"),
                                         type: "number"
                                     },
                                     {
@@ -2072,16 +2071,16 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "lvglFreeTypeRenderMode",
-                                        displayName: "Render Mode",
+                                        displayName: t("Render Mode"),
                                         type: "enum",
                                         enumItems: [
                                             {
                                                 id: "BITMAP",
-                                                label: "Bitmap"
+                                                label: t("Bitmap")
                                             },
                                             {
                                                 id: "OUTLINE",
-                                                label: "Outline"
+                                                label: t("Outline")
                                             }
                                         ],
                                         // Disabled until LVGL FreeType integration is fixed
@@ -2094,24 +2093,24 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "lvglFreeTypeStyle",
-                                        displayName: "Style",
+                                        displayName: t("Style"),
                                         type: "enum",
                                         enumItems: [
                                             {
                                                 id: "NORMAL",
-                                                label: "Normal"
+                                                label: t("Normal")
                                             },
                                             {
                                                 id: "ITALIC",
-                                                label: "Italic"
+                                                label: t("Italic")
                                             },
                                             {
                                                 id: "BOLD",
-                                                label: "Bold"
+                                                label: t("Bold")
                                             },
                                             {
                                                 id: "BOLD_ITALIC",
-                                                label: "Bold Italic"
+                                                label: t("Bold Italic")
                                             }
                                         ],
                                         visible: values =>
@@ -2119,7 +2118,7 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "lvglFreeTypeFilePath",
-                                        displayName: "File path",
+                                        displayName: t("File path"),
                                         type: "string",
                                         validators: [validators.required],
                                         visible: values =>
@@ -2155,7 +2154,7 @@ export class Font extends EezObject {
                     } else {
                         result = await showGenericDialog(projectStore, {
                             dialogDefinition: {
-                                title: "New Font",
+                                title: t("New Font"),
                                 fields: [
                                     {
                                         name: "name",
@@ -2167,17 +2166,17 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "filePath",
-                                        displayName: "Font file",
+                                        displayName: t("Font file"),
                                         type: AbsoluteFileInput,
                                         validators: [validators.required],
                                         options: {
                                             filters: [
                                                 {
-                                                    name: "Font files",
+                                                    name: t("Font files"),
                                                     extensions: ["ttf", "otf"]
                                                 },
                                                 {
-                                                    name: "All Files",
+                                                    name: t("All Files"),
                                                     extensions: ["*"]
                                                 }
                                             ]
@@ -2185,7 +2184,7 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "vector",
-                                        displayName: "Vector font",
+                                        displayName: t("Vector font"),
                                         type: "boolean",
                                         checkboxStyleSwitch: true,
                                         visible: () =>
@@ -2195,23 +2194,23 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "renderingEngine",
-                                        displayName: "Rendering engine",
+                                        displayName: t("Rendering engine"),
                                         type: "enum",
                                         enumItems: [
                                             {
                                                 id: "freetype",
-                                                label: "FreeType"
+                                                label: t("FreeType")
                                             },
                                             {
                                                 id: "opentype",
-                                                label: "OpenType"
+                                                label: t("OpenType")
                                             }
                                         ],
                                         visible: isNotVector
                                     },
                                     {
                                         name: "bpp",
-                                        displayName: "Bits per pixel",
+                                        displayName: t("Bits per pixel"),
                                         type: "enum",
                                         enumItems: [1, 2, 4, 8],
                                         visible: () =>
@@ -2219,7 +2218,7 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "size",
-                                        displayName: "Font size (points)",
+                                        displayName: t("Font size (points)"),
                                         type: "number"
                                     },
                                     {
@@ -2231,14 +2230,14 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "createGlyphs",
-                                        displayName: "Create characters",
+                                        displayName: t("Create characters"),
                                         type: "boolean",
                                         checkboxStyleSwitch: true,
                                         visible: isNotVector
                                     },
                                     {
                                         name: "fromGlyph",
-                                        displayName: "From character",
+                                        displayName: t("From character"),
                                         type: "number",
                                         visible: (obj: IEezObject) =>
                                             isNotVector(obj) &&
@@ -2246,7 +2245,7 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "toGlyph",
-                                        displayName: "To character",
+                                        displayName: t("To character"),
                                         type: "number",
                                         visible: (obj: IEezObject) =>
                                             isNotVector(obj) &&
@@ -2254,7 +2253,7 @@ export class Font extends EezObject {
                                     },
                                     {
                                         name: "createBlankGlyphs",
-                                        displayName: "Create blank characters",
+                                        displayName: t("Create blank characters"),
                                         type: "boolean",
                                         visible: (obj: IEezObject) =>
                                             isNotVector(obj) &&
@@ -2383,7 +2382,7 @@ export class Font extends EezObject {
                             );
                         }
 
-                        notification.info(`Added ${result.values.name} font.`);
+                        notification.info(t("Added {0} font.").replace("{0}", result.values.name));
 
                         return font;
                     } catch (err: any) {
@@ -2397,11 +2396,9 @@ export class Font extends EezObject {
                         }
 
                         if (errorMessage) {
-                            notification.error(
-                                `Adding ${Font.name} failed: ${errorMessage}!`
-                            );
+                            notification.error(t("Adding {0} failed: {1}!").replace("{0}", Font.name).replace("{1}", errorMessage));
                         } else {
-                            notification.error(`Adding ${Font.name} failed!`);
+                            notification.error(t("Adding {0} failed!").replace("{0}", Font.name));
                         }
                     }
                 }
@@ -2723,7 +2720,7 @@ export function validateRanges(object: any, ruleName: string) {
         return VALIDATION_MESSAGE_REQUIRED;
     }
 
-    return getEncodings(ranges) ? null : "Invalid range";
+    return getEncodings(ranges) ? null : t("Invalid range");
 }
 
 export function requiredRangesOrSymbols(object: any, ruleName: string) {
@@ -2731,7 +2728,7 @@ export function requiredRangesOrSymbols(object: any, ruleName: string) {
     const symbols = object["symbols"];
 
     if (!ranges && !symbols) {
-        return "Either ranges or symbols are required";
+        return t("Either ranges or symbols are required");
     }
 
     return null;
@@ -2807,7 +2804,7 @@ export async function onEditGlyphs(object: Font | AdditionalFontSource) {
 
     const result = await showGenericDialog(projectStore, {
         dialogDefinition: {
-            title: "Add or Remove Characters",
+            title: t("Add or Remove Characters"),
             fields: [
                 {
                     name: "ranges",
@@ -2842,10 +2839,10 @@ export async function onEditGlyphs(object: Font | AdditionalFontSource) {
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-font",
     version: "0.1.0",
-    description: "Fonts support for your project",
+    description: t("Fonts support for your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Fonts",
+    displayName: t("Fonts"),
     mandatory: false,
     key: "fonts",
     type: PropertyType.Array,

@@ -11,6 +11,7 @@ import {
 import classNames from "classnames";
 
 import { objectEqual, formatDateTimeLong } from "eez-studio-shared/util";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { capitalize } from "eez-studio-shared/string";
 import {
     TIME_UNIT,
@@ -958,7 +959,7 @@ export async function importDlog(
         },
         {
             undoable: true,
-            transaction: "Add DLOG chart"
+            transaction: translateProjectEditorLabel("Add DLOG chart")
         }
     );
 

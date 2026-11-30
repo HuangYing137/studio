@@ -60,6 +60,7 @@ import { IFieldProperties } from "eez-studio-types";
 import type { ProjectEditorFeature } from "project-editor/store/features";
 import { getLvglBitmapColorFormats } from "project-editor/lvgl/lvgl-versions";
 import { CF_TRUE_COLOR_ALPHA } from "project-editor/lvgl/lvgl-constants";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -76,7 +77,7 @@ const ExportBitmapFilePropertyGridUI = observer(
             const ext = bitmap.image.substring(i + 1, j);
 
             const result = await dialog.showSaveDialog(getCurrentWindow(), {
-                filters: [{ name: "All Files", extensions: ["*"] }],
+                filters: [{ name: translateProjectEditorLabel("All Files"), extensions: ["*"] }],
                 defaultPath: bitmap.name + "." + ext
             });
             let filePath = result.filePath;
@@ -88,9 +89,9 @@ const ExportBitmapFilePropertyGridUI = observer(
                 );
                 try {
                     await fs.promises.writeFile(filePath, bin);
-                    notification.info(`Bitmap file exported.`);
+                    notification.info(translateProjectEditorLabel("Bitmap file exported."));
                 } catch (error: any) {
-                    notification.error(error.toString());
+                    notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", error.toString()));
                 }
             }
         };
@@ -102,7 +103,7 @@ const ExportBitmapFilePropertyGridUI = observer(
             return (
                 <div style={{ marginTop: 10 }}>
                     <Button color="primary" size="small" onClick={this.export}>
-                        Export Bitmap File
+                        {translateProjectEditorLabel("Export Bitmap File")}
                     </Button>
                 </div>
             );
@@ -186,7 +187,7 @@ export class Bitmap extends EezObject {
             {
                 name: "bpp",
                 displayName: (bitmap: Bitmap) =>
-                    isLVGLProject(bitmap) ? "Color format" : "Bits per pixel",
+                    isLVGLProject(bitmap) ? translateProjectEditorLabel("Color format") : translateProjectEditorLabel("Bits per pixel"),
                 type: PropertyType.Enum,
                 enumItems: (bitmap: Bitmap) =>
                     isLVGLProject(bitmap)
@@ -197,7 +198,7 @@ export class Bitmap extends EezObject {
             },
             {
                 name: "lvglBinaryOutputFormat",
-                displayName: (bitmap: Bitmap) => "Binary output format",
+                displayName: (bitmap: Bitmap) => translateProjectEditorLabel("Binary output format"),
                 type: PropertyType.Enum,
                 enumItems: [
                     { id: 0, label: "RGB332" },
@@ -222,7 +223,7 @@ export class Bitmap extends EezObject {
             },
             {
                 name: "lvglDither",
-                displayName: (bitmap: Bitmap) => "Dither image",
+                displayName: (bitmap: Bitmap) => translateProjectEditorLabel("Dither image"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true,
                 disabled: (bitmap: Bitmap) => {
@@ -270,7 +271,7 @@ export class Bitmap extends EezObject {
             }
         ],
         propertiesPanelLabel: (bitmap: Bitmap) => {
-            return `Bitmap: ${bitmap.name}`;
+            return translateProjectEditorLabel("Bitmap: {0}").replace("{0}", bitmap.name);
         },
         check: (bitmap: Bitmap, messages: IMessage[]) => {
             const projectStore = getProjectStore(bitmap);
@@ -282,7 +283,7 @@ export class Bitmap extends EezObject {
                         messages.push(
                             new Message(
                                 MessageType.ERROR,
-                                `Bitmap image file '${absoluteFilePath}' not found`,
+                                translateProjectEditorLabel("Bitmap image file '{0}' not found").replace("{0}", absoluteFilePath),
                                 getChildOfObject(bitmap, "image")
                             )
                         );
@@ -304,7 +305,7 @@ export class Bitmap extends EezObject {
 
             const result = await showGenericDialog(projectStore, {
                 dialogDefinition: {
-                    title: "New Bitmap",
+                    title: translateProjectEditorLabel("New Bitmap"),
                     fields: [
                         {
                             name: "name",
@@ -329,10 +330,10 @@ export class Bitmap extends EezObject {
                             options: {
                                 filters: [
                                     {
-                                        name: "Image files",
+                                        name: translateProjectEditorLabel("Image files"),
                                         extensions: ["png", "jpg", "jpeg"]
                                     },
-                                    { name: "All Files", extensions: ["*"] }
+                                    { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                                 ]
                             }
                         },
@@ -711,7 +712,7 @@ export async function createBitmap(
 
         return bitmap;
     } catch (err: any) {
-        notification.error(err);
+        notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", String(err)));
         return undefined;
     }
 }
@@ -769,7 +770,7 @@ export async function createBitmapFromFile(
 
         return bitmap;
     } catch (err: any) {
-        notification.error(err.toString());
+        notification.error(translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()));
         return undefined;
     }
 }
@@ -862,10 +863,10 @@ export async function preloadAllBitmaps(projectStore: ProjectStore) {
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-bitmap",
     version: "0.1.0",
-    description: "Bitmaps support for your project",
+    description: translateProjectEditorLabel("Bitmaps support for your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Bitmaps",
+    displayName: translateProjectEditorLabel("Bitmaps"),
     mandatory: false,
     key: "bitmaps",
     type: PropertyType.Array,

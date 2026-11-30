@@ -2,6 +2,7 @@ import { ipcRenderer } from "electron";
 
 import { dialog, getCurrentWindow } from "@electron/remote";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, action, keys, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 import * as FlexLayout from "flexlayout-react";
@@ -120,7 +121,7 @@ export const HistoryTools = observer(
         attachFile = async () => {
             const result = await dialog.showOpenDialog(getCurrentWindow(), {
                 properties: ["openFile", "multiSelections"],
-                filters: [{ name: "All Files", extensions: ["*"] }]
+                filters: [{ name: translateProjectEditorLabel("All Files"), extensions: ["*"] }]
             });
 
             const filePaths = result.filePaths;
@@ -283,7 +284,7 @@ export const HistoryTools = observer(
             if (this.props.appStore.instrument.commandsProtocol == "SCPI") {
                 this.props.appStore.selectHistoryItems({
                     historyItemType: "chart",
-                    message: "Select two or more waveform data items",
+                    message: translateProjectEditorLabel("Select two or more waveform data items"),
                     okButtonText: "Add Chart",
                     okButtonTitle: "Add chart",
                     loading: true,
@@ -380,25 +381,25 @@ export const HistoryTools = observer(
                     <IconAction
                         key="addNote"
                         icon="material:comment"
-                        title="Add Note"
+                        title={translateProjectEditorLabel("Add Note")}
                         onClick={this.addNote}
                     />,
                     <IconAction
                         key="addAudio"
                         icon={RECORD_AUDIO_ICON}
-                        title="Record Audio"
+                        title={translateProjectEditorLabel("Record Audio")}
                         onClick={this.addAudio}
                     />,
                     <IconAction
                         key="addVideo"
                         icon={RECORD_VIDEO_ICON}
-                        title="Record Video from Camera"
+                        title={translateProjectEditorLabel("Record Video from Camera")}
                         onClick={this.addVideo}
                     />,
                     <IconAction
                         key="addFile"
                         icon="material:attach_file"
-                        title="Attach File"
+                        title={translateProjectEditorLabel("Attach File")}
                         onClick={this.attachFile}
                     />
                 );
@@ -408,7 +409,7 @@ export const HistoryTools = observer(
                         <IconAction
                             key="addChart"
                             icon="material:insert_chart"
-                            title="Add Chart"
+                            title={translateProjectEditorLabel("Add Chart")}
                             onClick={this.addChart}
                         />
                     );
@@ -417,7 +418,7 @@ export const HistoryTools = observer(
                         <IconAction
                             key="addChart"
                             icon={PLOTTER_ICON}
-                            title="Show/Hide Plotter"
+                            title={translateProjectEditorLabel("Show/Hide Plotter")}
                             onClick={this.togglePlotter}
                             selected={
                                 this.props.appStore.instrument.connection
@@ -431,7 +432,7 @@ export const HistoryTools = observer(
                             <IconAction
                                 key="convertToChart"
                                 icon={CONVERT_TO_CHART}
-                                title="Create chart from selected items"
+                                title={translateProjectEditorLabel("Create chart from selected items")}
                                 onClick={appStore.history.convertToChart}
                             />
                         );
@@ -479,7 +480,7 @@ export const HistoryTools = observer(
                         <IconAction
                             key="Save"
                             icon="material:save"
-                            title="Store selected history items permanently"
+                            title={translateProjectEditorLabel("Store selected history items permanently")}
                             onClick={
                                 appStore.history
                                     .storeSelectedHistoryItemsPermanently
@@ -493,7 +494,7 @@ export const HistoryTools = observer(
                         <IconAction
                             key="delete"
                             icon="material:delete"
-                            title="Delete selected history items"
+                            title={translateProjectEditorLabel("Delete selected history items")}
                             onClick={
                                 appStore.history.deleteSelectedHistoryItems
                             }
@@ -505,9 +506,9 @@ export const HistoryTools = observer(
                     tools.push(
                         <ButtonAction
                             key="deletedItems"
-                            text={`Deleted Items (${appStore.deletedItemsHistory.deletedCount})`}
+                            text={translateProjectEditorLabel("Deleted Items ({0})").replace("{0}", appStore.deletedItemsHistory.deletedCount.toString())}
                             icon="material:delete"
-                            title="Show deleted items"
+                            title={translateProjectEditorLabel("Show deleted items")}
                             onClick={
                                 appStore.navigationStore
                                     .navigateToDeletedHistoryItems
@@ -673,8 +674,8 @@ export class HistoryViewComponent extends React.Component<{
                                 />
                             )}
                             <ButtonAction
-                                text="Cancel"
-                                title="Cancel"
+                                text={translateProjectEditorLabel("Cancel")}
+                                title={translateProjectEditorLabel("Cancel")}
                                 className="btn-secondary"
                                 onClick={this.onSelectHistoryItemsCancel}
                             />
@@ -812,5 +813,5 @@ export function showSessionsList(navigationStore: INavigationStore) {
 }
 
 ipcRenderer.on("create-plotter-no-data", () => {
-    notification.info("No data found that can be converted into a graph.");
+    notification.info(translateProjectEditorLabel("No data found that can be converted into a graph."));
 });

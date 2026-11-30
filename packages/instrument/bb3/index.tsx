@@ -1,6 +1,7 @@
 import React from "react";
 
 import { ButtonAction } from "eez-studio-ui/action";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { InstrumentAppStore } from "instrument/window/app-store";
 
@@ -49,10 +50,10 @@ export function toolbarButtonsRender(appStore: InstrumentAppStore) {
         <React.Fragment>
             {appStore.instrument.connection.isConnected && (
                 <ButtonAction
-                    text="Refresh"
+                    text={translateProjectEditorLabel("Refresh")}
                     icon="material:refresh"
                     className="btn-secondary"
-                    title="Refresh"
+                    title={translateProjectEditorLabel("Refresh")}
                     onClick={() => {
                         const bb3Instrument = getBB3Instrument(appStore, true);
                         if (bb3Instrument) {

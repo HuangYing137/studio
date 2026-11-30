@@ -2,6 +2,7 @@ import React from "react";
 import { observer } from "mobx-react";
 
 import { Toolbar } from "eez-studio-ui/toolbar";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { ButtonAction } from "eez-studio-ui/action";
 import type { IChartsController } from "eez-studio-ui/chart/chart";
 
@@ -38,24 +39,24 @@ export const WaveformToolbar = observer(
                             (!this.props.options ||
                                 this.props.options.showConfigureButton) && (
                                 <ButtonAction
-                                    text="Configure"
+                                    text={translateProjectEditorLabel("Configure")}
                                     className="btn-primary"
-                                    title="Configure chart"
+                                    title={translateProjectEditorLabel("Configure chart")}
                                     onClick={this.configureChart}
                                 />
                             )}
                     </Toolbar>
                     <Toolbar>
                         <ButtonAction
-                            text="Zoom to Fit"
+                            text={translateProjectEditorLabel("Zoom to Fit")}
                             className="btn-secondary"
-                            title="Zoom to Fit"
+                            title={translateProjectEditorLabel("Zoom to Fit")}
                             onClick={this.props.chartsController.zoomAll}
                         />
                         <ButtonAction
-                            text="Zoom 100%"
+                            text={translateProjectEditorLabel("Zoom 100%")}
                             className="btn-secondary"
-                            title="Zoom 100% (1px per sample)"
+                            title={translateProjectEditorLabel("Zoom 100% (1px per sample)")}
                             onClick={this.props.chartsController.zoomDefault}
                         />
                     </Toolbar>

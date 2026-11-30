@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, makeObservable, runInAction, computed } from "mobx";
 import type { NativeImage } from "electron";
 
@@ -265,7 +266,7 @@ export class HistoryItem implements IHistoryItem {
         return (
             <IconAction
                 icon="material:comment"
-                title="Add note"
+                title={translateProjectEditorLabel("Add note")}
                 onClick={() => this.onAddNote(appStore)}
             />
         );
@@ -290,12 +291,12 @@ export class HistoryItem implements IHistoryItem {
                 <Toolbar>
                     <IconAction
                         icon="material:edit"
-                        title="Edit note"
+                        title={translateProjectEditorLabel("Edit note")}
                         onClick={() => this.onEditNote(appStore)}
                     />
                     <IconAction
                         icon="material:delete"
-                        title="Delete note"
+                        title={translateProjectEditorLabel("Delete note")}
                         onClick={() => this.onDeleteNote(appStore)}
                     />
                 </Toolbar>
@@ -365,7 +366,7 @@ export class HistoryItem implements IHistoryItem {
         return (
             <IconAction
                 icon={RECORD_AUDIO_ICON}
-                title="Add audio note"
+                title={translateProjectEditorLabel("Add audio note")}
                 onClick={() => this.onAddMediaNote(appStore)}
             />
         );
@@ -396,7 +397,7 @@ export class HistoryItem implements IHistoryItem {
 
                 <IconAction
                     icon="material:delete"
-                    title="Delete audio note"
+                    title={translateProjectEditorLabel("Delete audio note")}
                     onClick={() => this.onDeleteMediaNote(appStore)}
                 />
             </PreventDraggable>

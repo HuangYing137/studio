@@ -1,5 +1,6 @@
 import { dialog, getCurrentWindow } from "@electron/remote";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { makeObservable, observable, runInAction } from "mobx";
 import { observer } from "mobx-react";
 
@@ -174,10 +175,10 @@ export const TabulatorHistoryItemComponent = observer(
             const result = await dialog.showSaveDialog(getCurrentWindow(), {
                 filters: [
                     {
-                        name: "JSON Files",
+                        name: translateProjectEditorLabel("JSON Files"),
                         extensions: ["json"]
                     },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                 ],
                 defaultPath: "table.json"
             });
@@ -190,7 +191,7 @@ export const TabulatorHistoryItemComponent = observer(
 
                 try {
                     await writeTextFile(filePath, jsonStr);
-                    notification.success(`Exported to "${filePath}"`);
+                    notification.success(translateProjectEditorLabel('Exported to "{0}"').replace("{0}", filePath));
                 } catch (err: any) {
                     console.error(err);
                     notification.error(err.toString());
@@ -209,10 +210,10 @@ export const TabulatorHistoryItemComponent = observer(
             const result = await dialog.showOpenDialog(getCurrentWindow(), {
                 filters: [
                     {
-                        name: "JSON Files",
+                        name: translateProjectEditorLabel("JSON Files"),
                         extensions: ["json"]
                     },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                 ]
             });
 
@@ -230,7 +231,7 @@ export const TabulatorHistoryItemComponent = observer(
                         json.persistance
                     );
 
-                    notification.success(`Imported from "${filePath}"`);
+                    notification.success(translateProjectEditorLabel('Imported from "{0}"').replace("{0}", filePath));
                 } catch (err: any) {
                     console.error(err);
                     notification.error(err.toString());
@@ -247,7 +248,7 @@ export const TabulatorHistoryItemComponent = observer(
                 <Toolbar>
                     <IconAction
                         icon="material:save"
-                        title="Save as CSV file"
+                        title={translateProjectEditorLabel("Save as CSV file")}
                         onClick={this.onExportCSV}
                         overlayText={"CSV"}
                         enabled={!this.actionInProgress}
@@ -255,7 +256,7 @@ export const TabulatorHistoryItemComponent = observer(
 
                     <IconAction
                         icon="material:file_download"
-                        title="Export to JSON file"
+                        title={translateProjectEditorLabel("Export to JSON file")}
                         onClick={this.onExportJSON}
                         overlayText={"JSON"}
                         style={{ marginLeft: 10 }}
@@ -264,7 +265,7 @@ export const TabulatorHistoryItemComponent = observer(
 
                     <IconAction
                         icon="material:file_upload"
-                        title="Import from JSON file"
+                        title={translateProjectEditorLabel("Import from JSON file")}
                         onClick={this.onImportJSON}
                         overlayText={"JSON"}
                         style={{ marginLeft: 5 }}

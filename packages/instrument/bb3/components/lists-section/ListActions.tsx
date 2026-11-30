@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 import classNames from "classnames";
 
@@ -28,10 +29,8 @@ export const ListActions = observer(({ list }: { list: List }) => {
                     })}
                     onClick={list.download}
                     disabled={list.bb3Instrument.busy}
-                    title="Download from Instrument"
-                >
-                    Dowload
-                </button>
+                    title={translateProjectEditorLabel("Download from Instrument")}
+                >{translateProjectEditorLabel("Dowload")}</button>
             )}
             {list.canUpload && (
                 <button
@@ -44,20 +43,16 @@ export const ListActions = observer(({ list }: { list: List }) => {
                     })}
                     onClick={list.upload}
                     disabled={list.bb3Instrument.busy}
-                    title="Upload to Instrument"
-                >
-                    Upload
-                </button>
+                    title={translateProjectEditorLabel("Upload to Instrument")}
+                >{translateProjectEditorLabel("Upload")}</button>
             )}
             {list.canUpload && (
                 <button
                     className="btn btn-sm btn-secondary"
                     onClick={list.edit}
                     disabled={false}
-                    title="Edit list in Studio"
-                >
-                    Edit
-                </button>
+                    title={translateProjectEditorLabel("Edit list in Studio")}
+                >{translateProjectEditorLabel("Edit")}</button>
             )}
         </div>
     );
