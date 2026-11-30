@@ -584,7 +584,7 @@ const RemoveGapsButton = observer(
                     disabled={!model.canRemoveGaps(idSpace)}
                     onClick={() => model.removeGaps(idSpace)}
                 >
-                    Remove Gaps
+                    {translateProjectEditorLabel("Remove Gaps")}
                 </button>
             );
         }
