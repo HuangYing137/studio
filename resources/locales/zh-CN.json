@@ -2017,5 +2017,9 @@
     "Extension \"{0}\" installed": "扩展“{0}”已安装",
     "Installing extension from {0} ...": "正在从 {0} 安装扩展…",
     "Extension from {0} has been installed.": "已从 {0} 安装扩展。",
-    "Failed to install extension from {0}: {1}": "从 {0} 安装扩展失败：{1}"
+    "Failed to install extension from {0}: {1}": "从 {0} 安装扩展失败：{1}",
+    "Logarithmic": "对数",
+    "Linear": "线性",
+    "Harmonics": "谐波",
+    "Decibel": "分贝"
 }
