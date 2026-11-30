@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { shell } from "electron";
 import { dialog, getCurrentWindow } from "@electron/remote";
 import fs from "fs";
@@ -217,8 +218,8 @@ export async function exportActivityLogItems(
 ) {
     const result = await dialog.showSaveDialog(getCurrentWindow(), {
         filters: [
-            { name: "EEZ Notebook files", extensions: ["eez-notebook"] },
-            { name: "All Files", extensions: ["*"] }
+            { name: translateProjectEditorLabel("EEZ Notebook files"), extensions: ["eez-notebook"] },
+            { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
         ]
     });
 
@@ -228,7 +229,7 @@ export async function exportActivityLogItems(
             filePath += ".eez-notebook";
         }
 
-        const progressToastId = notification.info("Exporting...", {
+        const progressToastId = notification.info(translateProjectEditorLabel("Exporting..."), {
             autoClose: false
         });
 
@@ -264,7 +265,7 @@ async function addItemsToNotebook(
     notebookId: string
 ) {
     const progressToastId = notification.info(
-        "Exporting items to notebook...",
+        translateProjectEditorLabel("Exporting items to notebook..."),
         {
             autoClose: false
         }
@@ -345,14 +346,14 @@ function addToNewNotebook(store: IStore, items: IActivityLogEntry[]) {
             fields: [
                 {
                     name: "name",
-                    displayName: "Notebook name",
+                    displayName: translateProjectEditorLabel("Notebook name"),
                     type: "string",
                     validators: [
                         validators.required,
                         validators.unique(
                             {},
                             values(notebooks),
-                            "Notebook with the same name already exists"
+                            translateProjectEditorLabel("Notebook with the same name already exists")
                         )
                     ]
                 }
@@ -384,7 +385,7 @@ function addToExistingNotebook(store: IStore, items: IActivityLogEntry[]) {
             fields: [
                 {
                     name: "id",
-                    displayName: "Notebook",
+                    displayName: translateProjectEditorLabel("Notebook"),
                     type: "enum",
                     enumItems: sortedNotebooks
                 }
@@ -428,19 +429,19 @@ export function exportTool(controller: IActivityLogController) {
         <DropdownIconAction
             key="notebook/export"
             icon="material:library_add"
-            title="Export selected history items to notebook"
+            title=translateProjectEditorLabel("Export selected history items to notebook")
         >
             <DropdownItem
-                text="Export as notebook file"
+                text=translateProjectEditorLabel("Export as notebook file")
                 onClick={() => exportActivityLogItems(controller.store, items)}
             />
             <DropdownItem
-                text="Export to a new notebook"
+                text=translateProjectEditorLabel("Export to a new notebook")
                 onClick={() => addToNewNotebook(controller.store, items)}
             />
             {notebooks.size > 0 && (
                 <DropdownItem
-                    text="Export to an existing notebook"
+                    text=translateProjectEditorLabel("Export to an existing notebook")
                     onClick={() =>
                         addToExistingNotebook(controller.store, items)
                     }
