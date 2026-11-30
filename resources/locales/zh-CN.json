@@ -2066,5 +2066,8 @@
     "States": "状态",
     "Pixels": "像素",
     "Percent": "百分比",
-    "Content": "内容"
+    "Content": "内容",
+    "Bitmaps support for your project": "项目位图资源支持",
+    "This feature adds support for IEXT definitions into your project": "此功能为项目添加 IEXT 定义支持",
+    "IEXT defs": "IEXT 定义"
 }
