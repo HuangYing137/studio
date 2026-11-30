@@ -1263,5 +1263,7 @@
     "Edit waveform configuration": "编辑波形配置",
     "Edit chart configuration": "编辑图表配置",
     "Color inverse": "反色",
-    "Add missing shortcuts": "添加缺失的快捷操作"
+    "Add missing shortcuts": "添加缺失的快捷操作",
+    "Unknown history item: {0}": "未知历史记录：{0}",
+    "Add DLOG chart": "添加 DLOG 图表"
 }
