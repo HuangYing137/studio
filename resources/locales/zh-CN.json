@@ -1355,5 +1355,11 @@
     "Height ({0}) is different from display height ({1})": "高度（{0}）与显示高度（{1}）不一致",
     "Name \"{0}\" is reserved.": "名称“{0}”是保留名称。",
     "Color with this name is defined in the master project": "主项目中已定义同名颜色",
-    "Styles support for your project": "为项目添加样式支持"
+    "Styles support for your project": "为项目添加样式支持",
+    "This feature adds support for shortcut definitions into your project": "此功能为项目添加快捷操作定义支持",
+    "Localized texts support for your project": "为项目添加本地化文本支持",
+    "Language ID": "语言 ID",
+    "New Language": "新建语言",
+    "New Text Resource": "新建文本资源",
+    "Resource ID": "资源 ID"
 }
