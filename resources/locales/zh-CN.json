@@ -2061,5 +2061,10 @@
     "Text decoration": "文本装饰",
     "Line spacing": "行间距",
     "Text opacity": "文本不透明度",
-    "Max lines": "最大行数"
+    "Max lines": "最大行数",
+    "Flags": "标志",
+    "States": "状态",
+    "Pixels": "像素",
+    "Percent": "百分比",
+    "Content": "内容"
 }
