@@ -209,16 +209,16 @@ export const FontEditor = observer(
                             options: {
                                 filters: [
                                     {
-                                        name: "Font files",
+                                        name: translateProjectEditorLabel("Font files"),
                                         extensions: ["ttf", "otf"]
                                     },
-                                    { name: "All Files", extensions: ["*"] }
+                                    { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                                 ]
                             }
                         },
                         {
                             name: "size",
-                            displayName: "Font size (points)",
+                            displayName: translateProjectEditorLabel("Font size (points)"),
                             type: "number",
                             validators: [
                                 validators.required,
@@ -238,13 +238,13 @@ export const FontEditor = observer(
                         },
                         {
                             name: "fromGlyph",
-                            displayName: "From character",
+                            displayName: translateProjectEditorLabel("From character"),
                             type: "number",
                             visible: isAddOptionRange
                         },
                         {
                             name: "toGlyph",
-                            displayName: "To character",
+                            displayName: translateProjectEditorLabel("To character"),
                             type: "number",
                             visible: isAddOptionRange
                         },
@@ -255,7 +255,7 @@ export const FontEditor = observer(
                         },
                         {
                             name: "createBlankGlyphs",
-                            displayName: "Create blank characters",
+                            displayName: translateProjectEditorLabel("Create blank characters"),
                             type: "boolean"
                         }
                     ]
@@ -422,7 +422,7 @@ export const FontEditor = observer(
                         name: "Image files",
                         extensions: ["png", "jpg", "jpeg"]
                     },
-                    { name: "All Files", extensions: ["*"] }
+                    { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                 ]
             });
 
@@ -862,17 +862,17 @@ export function browseGlyph(glyph: Glyph) {
                     options: {
                         filters: [
                             {
-                                name: "Font files",
+                                name: translateProjectEditorLabel("Font files"),
                                 extensions: ["ttf", "otf"]
                             },
-                            { name: "All Files", extensions: ["*"] }
+                            { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                         ]
                     },
                     validators: [validators.required]
                 },
                 {
                     name: "renderingEngine",
-                    displayName: "Rendering engine",
+                    displayName: translateProjectEditorLabel("Rendering engine"),
                     type: "enum",
                     enumItems: [
                         { id: "freetype", label: "FreeType" },
