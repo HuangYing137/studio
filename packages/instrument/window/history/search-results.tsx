@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 import classNames from "classnames";
 
@@ -67,7 +68,7 @@ export const SearchResults = observer(
             if (this.props.history.search.searchResults.length > 0) {
                 info = `${this.props.history.search.searchResults.length} log items found`;
             } else if (!this.props.history.search.searchInProgress) {
-                info = `No log item found.`;
+                info = translateProjectEditorLabel("No log item found.");
             }
 
             return (
@@ -83,8 +84,8 @@ export const SearchResults = observer(
                             {this.props.history.search.searchInProgress && (
                                 <div className="EezStudio_SearchResultsInfo_StopButtonContainer">
                                     <ButtonAction
-                                        text="Stop"
-                                        title="Stop search"
+                                        text={translateProjectEditorLabel("Stop")}
+                                        title={translateProjectEditorLabel("Stop search")}
                                         className="btn-sm btn-secondary"
                                         onClick={() =>
                                             this.props.history.search.stopSearch()
