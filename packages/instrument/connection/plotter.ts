@@ -6,6 +6,7 @@ import {
     logUpdate
 } from "instrument/window/history/activity-log";
 import { LongOperation } from "instrument/connection/connection-base";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { db } from "eez-studio-shared/db";
 
@@ -79,7 +80,7 @@ export class Plotter implements LongOperation {
 
         const startTime = new Date(Number(result[0].date));
 
-        beginTransaction("Create chart");
+        beginTransaction(translateProjectEditorLabel("Create chart"));
 
         const instrument = instruments.get(instrumentId);
         if (!instrument) {

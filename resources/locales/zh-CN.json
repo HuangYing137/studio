@@ -1152,5 +1152,17 @@
     "Change instrument auto connect": "更改仪器自动连接设置",
     "Change instrument command line ending": "更改仪器命令行结束符",
     "Restore instrument": "恢复仪器",
-    "Change instrument {0} custom property": "更改仪器自定义属性 {0}"
+    "Change instrument {0} custom property": "更改仪器自定义属性 {0}",
+    "No connection interface defined": "未定义连接接口",
+    "Timeout while executing query: {0}": "执行查询超时：{0}",
+    "Invalid IDN value.": "无效的 IDN 值。",
+    "not connected": "未连接",
+    "Timeout (no response to IDN query).": "超时（IDN 查询无响应）。",
+    "Unknown error": "未知错误",
+    "Connection disconnected.": "连接已断开。",
+    "Connected to ": "已连接到 ",
+    "Aborted": "已中止",
+    "Upload failed": "上传失败",
+    "Can't read data from the file": "无法读取文件数据",
+    "Create chart": "创建图表"
 }

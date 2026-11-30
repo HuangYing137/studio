@@ -17,6 +17,7 @@ import type { FileState } from "instrument/connection/file-state";
 import { FileTransfer } from "instrument/connection/file-transfer";
 import type { Connection } from "instrument/connection/connection-main";
 import { detectFileType, SAMPLE_LENGTH } from "instrument/connection/file-type";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 export interface IFileUploadInstructions {
     sourceFilePath?: string;
@@ -105,10 +106,10 @@ export class FileUpload extends FileTransfer {
         if (this.onErrorCallback) {
             this.onErrorCallback(
                 this.state == "abort"
-                    ? "Aborted"
+                    ? translateProjectEditorLabel("Aborted")
                     : this.state == "timeout"
-                    ? "Timeout"
-                    : this.error || "Upload failed"
+                    ? translateProjectEditorLabel("Timeout")
+                    : this.error || translateProjectEditorLabel("Upload failed")
             );
         }
     }
@@ -164,7 +165,7 @@ export class FileUpload extends FileTransfer {
         } catch (err) {
             console.error(err);
             this.state = "error";
-            this.error = "Can't read data from the file";
+            this.error = translateProjectEditorLabel("Can't read data from the file");
         }
 
         this.updateLog();
