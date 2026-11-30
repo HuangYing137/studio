@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { computed, makeObservable, observable, toJS, untracked } from "mobx";
 import { observer } from "mobx-react";
 import * as FlexLayout from "flexlayout-react";
@@ -332,7 +333,7 @@ export class LVGLStyle extends EezObject {
                     type: "separator"
                 });
                 menuItems.push({
-                    label: "Remove Redundant Modifications",
+                    label: translateProjectEditorLabel("Remove Redundant Modifications"),
                     click: () => {
                         thisObject.removeRedundantModifications();
                     }
@@ -736,7 +737,7 @@ export class LVGLStyles extends EezObject {
     }
 
     static classInfo: ClassInfo = {
-        label: () => "Styles",
+        label: () => translateProjectEditorLabel("Styles"),
         properties: [
             {
                 name: "styles",
