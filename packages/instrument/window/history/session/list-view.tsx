@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { action, autorun, makeObservable, observable } from "mobx";
 import { observer } from "mobx-react";
 import classNames from "classnames";
@@ -27,7 +28,7 @@ export function showEditSessionNameDialog(
 ) {
     showGenericDialog({
         dialogDefinition: {
-            title: session ? "Edit Session Name" : "New Session",
+            title: translateProjectEditorLabel(session ? "Edit Session Name" : "New Session"),
             fields: [
                 {
                     name: "name",
@@ -37,7 +38,7 @@ export function showEditSessionNameDialog(
                         validators.unique(
                             session,
                             historySessions.sessions,
-                            "A session with this name already exists."
+                            translateProjectEditorLabel("A session with this name already exists.")
                         )
                     ]
                 }
@@ -205,7 +206,7 @@ export const SessionList = observer(
         handleDeleteSession = () => {
             const selectedSession = historySessions.selectedSession;
             if (selectedSession) {
-                confirm("Are you sure?", undefined, () => {
+                confirm(translateProjectEditorLabel("Are you sure?"), undefined, () => {
                     historySessions.deleteSession(selectedSession);
                 });
             }
@@ -216,7 +217,7 @@ export const SessionList = observer(
             if (session) {
                 confirm(
                     "Are you sure?",
-                    "This will irrevocably delete the selected session and all history items belonging to the session.",
+                    translateProjectEditorLabel("This will irrevocably delete the selected session and all history items belonging to the session."),
                     () => {
                         historySessions.deleteForeverSession(session);
                     }
@@ -233,7 +234,7 @@ export const SessionList = observer(
                                 <IconAction
                                     key="restore"
                                     icon="material:restore"
-                                    title="Restore selected session"
+                                    title={translateProjectEditorLabel("Restore selected session")}
                                     onClick={() =>
                                         historySessions.restoreSession(
                                             historySessions.selectedSession
@@ -246,7 +247,7 @@ export const SessionList = observer(
                                 />
                                 <IconAction
                                     icon="material:delete_forever"
-                                    title="Delete forever session"
+                                    title={translateProjectEditorLabel("Delete forever session")}
                                     onClick={this.handleDeleteForeverSession}
                                     enabled={
                                         historySessions.selectedSession !=
@@ -256,8 +257,8 @@ export const SessionList = observer(
                                 <ButtonAction
                                     key="back"
                                     icon="material:arrow_back"
-                                    text="Back"
-                                    title={"Go back to the sessions list"}
+                                    text={translateProjectEditorLabel("Back")}
+                                    title={translateProjectEditorLabel("Go back to the sessions list")}
                                     onClick={() =>
                                         historySessions.setShowDeleted(false)
                                     }
@@ -268,12 +269,12 @@ export const SessionList = observer(
                             <>
                                 <IconAction
                                     icon="material:add"
-                                    title="Create a new session"
+                                    title={translateProjectEditorLabel("Create a new session")}
                                     onClick={this.newSession}
                                 />
                                 <IconAction
                                     icon="material:edit"
-                                    title="Edit session name"
+                                    title={translateProjectEditorLabel("Edit session name")}
                                     onClick={this.handleEditSessionName}
                                     enabled={
                                         historySessions.selectedSession.id !==
@@ -282,7 +283,7 @@ export const SessionList = observer(
                                 />
                                 <IconAction
                                     icon="material:delete"
-                                    title="Delete session"
+                                    title={translateProjectEditorLabel("Delete session")}
                                     onClick={this.handleDeleteSession}
                                     enabled={
                                         historySessions.selectedSession.id !==
@@ -291,9 +292,9 @@ export const SessionList = observer(
                                 />
                                 {historySessions.deletedSessions.length > 0 && (
                                     <ButtonAction
-                                        text={`Deleted Sessions (${historySessions.deletedSessions.length})`}
+                                        text={translateProjectEditorLabel("Deleted Sessions ({0})").replace("{0}", historySessions.deletedSessions.length.toString())}
                                         icon="material:delete"
-                                        title="Show deleted sessions"
+                                        title={translateProjectEditorLabel("Show deleted sessions")}
                                         onClick={() =>
                                             historySessions.setShowDeleted(true)
                                         }
