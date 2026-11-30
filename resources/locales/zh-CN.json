@@ -1164,5 +1164,17 @@
     "Aborted": "已中止",
     "Upload failed": "上传失败",
     "Can't read data from the file": "无法读取文件数据",
-    "Create chart": "创建图表"
+    "Create chart": "创建图表",
+    "Invalid resource string": "无效的资源字符串",
+    "No device specified": "未指定设备",
+    "Device not found": "未找到设备",
+    "Agilent U27xx modular device initialization failed": "Agilent U27xx 模块化设备初始化失败",
+    "Not a USBTMC device": "不是 USBTMC 设备",
+    "Invalid endpoint configuration": "无效的端点配置",
+    "Get capabilities failed": "获取设备能力信息失败",
+    "Pulse failed": "脉冲操作失败",
+    "Clear failed": "清除操作失败",
+    "A connection was forcibly closed by an instrument.": "仪器强制关闭了连接。",
+    "No connection could be made because the target instrument actively refused it.": "无法建立连接，目标仪器主动拒绝了连接。",
+    "Invalid port!": "无效端口！"
 }

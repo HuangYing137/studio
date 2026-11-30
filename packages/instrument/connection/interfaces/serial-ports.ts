@@ -1,5 +1,6 @@
 import { guid } from "eez-studio-shared/guid";
 import { SerialPort } from "serialport";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 export async function getSerialPorts(): Promise<
     {
@@ -96,7 +97,7 @@ class Connection {
                 }
             );
         } catch (err) {
-            this.callbacks.onError("Invalid port!");
+            this.callbacks.onError(translateProjectEditorLabel("Invalid port!"));
             return;
         }
 

@@ -6,6 +6,7 @@ import {
     CommunicationInterfaceHost
 } from "instrument/connection/interface";
 import { ConnectionErrorCode } from "instrument/connection/ConnectionErrorCode";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 const CONF_CHUNK_SIZE = os.platform() == "darwin" ? 48 : 64;
 
@@ -59,7 +60,7 @@ export class SerialInterface implements CommunicationInterface {
                 }
             );
         } catch (err) {
-            this.host.setError(ConnectionErrorCode.NONE, "Invalid port!");
+            this.host.setError(ConnectionErrorCode.NONE, translateProjectEditorLabel("Invalid port!"));
             this.destroy();
             return;
         }

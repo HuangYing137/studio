@@ -6,6 +6,7 @@ import {
     CommunicationInterfaceHost
 } from "instrument/connection/interface";
 import { ConnectionErrorCode } from "instrument/connection/ConnectionErrorCode";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 export class EthernetInterface implements CommunicationInterface {
     socket: any;
@@ -25,12 +26,12 @@ export class EthernetInterface implements CommunicationInterface {
             if (err.code === "ECONNRESET") {
                 this.host.setError(
                     ConnectionErrorCode.CLOSED_BY_INSTRUMENT,
-                    "A connection was forcibly closed by an instrument."
+                    translateProjectEditorLabel("A connection was forcibly closed by an instrument.")
                 );
             } else if (err.code === "ECONNREFUSED") {
                 this.host.setError(
                     ConnectionErrorCode.NOT_FOUND,
-                    "No connection could be made because the target instrument actively refused it."
+                    translateProjectEditorLabel("No connection could be made because the target instrument actively refused it.")
                 );
             } else {
                 this.host.setError(ConnectionErrorCode.UNKNOWN, err.toString());
