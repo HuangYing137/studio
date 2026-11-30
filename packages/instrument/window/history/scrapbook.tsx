@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, action, reaction, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
@@ -349,7 +350,7 @@ export const Scrapbook = observer(
                                 </div>
                             )}
                             <div>
-                                <span>Thumbnail size</span>
+                                <span>{translateProjectEditorLabel("Thumbnail size")}</span>
                                 <input
                                     type="range"
                                     value={theScrapbook.thumbnailSize}
