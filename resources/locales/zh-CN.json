@@ -1291,5 +1291,19 @@
     "Coupling: split rails": "耦合：分离电源轨",
     "Coupling: parallel": "耦合：并联",
     "Coupling: series": "耦合：串联",
-    "BB3 Module Metadata": "BB3 模块元数据"
+    "BB3 Module Metadata": "BB3 模块元数据",
+    "IEXT name": "IEXT 名称",
+    "IDF name": "IDF 名称",
+    "IDF short name": "IDF 简称",
+    "IDF firmware version": "IDF 固件版本",
+    "IDF revision number (extension version)": "IDF 修订号（扩展版本）",
+    "Extension version": "扩展版本",
+    "IDF description": "IDF 描述",
+    "IDF supported models": "IDF 支持的型号",
+    "IDF revision comments": "IDF 修订说明",
+    "IDF author": "IDF 作者",
+    "Author": "作者",
+    "SDL friendly name": "SDL 显示名称",
+    "Dashboard projects": "仪表板项目",
+    "New Instrument Definition File": "新建仪器定义文件"
 }

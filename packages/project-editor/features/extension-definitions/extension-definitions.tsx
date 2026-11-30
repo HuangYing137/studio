@@ -30,6 +30,7 @@ import { ListNavigation } from "project-editor/ui-components/ListNavigation";
 import { fileExistsSync } from "eez-studio-shared/util-electron";
 import type { ProjectEditorFeature } from "project-editor/store/features";
 import { isNotScpiProject } from "project-editor/project/project-type-traits";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -168,7 +169,7 @@ export class ExtensionDefinition extends EezObject {
             },
             {
                 name: "extensionName",
-                displayName: "IEXT name",
+                displayName: translateProjectEditorLabel("IEXT name"),
                 type: PropertyType.String,
                 defaultValue: undefined
             },
@@ -191,20 +192,20 @@ export class ExtensionDefinition extends EezObject {
             },
             {
                 name: "idfName",
-                displayName: "IDF name",
+                displayName: translateProjectEditorLabel("IDF name"),
                 type: PropertyType.String,
                 disabled: isNotScpiProject
             },
             {
                 name: "idfShortName",
-                displayName: "IDF short name",
+                displayName: translateProjectEditorLabel("IDF short name"),
                 type: PropertyType.String,
                 defaultValue: undefined,
                 disabled: isNotScpiProject
             },
             {
                 name: "idfFirmwareVersion",
-                displayName: "IDF firmware version",
+                displayName: translateProjectEditorLabel("IDF firmware version"),
                 type: PropertyType.String,
                 defaultValue: undefined,
                 disabled: isNotScpiProject
@@ -219,8 +220,8 @@ export class ExtensionDefinition extends EezObject {
                 name: "idfRevisionNumber",
                 displayName: object =>
                     isNotScpiProject(object)
-                        ? "Extension version"
-                        : "IDF revision number (extension version)",
+                        ? translateProjectEditorLabel("Extension version")
+                        : translateProjectEditorLabel("IDF revision number (extension version)"),
                 type: PropertyType.String,
                 defaultValue: undefined
             },
@@ -229,20 +230,20 @@ export class ExtensionDefinition extends EezObject {
                 displayName: object =>
                     isNotScpiProject(object)
                         ? "Description"
-                        : "IDF description",
+                        : translateProjectEditorLabel("IDF description"),
                 type: PropertyType.String,
                 defaultValue: undefined
             },
             {
                 name: "idfSupportedModels",
-                displayName: "IDF supported models",
+                displayName: translateProjectEditorLabel("IDF supported models"),
                 type: PropertyType.String,
                 defaultValue: undefined,
                 disabled: isNotScpiProject
             },
             {
                 name: "idfRevisionComments",
-                displayName: "IDF revision comments",
+                displayName: translateProjectEditorLabel("IDF revision comments"),
                 type: PropertyType.String,
                 defaultValue: undefined,
                 disabled: isNotScpiProject
@@ -250,20 +251,20 @@ export class ExtensionDefinition extends EezObject {
             {
                 name: "idfAuthor",
                 displayName: object =>
-                    isNotScpiProject(object) ? "Author" : "IDF author",
+                    isNotScpiProject(object) ? translateProjectEditorLabel("Author") : translateProjectEditorLabel("IDF author"),
                 type: PropertyType.String,
                 defaultValue: undefined
             },
             {
                 name: "sdlFriendlyName",
-                displayName: "SDL friendly name",
+                displayName: translateProjectEditorLabel("SDL friendly name"),
                 type: PropertyType.String,
                 defaultValue: undefined,
                 disabled: isNotScpiProject
             },
             {
                 name: "useDashboardProjects",
-                displayName: "Dashboard projects",
+                displayName: translateProjectEditorLabel("Dashboard projects"),
                 type: PropertyType.Array,
                 typeClass: UseDashboardProject,
                 defaultValue: []
@@ -272,7 +273,7 @@ export class ExtensionDefinition extends EezObject {
         newItem: async (parent: IEezObject) => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Instrument Definition File",
+                    title: translateProjectEditorLabel("New Instrument Definition File"),
                     fields: [
                         {
                             name: "name",
