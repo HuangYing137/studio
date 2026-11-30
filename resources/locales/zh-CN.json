@@ -1235,5 +1235,8 @@
     "Failed to obtain release informations from github.com ...": "无法从 github.com 获取发行版本信息……",
     "Failed to obtain release asset informations from github.com ...": "无法从 github.com 获取发行资源信息……",
     "Downloading firmware file from the github.com, please wait ...": "正在从 github.com 下载固件文件，请稍候……",
-    "Connection error: {0}": "连接错误：{0}"
+    "Connection error: {0}": "连接错误：{0}",
+    "Update instrument list": "更新仪器列表",
+    "Import instrument list": "导入仪器列表",
+    "Update instrument list modified date": "更新仪器列表修改日期"
 }
