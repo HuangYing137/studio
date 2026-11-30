@@ -1,4 +1,5 @@
 import { observable, runInAction, makeObservable } from "mobx";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import {
     getUserDataPath,
@@ -50,7 +51,7 @@ class ExamplesCatalog {
             });
         } catch (error) {
             notification.error(
-                `Failed to load eez-project examples catalog (${error})`
+                translateProjectEditorLabel("Failed to load eez-project examples catalog ({0})").replace("{0}", String(error))
             );
         }
 
@@ -59,7 +60,7 @@ class ExamplesCatalog {
             runInAction(() => (this.catalogVersion = catalogVersion));
             this.checkNewVersionOfCatalog();
         } catch (error) {
-            notification.error(`Failed to load catalog version (${error})`);
+            notification.error(translateProjectEditorLabel("Failed to load catalog version ({0})").replace("{0}", String(error)));
         }
     }
 
@@ -116,7 +117,7 @@ class ExamplesCatalog {
         } catch (error) {
             console.error(error);
             notification.error(
-                `Failed to download eez-project examples catalog version`
+                translateProjectEditorLabel("Failed to download eez-project examples catalog version")
             );
         }
 
@@ -161,7 +162,7 @@ class ExamplesCatalog {
         req.open("GET", CATALOG_DOWNLOAD_URL);
 
         const progressToastId = notification.info(
-            "Downloading eez-project examples catalog ...",
+            translateProjectEditorLabel("Downloading eez-project examples catalog ..."),
             {
                 autoClose: false,
                 hideProgressBar: false
@@ -171,8 +172,8 @@ class ExamplesCatalog {
         req.addEventListener("progress", event => {
             notification.update(progressToastId, {
                 render: event.total
-                    ? `Downloading eez-project examples catalog: ${event.loaded} of ${event.total}`
-                    : `Downloading eez-project examples catalog: ${event.loaded}`
+                    ? translateProjectEditorLabel("Downloading eez-project examples catalog: {0} of {1}").replace("{0}", event.loaded.toString()).replace("{1}", event.total.toString())
+                    : translateProjectEditorLabel("Downloading eez-project examples catalog: {0}").replace("{0}", event.loaded.toString())
             });
         });
 
@@ -195,7 +196,7 @@ class ExamplesCatalog {
 
             notification.update(progressToastId, {
                 type: notification.SUCCESS,
-                render: `The latest eez-project examples catalog successfully downloaded.`,
+                render: translateProjectEditorLabel("The latest eez-project examples catalog successfully downloaded."),
                 autoClose: 5000
             });
         });
@@ -204,7 +205,7 @@ class ExamplesCatalog {
             console.error("eez-project examples catalog download error", error);
             notification.update(progressToastId, {
                 type: notification.ERROR,
-                render: `Failed to download eez-project examples catalog.`,
+                render: translateProjectEditorLabel("Failed to download eez-project examples catalog."),
                 autoClose: 5000
             });
         });
