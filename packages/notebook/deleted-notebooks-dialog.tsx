@@ -47,8 +47,8 @@ const DeletedNotebooksDialog = observer(
                             <div className="EezStudio_NoWrap">
                                 <ButtonAction
                                     className="btn-sm btn-outline-success"
-                                    text=translateProjectEditorLabel("Restore")
-                                    title=translateProjectEditorLabel("Restore")
+                                    text={translateProjectEditorLabel("Restore")}
+                                    title={translateProjectEditorLabel("Restore")}
                                     onClick={() => {
                                         notebooksStore.undeleteObject(notebook);
                                     }}
@@ -59,8 +59,8 @@ const DeletedNotebooksDialog = observer(
                                 />
                                 <ButtonAction
                                     className="btn-sm btn-outline-danger"
-                                    text=translateProjectEditorLabel("Delete Permanently")
-                                    title=translateProjectEditorLabel("Delete notebook permanently including all the items")
+                                    text={translateProjectEditorLabel("Delete Permanently")}
+                                    title={translateProjectEditorLabel("Delete notebook permanently including all the items")}
                                     onClick={() => {
                                         confirm(
                                             "Are you sure?",
