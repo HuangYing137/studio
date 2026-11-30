@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { values } from "mobx";
 
@@ -35,7 +36,7 @@ export async function importNotebook(
         return false;
     }
 
-    const progressToastId = notification.info("Importing...", {
+    const progressToastId = notification.info(translateProjectEditorLabel("Importing..."), {
         autoClose: false
     });
 
@@ -72,14 +73,14 @@ export async function importNotebook(
                         fields: [
                             {
                                 name: "name",
-                                displayName: "Notebook name",
+                                displayName: translateProjectEditorLabel("Notebook name"),
                                 type: "string",
                                 validators: [
                                     validators.required,
                                     validators.unique(
                                         {},
                                         values(notebooks),
-                                        "Notebook with the same name already exists"
+                                        translateProjectEditorLabel("Notebook with the same name already exists")
                                     )
                                 ]
                             }
