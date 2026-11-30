@@ -1610,5 +1610,15 @@
     "Flow stopped with error: {0}": "流程因错误而停止：{0}",
     "Installing...": "正在安装...",
     "Extensions successfully installed!": "扩展安装成功！",
-    "Instrument extension not found!": "未找到仪器扩展！"
+    "Instrument extension not found!": "未找到仪器扩展！",
+    "New LVGL Action": "新建 LVGL 动作",
+    "Previous screen": "上一个屏幕",
+    "Speed (ms)": "速度（毫秒）",
+    "Time (ms)": "时间（毫秒）",
+    "Build and start simulator": "构建并启动模拟器",
+    "Clean Build (remove build cache and rebuild)": "清理构建（删除构建缓存并重新构建）",
+    "Clean Build": "清理构建",
+    "Clean All (remove Docker volume and rebuild from scratch)": "全部清理（删除 Docker 卷并从头重新构建）",
+    "Clean All": "全部清理",
+    "Stop build": "停止构建"
 }
