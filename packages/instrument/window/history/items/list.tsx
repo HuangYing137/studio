@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { computed, action, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
@@ -124,8 +125,8 @@ export const ListHistoryItemComponent = observer(
                         <div>
                             {this.message.operation &&
                                 (this.message.operation === "get"
-                                    ? `Instrument list saved as "${this.message.listName}"`
-                                    : `List "${this.message.listName}" sent to instrument`)}
+                                    ? translateProjectEditorLabel('Instrument list saved as "{0}"').replace("{0}", this.message.listName)
+                                    : translateProjectEditorLabel('List "{0}" sent to instrument').replace("{0}", this.message.listName))}
                         </div>
                         {this.message.error && (
                             <div className="text-danger">
@@ -143,14 +144,14 @@ export const ListHistoryItemComponent = observer(
                                 {this.listId && (
                                     <IconAction
                                         icon="material:edit"
-                                        title="Open List in Editor"
+                                        title={translateProjectEditorLabel("Open List in Editor")}
                                         onClick={this.onOpen}
                                     />
                                 )}
                                 {this.list && (
                                     <IconAction
                                         icon="material:save"
-                                        title="Save List"
+                                        title={translateProjectEditorLabel("Save List")}
                                         onClick={this.onSave}
                                     />
                                 )}
