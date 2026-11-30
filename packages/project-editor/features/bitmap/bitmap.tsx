@@ -77,7 +77,7 @@ const ExportBitmapFilePropertyGridUI = observer(
             const ext = bitmap.image.substring(i + 1, j);
 
             const result = await dialog.showSaveDialog(getCurrentWindow(), {
-                filters: [{ name: "All Files", extensions: ["*"] }],
+                filters: [{ name: translateProjectEditorLabel("All Files"), extensions: ["*"] }],
                 defaultPath: bitmap.name + "." + ext
             });
             let filePath = result.filePath;
@@ -333,7 +333,7 @@ export class Bitmap extends EezObject {
                                         name: translateProjectEditorLabel("Image files"),
                                         extensions: ["png", "jpg", "jpeg"]
                                     },
-                                    { name: "All Files", extensions: ["*"] }
+                                    { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
                                 ]
                             }
                         },
