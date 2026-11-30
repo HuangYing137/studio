@@ -1275,5 +1275,7 @@
     "Remove shortcut group from instrument": "从仪器中移除快捷操作分组",
     "Copy to script": "复制到脚本",
     "Exporting to CSV ...": "正在导出 CSV…",
-    "{0} images selected": "已选择 {0} 张图片"
+    "{0} images selected": "已选择 {0} 张图片",
+    "Error opening folder": "打开文件夹时出错",
+    "Could not open folder: {0}": "无法打开文件夹：{0}"
 }

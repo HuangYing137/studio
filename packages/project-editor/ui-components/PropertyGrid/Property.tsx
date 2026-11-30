@@ -1141,8 +1141,8 @@ export const Property = observer(
                                                     );
                                                 } catch (err) {
                                                     info(
-                                                        "Error opening folder",
-                                                        `Could not open folder: ${err}`
+                                                        translateProjectEditorLabel("Error opening folder"),
+                                                        translateProjectEditorLabel("Could not open folder: {0}").replace("{0}", String(err))
                                                     );
                                                 }
                                             }
