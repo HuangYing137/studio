@@ -776,7 +776,7 @@ export class InstrumentObject {
         if (label !== this.label) {
             this.label = label;
 
-            beginTransaction("Change instrument label");
+            beginTransaction(translateProjectEditorLabel("Change instrument label"));
             store.updateObject({
                 id: this.id,
                 label
@@ -787,7 +787,7 @@ export class InstrumentObject {
 
     setIdn(idn: string) {
         if (idn !== this.idn) {
-            beginTransaction("Change instrument IDN");
+            beginTransaction(translateProjectEditorLabel("Change instrument IDN"));
             store.updateObject({
                 id: this.id,
                 idn
@@ -798,7 +798,7 @@ export class InstrumentObject {
 
     setConnectionParameters(connectionParameters: ConnectionParameters) {
         if (!objectEqual(connectionParameters, this.lastConnection)) {
-            beginTransaction("Change instrument connection settings");
+            beginTransaction(translateProjectEditorLabel("Change instrument connection settings"));
             store.updateObject({
                 id: this.id,
                 lastConnection: toJS(connectionParameters)
@@ -816,7 +816,7 @@ export class InstrumentObject {
                 this.lastFileUploadInstructions
             )
         ) {
-            beginTransaction("Change instrument upload settings");
+            beginTransaction(translateProjectEditorLabel("Change instrument upload settings"));
             store.updateObject({
                 id: this.id,
                 lastFileUploadInstructions: toJS(fileUploadInstructions)
@@ -827,7 +827,7 @@ export class InstrumentObject {
 
     setAutoConnect(autoConnect: boolean) {
         if (autoConnect !== this.autoConnect) {
-            beginTransaction("Change instrument auto connect");
+            beginTransaction(translateProjectEditorLabel("Change instrument auto connect"));
             store.updateObject({
                 id: this.id,
                 autoConnect
@@ -840,7 +840,7 @@ export class InstrumentObject {
         if (commandLineEnding !== this.commandLineEnding) {
             this.commandLineEnding = commandLineEnding;
 
-            beginTransaction("Change instrument command line ending");
+            beginTransaction(translateProjectEditorLabel("Change instrument command line ending"));
             store.updateObject({
                 id: this.id,
                 commandLineEnding
@@ -881,7 +881,7 @@ export class InstrumentObject {
     };
 
     restore() {
-        beginTransaction("Restore instrument");
+        beginTransaction(translateProjectEditorLabel("Restore instrument"));
         store.undeleteObject(this);
         commitTransaction();
     }
@@ -949,7 +949,7 @@ export class InstrumentObject {
 
     setCustomProperty(customPropertyName: string, customPropertyValue: any) {
         beginTransaction(
-            `Change instrument ${customPropertyName} custom property`
+            translateProjectEditorLabel("Change instrument {0} custom property").replace("{0}", customPropertyName)
         );
         store.updateObject({
             id: this.id,
