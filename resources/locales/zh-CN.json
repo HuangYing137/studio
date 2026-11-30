@@ -1222,5 +1222,18 @@
     "On instrument ({0})": "仪器上（{0}）",
     "Not installed from catalog ({0})": "目录中未安装（{0}）",
     "Installed from catalog ({0})": "已从目录安装（{0}）",
-    "On instrument but not from catalog ({0})": "仪器上存在但不在目录中（{0}）"
+    "On instrument but not from catalog ({0})": "仪器上存在但不在目录中（{0}）",
+    "Uploading pinput pages ...": "正在上传引脚配置页面……",
+    "Downloading {0}...": "正在下载 {0}……",
+    "Uploading {0} ...": "正在上传 {0}……",
+    "Done.": "完成。",
+    "Sending firmware file to the {0}, please wait ...": "正在向 {0} 发送固件文件，请稍候……",
+    "Restarting BB3...": "正在重启 BB3……",
+    "Loading continues on the BB3 ...": "BB3 正在继续加载……",
+    "Starting ...": "正在启动……",
+    "Press Refresh button ...": "请点击“刷新”按钮……",
+    "Failed to obtain release informations from github.com ...": "无法从 github.com 获取发行版本信息……",
+    "Failed to obtain release asset informations from github.com ...": "无法从 github.com 获取发行资源信息……",
+    "Downloading firmware file from the github.com, please wait ...": "正在从 github.com 下载固件文件，请稍候……",
+    "Connection error: {0}": "连接错误：{0}"
 }

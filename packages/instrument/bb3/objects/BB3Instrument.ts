@@ -12,6 +12,7 @@ import {
 } from "mobx";
 
 import { stringCompare } from "eez-studio-shared/string";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { InstrumentObject } from "instrument/instrument-object";
 import { InstrumentAppStore } from "instrument/window/app-store";
@@ -748,7 +749,7 @@ export class BB3Instrument {
                 }
 
                 const progressToastId = notification.info(
-                    "Uploading pinput pages ...",
+                    translateProjectEditorLabel("Uploading pinput pages ..."),
                     {
                         autoClose: false,
                         hideProgressBar: false
@@ -757,7 +758,7 @@ export class BB3Instrument {
 
                 for (let i = 0; i < PINOUT_PAGES.length; i++) {
                     notification.update(progressToastId, {
-                        render: `Downloading ${PINOUT_PAGES[i].fileName}...`
+                        render: translateProjectEditorLabel("Downloading {0}...").replace("{0}", PINOUT_PAGES[i].fileName)
                     });
 
                     const image = await this.pngToJpg(PINOUT_PAGES[i].url);
@@ -774,7 +775,7 @@ export class BB3Instrument {
                     );
 
                     notification.update(progressToastId, {
-                        render: `Uploading ${PINOUT_PAGES[i].fileName} ...`
+                        render: translateProjectEditorLabel("Uploading {0} ...").replace("{0}", PINOUT_PAGES[i].fileName)
                     });
 
                     await new Promise<void>((resolve, reject) =>
@@ -784,7 +785,7 @@ export class BB3Instrument {
 
                 notification.update(progressToastId, {
                     type: notification.SUCCESS,
-                    render: `Done.`,
+                    render: translateProjectEditorLabel("Done."),
                     autoClose: 1000
                 });
             },
@@ -812,7 +813,7 @@ export class BB3Instrument {
                 },
                 async connection => {
                     const toastId = notification.info(
-                        `Sending firmware file to the ${this.instrument.name}, please wait ...`,
+                        translateProjectEditorLabel("Sending firmware file to the {0}, please wait ...").replace("{0}", this.instrument.name),
                         {
                             autoClose: false
                         }
@@ -843,7 +844,7 @@ export class BB3Instrument {
 
                         notification.update(toastId, {
                             type: notification.INFO,
-                            render: `Restarting BB3...`,
+                            render: translateProjectEditorLabel("Restarting BB3..."),
                             autoClose: 1000
                         });
 
@@ -851,7 +852,7 @@ export class BB3Instrument {
 
                         notification.update(toastId, {
                             type: notification.SUCCESS,
-                            render: `Loading continues on the BB3 ...`,
+                            render: translateProjectEditorLabel("Loading continues on the BB3 ..."),
                             autoClose: 1000
                         });
                     } catch (err: any) {
@@ -868,7 +869,7 @@ export class BB3Instrument {
     };
 
     async upgradeMasterFirmwareToVersion(selectedFirmwareVersion: string) {
-        const toastId = notification.info("Starting ...", {
+        const toastId = notification.info(translateProjectEditorLabel("Starting ..."), {
             autoClose: false
         });
 
@@ -877,7 +878,7 @@ export class BB3Instrument {
         if (!allReleases) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: "Press Refresh button ...",
+                render: translateProjectEditorLabel("Press Refresh button ..."),
                 autoClose: 1000
             });
             return;
@@ -890,7 +891,7 @@ export class BB3Instrument {
         if (!release) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: "Failed to obtain release informations from github.com ...",
+                render: translateProjectEditorLabel("Failed to obtain release informations from github.com ..."),
                 autoClose: 1000
             });
             return;
@@ -903,7 +904,7 @@ export class BB3Instrument {
         if (!asset) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: "Failed to obtain release asset informations from github.com ...",
+                render: translateProjectEditorLabel("Failed to obtain release asset informations from github.com ..."),
                 autoClose: 1000
             });
             return;
@@ -922,7 +923,7 @@ export class BB3Instrument {
                     try {
                         notification.update(toastId, {
                             type: notification.INFO,
-                            render: "Downloading firmware file from the github.com, please wait ..."
+                            render: translateProjectEditorLabel("Downloading firmware file from the github.com, please wait ...")
                         });
 
                         const file = await fetchFileUrl(
@@ -931,7 +932,7 @@ export class BB3Instrument {
 
                         notification.update(toastId, {
                             type: notification.INFO,
-                            render: `Sending firmware file to the ${this.instrument.name}, please wait ...`
+                            render: translateProjectEditorLabel("Sending firmware file to the {0}, please wait ...").replace("{0}", this.instrument.name)
                         });
 
                         await new Promise<void>((resolve, reject) => {
@@ -959,7 +960,7 @@ export class BB3Instrument {
 
                         notification.update(toastId, {
                             type: notification.INFO,
-                            render: `Restarting BB3...`,
+                            render: translateProjectEditorLabel("Restarting BB3..."),
                             autoClose: 1000
                         });
 
@@ -967,7 +968,7 @@ export class BB3Instrument {
 
                         notification.update(toastId, {
                             type: notification.SUCCESS,
-                            render: `Loading continues on the BB3 ...`,
+                            render: translateProjectEditorLabel("Loading continues on the BB3 ..."),
                             autoClose: 1000
                         });
                     } catch (err: any) {
@@ -983,7 +984,7 @@ export class BB3Instrument {
         } catch (err: any) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: `Connection error: ${err.toString()}`,
+                render: translateProjectEditorLabel("Connection error: {0}").replace("{0}", err.toString()),
                 autoClose: 1000
             });
         }
