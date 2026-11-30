@@ -1310,5 +1310,7 @@
     "Instrument definition file \"{0}\" built.": "仪器定义文件“{0}”已生成。",
     "Readme file": "说明文件",
     "Readme": "说明",
-    "User widgets support for your project": "项目用户控件支持"
+    "User widgets support for your project": "项目用户控件支持",
+    "Local variable with this name already exists": "已存在同名的局部变量",
+    "User property with this name already exists": "已存在同名的用户属性"
 }

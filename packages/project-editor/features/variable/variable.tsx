@@ -152,9 +152,9 @@ export function uniqueForVariableAndUserProperty(
         }
 
         if (userPropertyOrLocalVariable instanceof Variable) {
-            return "Local variable with this name already exists";
+            return t("Local variable with this name already exists");
         } else {
-            return "User property with this name already exists";
+            return t("User property with this name already exists");
         }
     };
 }
