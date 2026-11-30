@@ -247,7 +247,7 @@ export function makeDataPropertyInfo(
                         propertyInfo,
                         {
                             assignableExpression: false,
-                            title: "Expression Builder"
+                            title: translateProjectEditorLabel("Expression Builder")
                         },
                         params
                     );
@@ -715,7 +715,7 @@ export function makeAssignableExpressionProperty(
                     propertyInfo,
                     {
                         assignableExpression: true,
-                        title: "Expression Builder"
+                        title: translateProjectEditorLabel("Expression Builder")
                     },
                     params
                 ),
@@ -998,7 +998,7 @@ export class CustomInput extends EezObject implements ComponentInput {
 
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Component Input",
+                    title: translateProjectEditorLabel("New Component Input"),
                     fields: [
                         {
                             name: "name",
@@ -1121,7 +1121,7 @@ export class CustomOutput extends EezObject implements ComponentOutput {
 
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Component Output",
+                    title: translateProjectEditorLabel("New Component Output"),
                     fields: [
                         {
                             name: "name",
@@ -3112,7 +3112,7 @@ export class EventHandler extends EezObject {
                     } as any).length ==
                 0
             ) {
-                notification.info("All event handlers are already defined");
+                notification.info(translateProjectEditorLabel("All event handlers are already defined"));
                 return;
             }
 
@@ -3171,7 +3171,7 @@ export class EventHandler extends EezObject {
 
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Event Handler",
+                    title: translateProjectEditorLabel("New Event Handler"),
                     fields: [
                         {
                             name: "eventName",
@@ -3274,7 +3274,7 @@ export class EventHandler extends EezObject {
 
 const eventsGroup: IPropertyGridGroupDefinition = {
     id: "widget-event-handlers",
-    title: "Events",
+    title: translateProjectEditorLabel("Events"),
     position: 4
 };
 
@@ -3763,7 +3763,7 @@ export class Widget extends Component {
 
                                 const result = await showGenericDialog({
                                     dialogDefinition: {
-                                        title: "Resize Widget",
+                                        title: translateProjectEditorLabel("Resize Widget"),
                                         fields: [
                                             {
                                                 name: "width",
@@ -4224,7 +4224,7 @@ export class Widget extends Component {
         try {
             result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "Save as Preset",
+                    title: translateProjectEditorLabel("Save as Preset"),
                     fields: [
                         {
                             name: "name",
@@ -4653,7 +4653,7 @@ export class Widget extends Component {
         try {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "User widget name",
+                    title: translateProjectEditorLabel("User widget name"),
                     fields: [
                         {
                             name: "name",
@@ -4721,7 +4721,7 @@ export class Widget extends Component {
         try {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "User widget name",
+                    title: translateProjectEditorLabel("User widget name"),
                     fields: [
                         {
                             name: "name",
