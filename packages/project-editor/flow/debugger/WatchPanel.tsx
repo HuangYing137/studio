@@ -66,7 +66,7 @@ export const WatchPanel = observer(
         onAddExpression = async () => {
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New Watch Expression",
+                    title: translateProjectEditorLabel("New Watch Expression"),
                     fields: [
                         {
                             name: "expression",
