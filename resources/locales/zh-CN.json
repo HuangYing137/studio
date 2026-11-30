@@ -1055,5 +1055,21 @@
     "Get": "获取",
     "Get list from instrument channel": "从仪器通道获取列表",
     "Send": "发送",
-    "Send list to instrument channel": "将列表发送到仪器通道"
+    "Send list to instrument channel": "将列表发送到仪器通道",
+    "Edit table list": "编辑表格列表",
+    "Edit envelope list": "编辑包络列表",
+    "Edit Properties": "编辑属性",
+    "Edit properties": "编辑属性",
+    "Invalid value": "无效的值",
+    "Dwell": "驻留时间",
+    "Insert": "插入",
+    "Insert rows": "插入行",
+    "Insert row above": "在上方插入行",
+    "Insert row below": "在下方插入行",
+    "Delete cells": "删除单元格",
+    "Delete row": "删除行",
+    "Clear column from cursor down": "清空从光标位置开始的列",
+    "Delete all from cursor down": "删除从光标位置开始的所有内容",
+    "Delete all": "全部删除",
+    "Max no. of points reached.": "已达到最大数据点数。"
 }
