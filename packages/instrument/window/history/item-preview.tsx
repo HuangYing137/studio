@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import ReactDOM from "react-dom";
 import { observer } from "mobx-react";
 import classNames from "classnames";
@@ -67,7 +68,7 @@ const ZoomedPreview = observer(
                             <IconAction
                                 icon="material:close"
                                 iconSize={24}
-                                title="Leave full screen mode"
+                                title={translateProjectEditorLabel("Leave full screen mode")}
                                 onClick={this.props.toggleZoom}
                             />
                         </Toolbar>
