@@ -1620,5 +1620,17 @@
     "Clean Build": "清理构建",
     "Clean All (remove Docker volume and rebuild from scratch)": "全部清理（删除 Docker 卷并从头重新构建）",
     "Clean All": "全部清理",
-    "Stop build": "停止构建"
+    "Stop build": "停止构建",
+    "Literal - Color": "字面量 - 颜色",
+    "Literal - Enumeration": "字面量 - 枚举",
+    "Literal - Boolean": "字面量 - 布尔值",
+    "Literal - String": "字面量 - 字符串",
+    "Literal - {0}": "字面量 - {0}",
+    "Variable": "变量",
+    "Translated Literal": "已翻译字面量",
+    "Assignable": "可赋值表达式",
+    "Changed ({0})": "已更改（{0}）",
+    "Don't Save": "不保存",
+    "Do you want to save changes?": "是否保存更改？",
+    "Your changes will be lost if you don't save them.": "如果不保存，所做的更改将会丢失。"
 }
