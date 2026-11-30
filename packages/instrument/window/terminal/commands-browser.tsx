@@ -362,9 +362,7 @@ export const CommandSyntax = observer(
                         <button
                             className="btn btn-secondary btn-sm"
                             onClick={this.copy}
-                        >
-                            Copy
-                        </button>
+                        >{translateProjectEditorLabel("Copy")}</button>
                         {this.props.appStore.navigationStore
                             .mainNavigationSelectedItem ===
                             this.props.appStore.navigationStore
@@ -373,9 +371,7 @@ export const CommandSyntax = observer(
                                 <button
                                     className="btn btn-secondary btn-sm ml-2"
                                     onClick={this.copyToScript}
-                                >
-                                    Copy to script
-                                </button>
+                                >{translateProjectEditorLabel("Copy to script")}</button>
                             )}
                     </div>
                 </div>
