@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { formatDateTimeLong } from "eez-studio-shared/util";
@@ -38,7 +39,7 @@ export const CreatedHistoryItemComponent = observer(
                         <small className="EezStudio_HistoryItemDate">
                             {formatDateTimeLong(this.props.historyItem.date)}
                         </small>
-                        <span>Instrument {this.type}!</span>
+                        <span>{translateProjectEditorLabel("Instrument {0}!").replace("{0}", this.type)}</span>
                     </p>
                     {this.props.historyItem.getSourceDescriptionElement(
                         this.props.appStore
@@ -52,12 +53,12 @@ export const CreatedHistoryItemComponent = observer(
 export class CreatedHistoryItem extends HistoryItem {
     getClipboardText() {
         if (this.type === "instrument/restored") {
-            return "Instrument restored!";
+            return translateProjectEditorLabel("Instrument restored!");
         }
         if (this.type === "instrument/deleted") {
-            return "Instrument deleted!";
+            return translateProjectEditorLabel("Instrument deleted!");
         }
-        return "Instrument created!";
+        return translateProjectEditorLabel("Instrument created!");
     }
 
     getListItemElement(appStore: IAppStore): React.ReactNode {
