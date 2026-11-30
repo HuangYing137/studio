@@ -2022,5 +2022,19 @@
     "Linear": "线性",
     "Harmonics": "谐波",
     "Decibel": "分贝",
-    "No. of harmonics": "谐波数量"
+    "No. of harmonics": "谐波数量",
+    "Use start/end angle": "使用起始/结束角度",
+    "Year": "年",
+    "Month": "月",
+    "Day": "日",
+    "Range min": "范围最小值",
+    "Range max": "范围最大值",
+    "Preview value": "预览值",
+    "Point count": "数据点数",
+    "Horizontal div lines": "水平分割线数",
+    "Vertical div lines": "垂直分割线数",
+    "Change pivot point (default is center)": "更改枢轴点（默认为中心）",
+    "Pivot X": "枢轴点 X",
+    "Pivot Y": "枢轴点 Y",
+    "Rotation": "旋转"
 }
