@@ -1091,5 +1091,7 @@
     "Hide terminal": "隐藏终端",
     "Show terminal": "显示终端",
     "Script uploaded.": "脚本已上传。",
-    "Failed to upload script: {0}": "脚本上传失败：{0}"
+    "Failed to upload script: {0}": "脚本上传失败：{0}",
+    "For more information on how to install": "有关如何安装",
+    "R&S® VISA please visit": "R&S® VISA，请访问"
 }
