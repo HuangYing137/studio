@@ -147,7 +147,7 @@ export const TextsTab = observer(
 
                     jsToXliff(js, async (err: any, res: any) => {
                         if (err) {
-                            notification.error(err.toString());
+                            notification.error(t("Error: {0}").replace("{0}", err.toString()));
                         } else {
                             try {
                                 let filePath: string = result.values.filePath;
@@ -163,7 +163,7 @@ export const TextsTab = observer(
                                 await writeTextFile(filePath, res);
                                 notification.info(t("File saved!"));
                             } catch (err: any) {
-                                notification.error(err.toString());
+                                notification.error(t("Error: {0}").replace("{0}", err.toString()));
                             }
                         }
                     });
@@ -256,7 +256,9 @@ export const TextsTab = observer(
                             this.context.undoManager.setCombineCommands(false);
 
                             notification.info(
-                                `Updated ${updated} translation(s) in language ${result.values.targetLanguage}`
+                                t("Updated {0} translation(s) in language {1}")
+                                    .replace("{0}", updated.toString())
+                                    .replace("{1}", result.values.targetLanguage)
                             );
                         };
 
@@ -268,7 +270,7 @@ export const TextsTab = observer(
                             xliff.xliff12ToJs(xliffDoc, doit);
                         }
                     } catch (err: any) {
-                        notification.error(err.toString());
+                        notification.error(t("Error: {0}").replace("{0}", err.toString()));
                     }
                 })
                 .catch(() => {});
