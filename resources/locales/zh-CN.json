@@ -1381,5 +1381,6 @@
     "Save as Preset": "另存为预设",
     "User widget name": "用户控件名称",
     "@Error": "@错误",
-    "@Widget": "@控件"
+    "@Widget": "@控件",
+    "New Watch Expression": "新建监视表达式"
 }
