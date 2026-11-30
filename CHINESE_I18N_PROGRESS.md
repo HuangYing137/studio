@@ -96,3 +96,101 @@
 - 安装后验证语言切换、重启生效和核心功能运行正常。
 
 > 本文件是持续更新的审计记录，不是完成声明。当前第一阶段仍在进行中。
+
+
+---
+
+# 第一阶段审计结论（2026-11-30）
+
+<badge>第一阶段：完成（全项目第一轮覆盖盘点）</badge>
+
+## 审计口径
+
+本轮先枚举了仓库完整 Git tree，并按模块梳理 UI、项目编辑器、仪器、构建/运行时和公共组件。当前仓库树共 2,072 个文件，其中 `packages/` 下有 685 个 TS / TSX / JS / JSX 源文件。
+
+审计不是把每个英文字符串机械地视为界面文字。以下内容明确排除或单独标注：用户项目内容、仪器实时数据、SCPI 命令、LVGL/API 常量、生成代码、文件格式标识、协议字段、内部日志和用户自定义名称。
+
+本阶段是全仓模块级第一轮覆盖盘点，重点 UI 目录已做源码核对；它不是对 685 个源文件逐字符的形式化静态证明。第二阶段修改时仍会对目标模块做逐文件复核，发现漏项即补进清单。
+
+## 已核实的重点遗漏与规模
+
+### P0 — LVGL 属性、动作和样式目录
+
+- LVGL 目录共 71 个 TS / TSX / JS 源文件，其中 44 个 widget 定义文件。
+- 对 23 个代表性 LVGL 属性/动作文件核对 `displayName` 后，发现 176 次缺失 key 出现；其中 Button Matrix 的 10 个大写标志（如 `HIDDEN`、`NO_REPEAT`）属于 LVGL 技术常量，应保持原样，剩余约 166 次是需要逐项确认的属性显示名候选。
+- `packages/project-editor/lvgl/actions-catalog.tsx` 有 211 处静态 helpText，其中 185 次尚无中文 key。
+- `packages/project-editor/lvgl/style-catalog.tsx` 有 117 处静态 helpText，其中 109 次尚无中文 key。
+- 以上是出现次数，不等于不同词条数量；长说明中含有的 LVGL 常量、API 名称和代码片段必须原样保留。
+- 已确认 `getObjectPropertyDisplayName()` 在 `packages/project-editor/core/object.ts` 统一翻译属性显示名。因此 LVGL widget 文件不直接 import 翻译函数并不代表机制缺失；真正问题是对应词条缺失或 helpText 没有接入翻译。
+
+### P0 — BB3 模块字段元数据
+
+- `packages/project-editor/features/variable/bb3-module-field-unit.ts` 有 57 次英文选项标签，当前语言包缺少这些标签的中文 key。
+- 包含单位、测量类型和电源跟踪角色；翻译时必须保留单位符号、OVP/OCP/OPP/OTP 缩写及括号内 SCPI 命令。
+
+### P0 — Notebook
+
+以下 4 个界面文件尚未接入统一翻译接口，仓库该目录共 6 个源码文件：
+
+- `packages/notebook/deleted-notebooks-dialog.tsx`
+- `packages/notebook/export.tsx`
+- `packages/notebook/import.tsx`
+- `packages/notebook/section.tsx`
+
+遗漏包括恢复/永久删除、导入导出进度、Notebook 名称、添加/移除和文件操作等。
+
+### P0 — 主菜单与系统确认对话框
+
+- `packages/main/menu.ts` 没有接入统一翻译，静态扫描发现 66 个 label/title/message 字段；其中包含动态最近文件路径、系统菜单项和主题切换分支，第二阶段会区分处理，不把文件路径或快捷键标识翻译。
+- `packages/eez-studio-shared/util-renderer.ts` 的保存确认对话框仍有 Save、Don't Save、Cancel 和保存更改提示。
+- `packages/project-editor/core/util.tsx` 的原生确认/信息框仍有 Yes、No、OK 等文案。
+- `packages/main/window.ts` 的打印 PDF 错误对话框标题仍是英文。
+- `packages/eez-studio-ui/properties-electron.tsx` 的 Select file 工具提示仍是英文。
+
+### P1 — 项目编辑器其他遗漏
+
+- `packages/project-editor/store/scrapbook.tsx`：素材管理窗口、创建/打开/删除文件、剪贴板操作、撤销/重做、停靠/关闭等。
+- `packages/project-editor/store/paste-with-dependencies.tsx`：跨项目粘贴冲突对话框、名称输入和项目不支持 Flow 的提示。
+- `packages/project-editor/store/examples-catalog.ts`：示例目录加载、下载和进度通知。
+- `packages/project-editor/features/font/FontEditor.tsx`：添加字符对话框、字符范围选项、字体属性和添加失败/进度通知。
+- `packages/project-editor/features/style/StylesTreeNavigation.tsx`：Add Style、Delete Selected Item 工具提示。
+- `packages/project-editor/features/scpi/ScpiNavigation.tsx`：刷新 SCPI 帮助目录工具提示。
+- `packages/project-editor/features/scpi/enum.ts`：New Enumeration 对话框标题。
+- `packages/project-editor/eez-gui-lite/style.tsx`：透明背景、重置修改、创建/更新样式等菜单/对话框文案。部分对应 key 已存在，但当前文件未调用统一翻译接口。
+- `packages/project-editor/features/variable/bb3-module-field-unit.ts`：上述 BB3 字段选项。
+
+### P1 — 运行时与扩展管理
+
+- `packages/project-editor/flow/runtime/remote-runtime.ts` 和 `wasm-runtime.tsx`：构建失败、上传应用、Flow 停止和运行错误通知。
+- `packages/project-editor/features/font/font-extract/lvgl.ts`：字体提取进度通知。
+- `packages/home/extensions-manager/extensions-manager.tsx`：扩展更新/安装/卸载/导出通知及动态路径提示；部分按钮已有翻译，但异步通知尚未全部接入。
+- `packages/home/extensions-manager/catalog.ts`：仍有一处目录版本加载失败提示未走翻译。
+- `packages/home/instruments/instrument-object-details.tsx`：安装仪器扩展的进度和未找到扩展提示。
+- `packages/project-editor/features/variable/bb3-module-field-unit.ts`：字段标签元数据。
+- `packages/basic-measurements/basic-measurements-extension.ts`：测量函数名称和 FFT 选项标签需判断并接入；被注释的旧参数示例不作为当前 UI。
+- `packages/project-editor/eez-gui-lite/widgets.tsx` 的 Static text 属性已有语言 key，并经属性显示名中央机制处理，不重复列为缺失项。
+
+## 已确认不应误报为遗漏的区域
+
+- `packages/project-editor/project/ui/ProjectExplorer.tsx` 的分组标题通过统一翻译函数处理。
+- 属性面板中的 `displayName` 通过 `getObjectPropertyDisplayName()` 统一处理；不能只按每个 widget 文件是否 import helper 判断。
+- 已检查的多项仪器历史记录、连接接口、波形、列表、终端和 BB3 组件中，部分没有 helper 的文件属于纯数据/协议/运行时逻辑，不因没有 helper 就自动认定缺失。
+- 用户项目中的自定义文本、用户自定义控件/动作名称、仪器返回值和技术协议文本不属于软件 UI 汉化范围。
+
+## 第二阶段执行清单
+
+按下列顺序集中处理，避免继续零散提交：
+
+1. LVGL：属性显示名、动作 helpText、样式 helpText、控件枚举和相关说明；先建立 key 清单，再批量接入。
+2. BB3：字段单位、测量类型、跟踪角色选项，保留协议缩写与命令。
+3. Notebook、Scrapbook、跨项目粘贴冲突界面。
+4. 主菜单、原生确认框、PDF 错误框和文件选择工具提示。
+5. 字体编辑器、EEZ-GUI Lite 样式、SCPI 枚举/导航。
+6. 扩展管理、示例目录、仪器扩展安装和 Flow 运行时通知。
+7. 全项目二次回扫，清理遗漏的错误提示、进度通知、工具提示和动态字符串。
+
+## 阶段状态
+
+- **第一阶段：完成。** 已完成仓库规模基线、模块分区、主要遗漏区域盘点和第二阶段优先级清单。
+- **第二阶段：待执行。** 上述清单中的英文 UI 尚未全部修复，不能宣称汉化完成。
+- **第三阶段：未开始。** 当前基准提交没有对应的新 Windows x64 Actions 成功记录，也没有可交付的新 EXE。
