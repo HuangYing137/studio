@@ -125,7 +125,7 @@
 
 ### P0 — BB3 模块字段元数据
 
-- `packages/project-editor/features/variable/bb3-module-field-unit.ts` 有 57 次英文选项标签，当前语言包缺少这些标签的中文 key。
+- `packages/project-editor/features/variable/bb3-module-field-unit.ts` 有 57 次英文选项标签出现；其中通用词条（如 None）已有 key，其余单位、测量类型和跟踪角色标签仍缺少中文 key。
 - 包含单位、测量类型和电源跟踪角色；翻译时必须保留单位符号、OVP/OCP/OPP/OTP 缩写及括号内 SCPI 命令。
 
 ### P0 — Notebook
