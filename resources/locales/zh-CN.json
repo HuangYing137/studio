@@ -1951,5 +1951,6 @@
     "PDF files": "PDF 文件",
     "Print to PDF - EEZ Studio": "打印为 PDF - EEZ Studio",
     "Refresh with content from SCPI help folder": "从 SCPI 帮助文件夹刷新内容",
-    "New Enumeration": "新建枚举"
+    "New Enumeration": "新建枚举",
+    "File not found": "未找到文件"
 }
