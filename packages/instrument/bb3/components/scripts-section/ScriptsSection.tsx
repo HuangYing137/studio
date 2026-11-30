@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { Loader } from "eez-studio-ui/loader";
@@ -14,7 +15,7 @@ export const ScriptsSection = observer(
     ({ bb3Instrument }: { bb3Instrument: BB3Instrument }) => {
         return (
             <Section
-                title="MicroPython Scripts"
+                title={translateProjectEditorLabel("MicroPython Scripts")}
                 titleControls={
                     bb3Instrument.refreshInProgress ? null : (
                         <>
@@ -35,8 +36,7 @@ export const ScriptsSection = observer(
                                     className="alert alert-danger"
                                     role="alert"
                                 >
-                                    Failed to get info about scripts on the
-                                    instruments!
+                                    {translateProjectEditorLabel("Failed to get info about scripts on the instruments!")}
                                 </div>
                             )}
                             <ScriptsSectionList

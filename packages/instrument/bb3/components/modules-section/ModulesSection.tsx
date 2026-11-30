@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 
 import { Loader } from "eez-studio-ui/loader";
@@ -28,10 +29,10 @@ export const ModulesSection = observer(
                     <table className="table mb-0 border EezStudio_Table">
                         <thead>
                             <tr>
-                                <th>Slot #</th>
-                                <th>Model</th>
-                                <th>Revision</th>
-                                <th>Firmware</th>
+                                <th>{translateProjectEditorLabel("Slot #")}</th>
+                                <th>{translateProjectEditorLabel("Model")}</th>
+                                <th>{translateProjectEditorLabel("Revision")}</th>
+                                <th>{translateProjectEditorLabel("Firmware")}</th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -50,17 +51,13 @@ export const ModulesSection = observer(
                             onClick={bb3Instrument.uploadPinoutPages}
                             style={{ marginTop: 20 }}
                             disabled={bb3Instrument.busy}
-                        >
-                            Upload Pinout Pages
-                        </button>
+                        >{translateProjectEditorLabel("Upload Pinout Pages")}</button>
                     )}
                 </>
             );
         } else {
             body = (
-                <div className="alert alert-danger" role="alert">
-                    Failed to get modules info from the instrument!
-                </div>
+                <div className="alert alert-danger" role="alert">{translateProjectEditorLabel("Failed to get modules info from the instrument!")}</div>
             );
         }
 

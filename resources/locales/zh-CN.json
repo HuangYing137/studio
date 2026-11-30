@@ -1198,5 +1198,17 @@
     "Load firmware from the file on the local disk": "从本地磁盘文件加载固件",
     "Load firmware ...": "加载固件……",
     "Latest history event": "最近的历史事件",
-    "Failed to get info about lists on the instruments!": "获取仪器上的列表信息失败！"
+    "Failed to get info about lists on the instruments!": "获取仪器上的列表信息失败！",
+    "Dowload All": "全部下载",
+    "Upload All": "全部上传",
+    "Slot #": "插槽编号",
+    "Model": "型号",
+    "Revision": "硬件版本",
+    "Firmware": "固件",
+    "Upload Pinout Pages": "上传引脚配置页面",
+    "Failed to get modules info from the instrument!": "获取仪器模块信息失败！",
+    "MicroPython Scripts": "MicroPython 脚本",
+    "Failed to get info about scripts on the instruments!": "获取仪器上的脚本信息失败！",
+    "Install All": "全部安装",
+    "Version:": "版本："
 }
