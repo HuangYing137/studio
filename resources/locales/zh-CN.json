@@ -1423,5 +1423,6 @@
     "EEZ Debug Info": "EEZ 调试信息",
     "Instrument Definition Files": "仪器定义文件",
     "File does not exist.": "文件不存在。",
-    "The file '{0}' does not seem to exist anymore.": "文件“{0}”似乎已不存在。"
+    "The file '{0}' does not seem to exist anymore.": "文件“{0}”似乎已不存在。",
+    "Show all instruments": "显示所有仪器"
 }
