@@ -593,7 +593,7 @@ export const ListsButtons = observer(
                     channelIndex
                 ));
             } catch (err: any) {
-                notification.error(`Failed to get list: ${err.toString()}`);
+                notification.error(translateProjectEditorLabel("Failed to get list: {0}").replace("{0}", err.toString()));
                 return;
             } finally {
                 connection.release();
@@ -709,7 +709,7 @@ export const ListsButtons = observer(
                     notification.success(translateProjectEditorLabel("List sent."));
                 } catch (err: any) {
                     notification.error(
-                        `Failed to send list: ${err.toString()}`
+                        translateProjectEditorLabel("Failed to send list: {0}").replace("{0}", err.toString())
                     );
                 } finally {
                     connection.release();
