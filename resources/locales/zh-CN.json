@@ -1379,5 +1379,7 @@
     "Events": "事件",
     "Resize Widget": "调整控件大小",
     "Save as Preset": "另存为预设",
-    "User widget name": "用户控件名称"
+    "User widget name": "用户控件名称",
+    "@Error": "@错误",
+    "@Widget": "@控件"
 }
