@@ -4,6 +4,7 @@ import { dialog, getCurrentWindow } from "@electron/remote";
 import { Icon } from "eez-studio-ui/icon";
 import { FieldComponent } from "eez-studio-ui/generic-dialog";
 import { ProjectContext } from "project-editor/project/context";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -165,7 +166,7 @@ export class MultipleAbsoluteFileInput extends FieldComponent {
         }
 
         if (value.length > 1) {
-            return `${value.length} images selected`;
+            return translateProjectEditorLabel("{0} images selected").replace("{0}", value.length.toString());
         }
 
         return value;

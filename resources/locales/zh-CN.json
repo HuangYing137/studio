@@ -1274,5 +1274,6 @@
     "Add shortcut group to instrument": "向仪器添加快捷操作分组",
     "Remove shortcut group from instrument": "从仪器中移除快捷操作分组",
     "Copy to script": "复制到脚本",
-    "Exporting to CSV ...": "正在导出 CSV…"
+    "Exporting to CSV ...": "正在导出 CSV…",
+    "{0} images selected": "已选择 {0} 张图片"
 }
