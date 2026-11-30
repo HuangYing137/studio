@@ -2039,5 +2039,10 @@
     "Rotation": "旋转",
     "Invert Y": "反转 Y 轴",
     "Needle length": "指针长度",
-    "Buttons": "按钮"
+    "Buttons": "按钮",
+    "Header text": "表头文本",
+    "Row count": "行数",
+    "Columns": "列数",
+    "Position": "位置",
+    "Active tab": "当前选项卡"
 }
