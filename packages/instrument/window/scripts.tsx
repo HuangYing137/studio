@@ -598,14 +598,14 @@ export function toolbarButtonsRender(appStore: InstrumentAppStore) {
             <ButtonAction
                 text={
                     scriptsModel.terminalVisible
-                        ? "Hide Terminal"
-                        : "Show Terminal"
+                        ? translateProjectEditorLabel("Hide Terminal")
+                        : translateProjectEditorLabel("Show Terminal")
                 }
                 className="btn-secondary"
                 title={
                     scriptsModel.terminalVisible
-                        ? "Hide terminal"
-                        : "Show terminal"
+                        ? translateProjectEditorLabel("Hide terminal")
+                        : translateProjectEditorLabel("Show terminal")
                 }
                 onClick={scriptsModel.toggleTerminal}
             />
