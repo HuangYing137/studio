@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observable, action, computed, makeObservable } from "mobx";
 import { observer } from "mobx-react";
 
@@ -184,7 +185,7 @@ const FileUploadDialog = observer(
                         this.instructions.sourceFilePath &&
                         !(await fileExists(this.instructions.sourceFilePath))
                     ) {
-                        return "File not found.";
+                        return translateProjectEditorLabel("File not found.");
                     }
                     return null;
                 }
@@ -200,7 +201,7 @@ const FileUploadDialog = observer(
                             this.instructions.shortFileName
                         )
                     ) {
-                        return "Invalid file name.";
+                        return translateProjectEditorLabel("Invalid file name.");
                     }
                     return null;
                 }
@@ -215,7 +216,7 @@ const FileUploadDialog = observer(
                             this.instructions.shortFileName
                         )
                     ) {
-                        return "Invalid path.";
+                        return translateProjectEditorLabel("Invalid path.");
                     }
                     return null;
                 }
@@ -308,7 +309,7 @@ const FileUploadDialog = observer(
                             disabled: false,
                             style: { marginRight: "auto" },
                             icon: "material:settings",
-                            title: "Show advanced settings"
+                            title: translateProjectEditorLabel("Show advanced settings")
                         }
                     ]}
                 >

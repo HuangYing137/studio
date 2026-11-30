@@ -1093,5 +1093,16 @@
     "Script uploaded.": "脚本已上传。",
     "Failed to upload script: {0}": "脚本上传失败：{0}",
     "For more information on how to install": "有关如何安装",
-    "R&S® VISA please visit": "R&S® VISA，请访问"
+    "R&S® VISA please visit": "R&S® VISA，请访问",
+    "File not found.": "找不到文件。",
+    "Invalid file name.": "文件名无效。",
+    "Invalid path.": "路径无效。",
+    "Show advanced settings": "显示高级设置",
+    "Link the command input with the documentation browser": "将命令输入框与文档浏览器关联",
+    "Show/hide commands catalog": "显示/隐藏命令目录",
+    "No line ending": "无行结束符",
+    "Newline": "换行",
+    "Carriage return": "回车",
+    "Both NL & CR": "换行和回车",
+    "Run command": "运行命令"
 }

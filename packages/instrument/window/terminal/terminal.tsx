@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 import { action, makeObservable, observable } from "mobx";
 
@@ -189,7 +190,7 @@ const Input = observer(
                             <IconAction
                                 icon="material:help"
                                 onClick={this.handleHelpClick}
-                                title="Show/hide commands catalog"
+                                title={translateProjectEditorLabel("Show/hide commands catalog")}
                             />
                         )}
                     </div>
@@ -225,14 +226,14 @@ const Input = observer(
                                 }}
                             >
                                 <option value="no-line-ending">
-                                    No line ending
+                                    {translateProjectEditorLabel("No line ending")}
                                 </option>
-                                <option value="newline">Newline</option>
+                                <option value="newline">{translateProjectEditorLabel("Newline")}</option>
                                 <option value="carriage-return">
-                                    Carriage return
+                                    {translateProjectEditorLabel("Carriage return")}
                                 </option>
                                 <option value="both-nl-and-cr">
-                                    Both NL &amp; CR
+                                    {translateProjectEditorLabel("Both NL & CR")}
                                 </option>
                             </select>
                         </div>
@@ -245,7 +246,7 @@ const Input = observer(
                                 this.props.appStore.instrument.connection
                                     .isConnected
                             }
-                            title="Run command"
+                            title={translateProjectEditorLabel("Run command")}
                         />
                     </div>
                 </div>
