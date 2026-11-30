@@ -9,6 +9,7 @@ import { importExtensionToFolder } from "eez-studio-shared/extensions/extensions
 import { IExtension } from "eez-studio-shared/extensions/extension";
 
 import * as notification from "eez-studio-ui/notification";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { ExtensionDefinition } from "project-editor/features/extension-definitions/extension-definitions";
 import { Scpi } from "project-editor/features/scpi/scpi";
