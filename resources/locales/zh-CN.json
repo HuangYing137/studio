@@ -1366,5 +1366,7 @@
     "MOVED": "已移动",
     "Keep Tab Open": "保持标签页打开",
     "Updating...": "正在更新…",
-    "Are you sure you want to remove this feature?": "确定要移除此功能吗？"
+    "Are you sure you want to remove this feature?": "确定要移除此功能吗？",
+    "Install missing extensions": "安装缺失的扩展",
+    "Install missing extension": "安装缺失的扩展"
 }
