@@ -61,6 +61,6 @@ export const ModulesSection = observer(
             );
         }
 
-        return <Section title="Modules" body={body} />;
+        return <Section title={translateProjectEditorLabel("Modules")} body={body} />;
     }
 );
