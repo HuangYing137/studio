@@ -2,8 +2,8 @@
 
 > 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 本轮最新代码提交：`bf6c26aa19237f2fc12fe32fbb17de1395203785`；最新语言资源提交：`9b6e42f23a44742b85296d7433e5f73c7b26dc0f`  
-> 语言资源：`resources/locales/zh-CN.json`，2,077 个 key  
+> 本轮最新代码提交：`caa6dd75a884958be69104dadb20cab972441607`；最新语言资源提交：`31b0e0a215dca0ef90926c7d6fafa7d147179694`  
+> 语言资源：`resources/locales/zh-CN.json`，2,078 个 key  
 > 日期：2026-11-30
 
 ## 结论
@@ -316,3 +316,14 @@
 - 本轮复核：字体主模块 81 处 `t()` 调用、位图模块 17 处 helper 调用、扩展定义模块 16 处 helper 调用；目标翻译 key 均在 JSON 语言包中。
 - 当前语言包 **2,077 个 key**；JSON 解析有效，全部词条的占位符集合一致，检查结果 0 处不匹配。
 - 第二阶段主要遗漏清单已大幅收敛，但全项目剩余 UI 仍需最后回扫；当前尚未执行 TypeScript 构建和 Windows x64 打包。
+
+
+## 第二阶段追加记录：XLIFF 导入导出与最后一批通知复查（2026-11-30）
+
+- `packages/project-editor/features/texts/navigation.tsx`：XLIFF 导入导出流程的 3 处原始异常通知统一改为通用错误翻译；导入完成通知改用动态占位符显示更新条数和目标语言。
+- `packages/project-editor/flow/runtime/remote-runtime.ts`：补齐两处此前遗漏的原始连接错误通知，现有 10 处翻译调用均有对应 key。
+- `packages/project-editor/features/bitmap/bitmap.tsx`：17 处翻译调用均有对应 key；导出、创建和导入异常提示已统一。
+- `packages/project-editor/features/font/font.tsx`：81 处 `t()` 调用均有对应 key；字体添加/导出失败、成功提示已统一。
+- `packages/project-editor/features/font/font-extract/lvgl.ts`：字体提取开始、成功、失败 3 处动态提示均接入翻译，key 检查无缺失。
+- 本轮复核 JSON 语言包累计 **2,078 个 key**，占位符不匹配 0；上述目标文件翻译 key 缺失 0。
+- 第一阶段审计列出的 P0/P1 重点模块已完成对应汉化和定向复核；第二阶段最后仍需对非重点区域做剩余 UI 回扫。未运行 TypeScript 完整编译，未生成 Windows EXE。
