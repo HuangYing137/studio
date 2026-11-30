@@ -2,7 +2,7 @@
 
 > 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 本轮最新代码/语言资源提交：`1470803387ce13485aef0715d57c8349b31132c4`  
+> 本轮最新分支提交：`32b189e2596d0548d8703ee2fc5886437e92b8a4`；最新语言资源提交：`1470803387ce13485aef0715d57c8349b31132c4`  
 > 语言资源：`resources/locales/zh-CN.json`，2,063 个 key  
 > 日期：2026-11-30
 
@@ -291,6 +291,6 @@
 - 新发现并补入 39 个属性显示名 key（含本轮前后各批次），累计语言包 **2,063 个 key**。补齐项包括图像按钮各状态图像、消息框关闭按钮、Span 文本样式、动画图像数量/重复次数，以及 Arc、Calendar、Chart、Image、Line、Table、Tabview 等控件属性。
 - 技术常量、枚举 ID 和 LVGL 代码标识仍保留原文；属性显示名由 `getObjectPropertyDisplayName()` 的中央翻译机制读取。
 - 对完整语言 JSON 做了占位符审计：JSON 解析有效、空 key/value 为 0、`{0}` / `{1}` 等占位符不匹配为 0。
-- BB3 仪器侧 7 个重点 UI/对象文件复核：BB3Instrument、List、FirmwareVersionSection、LatestHistoryItemSection、ListsSection、ListsSectionGlobalActions、ListActions、ListsSectionListItem、ModulesSection、ScriptsSection、ScriptsSectionGlobalActions、SelectScriptVersion、ScriptActions、ScriptsSectionSelectView、ShortcutsSection；翻译调用均无缺失 key。补齐了 `ModulesSection` 标题“Modules”。
+- BB3 仪器侧 15 个重点 UI/对象文件复核：BB3Instrument、List、FirmwareVersionSection、LatestHistoryItemSection、ListsSection、ListsSectionGlobalActions、ListActions、ListsSectionListItem、ModulesSection、ScriptsSection、ScriptsSectionGlobalActions、SelectScriptVersion、ScriptActions、ScriptsSectionSelectView、ShortcutsSection；翻译调用均无缺失 key。补齐了 `ModulesSection` 标题“Modules”。
 - 扩展管理与运行时复核：扩展管理 37 处调用、扩展目录 9 处、仪器扩展详情 11 处、远程 Flow 运行时 8 处、WASM 运行时 1 处、示例目录 8 处，已检查翻译 key 均存在。项目扩展选择对话框原本使用 `t()`，不是未翻译文件。
 - 本轮未执行本地 TypeScript 编译或 Windows 打包；第二阶段仍需对 LVGL 动作/样式元数据以外的直接 UI 字符串、扩展/运行时剩余路径和全项目其余模块进行最终回扫。
