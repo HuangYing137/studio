@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     observable,
     action,
@@ -388,7 +389,7 @@ export const FiltersComponent = observer(
                 <div className="EezStudio_FiltersComponentContainer">
                     <PropertyList>
                         <BooleanProperty
-                            name={`Connects and disconnects (${filterStats.connectsAndDisconnects})`}
+                            name={translateProjectEditorLabel("Connects and disconnects ({0})").replace("{0}", filterStats.connectsAndDisconnects.toString())}
                             value={
                                 this.props.appStore.filters
                                     .connectsAndDisconnects
@@ -400,7 +401,7 @@ export const FiltersComponent = observer(
                             )}
                         />
                         <BooleanProperty
-                            name={`SCPI commands, queries and query results (${filterStats.scpi})`}
+                            name={translateProjectEditorLabel("SCPI commands, queries and query results ({0})").replace("{0}", filterStats.scpi.toString())}
                             value={this.props.appStore.filters.scpi}
                             onChange={action(
                                 (value: boolean) =>
@@ -408,7 +409,7 @@ export const FiltersComponent = observer(
                             )}
                         />
                         <BooleanProperty
-                            name={`Downloaded files (${filterStats.downloadedFiles})`}
+                            name={translateProjectEditorLabel("Downloaded files ({0})").replace("{0}", filterStats.downloadedFiles.toString())}
                             value={this.props.appStore.filters.downloadedFiles}
                             onChange={action(
                                 (value: boolean) =>
@@ -417,7 +418,7 @@ export const FiltersComponent = observer(
                             )}
                         />
                         <BooleanProperty
-                            name={`Uploaded files (${filterStats.uploadedFiles})`}
+                            name={translateProjectEditorLabel("Uploaded files ({0})").replace("{0}", filterStats.uploadedFiles.toString())}
                             value={this.props.appStore.filters.uploadedFiles}
                             onChange={action(
                                 (value: boolean) =>
@@ -426,7 +427,7 @@ export const FiltersComponent = observer(
                             )}
                         />
                         <BooleanProperty
-                            name={`Attached files (${filterStats.attachedFiles})`}
+                            name={translateProjectEditorLabel("Attached files ({0})").replace("{0}", filterStats.attachedFiles.toString())}
                             value={this.props.appStore.filters.attachedFiles}
                             onChange={action(
                                 (value: boolean) =>
@@ -435,7 +436,7 @@ export const FiltersComponent = observer(
                             )}
                         />
                         <BooleanProperty
-                            name={`Charts (${filterStats.charts})`}
+                            name={translateProjectEditorLabel("Charts ({0})").replace("{0}", filterStats.charts.toString())}
                             value={this.props.appStore.filters.charts}
                             onChange={action(
                                 (value: boolean) =>
@@ -446,7 +447,7 @@ export const FiltersComponent = observer(
                         {(this.props.appStore.instrument.id == "0" ||
                             this.props.appStore.instrument.listsProperty) && (
                             <BooleanProperty
-                                name={`Lists (${filterStats.lists})`}
+                                name={translateProjectEditorLabel("Lists ({0})").replace("{0}", filterStats.lists.toString())}
                                 value={this.props.appStore.filters.lists}
                                 onChange={action(
                                     (value: boolean) =>
@@ -456,7 +457,7 @@ export const FiltersComponent = observer(
                             />
                         )}
                         <BooleanProperty
-                            name={`Notes (${filterStats.notes})`}
+                            name={translateProjectEditorLabel("Notes ({0})").replace("{0}", filterStats.notes.toString())}
                             value={this.props.appStore.filters.notes}
                             onChange={action(
                                 (value: boolean) =>
@@ -464,7 +465,7 @@ export const FiltersComponent = observer(
                             )}
                         />
                         <BooleanProperty
-                            name={`Launched scripts (${filterStats.launchedScripts})`}
+                            name={translateProjectEditorLabel("Launched scripts ({0})").replace("{0}", filterStats.launchedScripts.toString())}
                             value={this.props.appStore.filters.launchedScripts}
                             onChange={action(
                                 (value: boolean) =>
@@ -474,7 +475,7 @@ export const FiltersComponent = observer(
                         />
 
                         <BooleanProperty
-                            name={`Tabulators (${filterStats.tabulators})`}
+                            name={translateProjectEditorLabel("Tabulators ({0})").replace("{0}", filterStats.tabulators.toString())}
                             value={this.props.appStore.filters.tabulators}
                             onChange={action(
                                 (value: boolean) =>
@@ -484,7 +485,7 @@ export const FiltersComponent = observer(
                         />
 
                         <BooleanProperty
-                            name={`Audio and video (${filterStats.media})`}
+                            name={translateProjectEditorLabel("Audio and video ({0})").replace("{0}", filterStats.media.toString())}
                             value={this.props.appStore.filters.media}
                             onChange={action(
                                 (value: boolean) =>
@@ -493,7 +494,7 @@ export const FiltersComponent = observer(
                         />
 
                         <ButtonProperty
-                            name="Select All"
+                            name={translateProjectEditorLabel("Select All")}
                             className="btn-secondary"
                             onChange={() =>
                                 this.props.appStore.filters.setAll(true)
@@ -502,7 +503,7 @@ export const FiltersComponent = observer(
                         ></ButtonProperty>
 
                         <ButtonProperty
-                            name="Deselect All"
+                            name={translateProjectEditorLabel("Deselect All")}
                             className="btn-secondary"
                             onChange={() =>
                                 this.props.appStore.filters.setAll(false)
