@@ -2021,5 +2021,6 @@
     "Logarithmic": "对数",
     "Linear": "线性",
     "Harmonics": "谐波",
-    "Decibel": "分贝"
+    "Decibel": "分贝",
+    "No. of harmonics": "谐波数量"
 }
