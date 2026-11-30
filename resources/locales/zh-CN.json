@@ -2075,5 +2075,6 @@
     "Adding {0} failed: {1}!": "添加字体“{0}”失败：{1}！",
     "Adding {0} failed!": "添加字体“{0}”失败！",
     "Font \"{0}\" extracted successfully.": "字体“{0}”提取成功。",
-    "Font \"{0}\" extraction failed: {1}": "提取字体“{0}”失败：{1}"
+    "Font \"{0}\" extraction failed: {1}": "提取字体“{0}”失败：{1}",
+    "Updated {0} translation(s) in language {1}": "已在语言 {1} 中更新 {0} 条翻译"
 }
