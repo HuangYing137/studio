@@ -2004,7 +2004,7 @@ function getNamedExpressionNameConflict(
 }
 
 const NAMED_EXPRESSION_PARAMETERS_FORM_TEXT =
-    'Comma separated parameter names, e.g. "a, b". Leave empty if there are no parameters. A named expression with parameters is used like a function call with the same number of arguments, e.g. add(1, 2), and one without parameters is used by its name only, e.g. IMPORTANT_NUMBER.';
+    t('Comma separated parameter names, e.g. "a, b". Leave empty if there are no parameters. A named expression with parameters is used like a function call with the same number of arguments, e.g. add(1, 2), and one without parameters is used by its name only, e.g. IMPORTANT_NUMBER.');
 
 export class NamedExpression extends EezObject implements INamedExpression {
     name: string;
@@ -2310,7 +2310,7 @@ registerClass("ProjectVariables", ProjectVariables);
 const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-variables",
     version: "0.1.0",
-    description: "Variables, Structures and Enums",
+    description: t("Variables, Structures and Enums"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
     displayName: t("Variables"),

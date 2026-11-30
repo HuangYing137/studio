@@ -1319,5 +1319,11 @@
     "Bitmap: {0}": "位图：{0}",
     "Bitmap image file '{0}' not found": "找不到位图图像文件“{0}”",
     "New Bitmap": "新建位图",
-    "Image files": "图像文件"
+    "Image files": "图像文件",
+    "Select {0}": "选择{0}",
+    "This identifier will be used in the generated source code in the \"Objects\" struct. It is different from the \"Name\" above because in the source code we are following \"lowercase with underscore\" naming convention.": "此标识符将用于生成的源代码中的“Objects”结构体。它与上方的“名称”不同，因为源代码采用“小写字母加下划线”的命名约定。",
+    "Pages support for your project": "项目页面支持",
+    "Variables, Structures and Enums": "变量、结构体和枚举",
+    "Comma separated parameter names, e.g. \"a, b\". Leave empty if there are no parameters. A named expression with parameters is used like a function call with the same number of arguments, e.g. add(1, 2), and one without parameters is used by its name only, e.g. IMPORTANT_NUMBER.": "以逗号分隔的参数名称，例如“a, b”。没有参数时请留空。带参数的命名表达式可像函数调用一样使用，参数数量必须一致，例如 add(1, 2)；不带参数的命名表达式则直接使用其名称，例如 IMPORTANT_NUMBER。",
+    "enum name expected": "应为枚举名称"
 }

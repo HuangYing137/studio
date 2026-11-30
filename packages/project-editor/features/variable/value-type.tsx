@@ -1382,7 +1382,7 @@ export function isValueTypeOf(
 
         const enumTypeName = getEnumTypeNameFromType(type);
         if (!enumTypeName) {
-            return "enum name expected";
+            return t("enum name expected");
         }
 
         const enumType = project.variables.enumsMap.get(enumTypeName);
