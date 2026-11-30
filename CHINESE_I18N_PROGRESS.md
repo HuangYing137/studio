@@ -208,6 +208,16 @@
 - 语言包累计 1,603 条，JSON 解析有效；该文件 57 个翻译 key 全部存在，helper import 1 次。
 - 最新分支 head：`f74829f5d996acd9f858b7bcf9e590a3d66bb9d8`。
 
+## 第二阶段追加记录：EEZ-GUI Lite、字体提取、运行时与扩展安装
+
+- `packages/project-editor/eez-gui-lite/style.tsx`：透明背景菜单、样式重置/创建/更新、样式属性显示名接入翻译。
+- `packages/project-editor/features/font/font-extract/lvgl.ts`：字体提取进度提示使用动态占位符翻译。
+- `packages/home/extensions-manager/catalog.ts`：补齐扩展目录版本加载失败提示。
+- `packages/project-editor/flow/runtime/remote-runtime.ts`：远程 Flow 构建、上传、仪器连接、启动/停止和运行错误通知接入翻译。
+- `packages/project-editor/flow/runtime/wasm-runtime.tsx`：WebAssembly Flow 停止错误接入翻译。
+- `packages/home/instruments/instrument-object-details.tsx`：扩展安装进度、成功和未找到扩展通知接入翻译。
+- 本批语言包累计 1,612 条；JSON 解析有效。目标文件翻译 key 逐项核对，详情见本轮验证；尚未执行 TypeScript 构建或 Windows 安装验证。
+
 ## 阶段状态
 
 - **第一阶段：完成。** 已完成仓库规模基线、模块分区、主要遗漏区域盘点和第二阶段优先级清单。
