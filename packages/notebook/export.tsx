@@ -429,19 +429,19 @@ export function exportTool(controller: IActivityLogController) {
         <DropdownIconAction
             key="notebook/export"
             icon="material:library_add"
-            title=translateProjectEditorLabel("Export selected history items to notebook")
+            title={translateProjectEditorLabel("Export selected history items to notebook")}
         >
             <DropdownItem
-                text=translateProjectEditorLabel("Export as notebook file")
+                text={translateProjectEditorLabel("Export as notebook file")}
                 onClick={() => exportActivityLogItems(controller.store, items)}
             />
             <DropdownItem
-                text=translateProjectEditorLabel("Export to a new notebook")
+                text={translateProjectEditorLabel("Export to a new notebook")}
                 onClick={() => addToNewNotebook(controller.store, items)}
             />
             {notebooks.size > 0 && (
                 <DropdownItem
-                    text=translateProjectEditorLabel("Export to an existing notebook")
+                    text={translateProjectEditorLabel("Export to an existing notebook")}
                     onClick={() =>
                         addToExistingNotebook(controller.store, items)
                     }
