@@ -1037,18 +1037,18 @@ class Model {
         } else {
             rootNode = {
                 id: "_root",
-                label: "Root",
+                label: translateProjectEditorLabel("Root"),
                 children: [
                     getComponentSectionTreeChild(
                         "__actionComponents",
-                        "ACTIONS",
+                        translateProjectEditorLabel("ACTIONS"),
                         this.allComponents,
                         "action",
                         ProjectType.UNDEFINED
                     ),
                     getComponentSectionTreeChild(
                         "__widgetComponents",
-                        "WIDGETS",
+                        translateProjectEditorLabel("WIDGETS"),
                         this.allComponents,
                         "widget",
                         ProjectType.UNDEFINED
