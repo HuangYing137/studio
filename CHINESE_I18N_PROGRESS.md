@@ -2,8 +2,8 @@
 
 > 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 本轮最新代码提交：`e655465593f5978ecdba136d57143546a601aa5d`；最新语言资源提交：`540eb178ebfba9d73bf3c0ef1b9d78ce00491762`  
-> 语言资源：`resources/locales/zh-CN.json`，2,071 个 key  
+> 本轮最新代码提交：`bf6c26aa19237f2fc12fe32fbb17de1395203785`；最新语言资源提交：`9b6e42f23a44742b85296d7433e5f73c7b26dc0f`  
+> 语言资源：`resources/locales/zh-CN.json`，2,077 个 key  
 > 日期：2026-11-30
 
 ## 结论
@@ -305,3 +305,14 @@
 - `packages/project-editor/features/extension-definitions/extension-definitions.tsx`：IEXT 定义功能说明和功能名称接入翻译；IEXT/IDN 等技术缩写保持原样。
 - 复核结果：font.tsx 76 处翻译调用、bitmap.tsx 14 处、extension-definitions.tsx 16 处，相关语言 key 缺失均为 0。语言包累计 **2,071 个 key**，JSON 有效；此前占位符审计不匹配为 0。
 - 本轮复核不等于 685 个源码文件全部逐字符串扫描；仍需完成最后一轮按模块的剩余 UI 检查，不能把本轮标为 Windows 构建验收。
+
+
+## 第二阶段追加记录：字体/位图运行时错误与提取通知（2026-11-30）
+
+- `packages/project-editor/features/bitmap/bitmap.tsx`：位图导出、创建和文件导入路径中的 3 处原始异常通知统一改为“错误：{0}”翻译，文件筛选器和功能元数据也已接入翻译。
+- `packages/project-editor/features/font/font.tsx`：字体文件导出异常、每像素位数变更失败、字体添加成功/失败等 5 处动态通知改用统一翻译；字体名称和错误内容保留为占位符。
+- `packages/project-editor/features/font/font-extract/lvgl.ts`：补齐字体提取成功/失败通知，动态字体名和异常信息使用 `{0}`、`{1}` 占位符。
+- `packages/project-editor/flow/runtime/remote-runtime.ts`：补齐连接获取失败和运行启动失败的两处原始 `Error: ...` 通知，统一使用已有错误翻译 key。
+- 本轮复核：字体主模块 81 处 `t()` 调用、位图模块 17 处 helper 调用、扩展定义模块 16 处 helper 调用；目标翻译 key 均在 JSON 语言包中。
+- 当前语言包 **2,077 个 key**；JSON 解析有效，全部词条的占位符集合一致，检查结果 0 处不匹配。
+- 第二阶段主要遗漏清单已大幅收敛，但全项目剩余 UI 仍需最后回扫；当前尚未执行 TypeScript 构建和 Windows x64 打包。
