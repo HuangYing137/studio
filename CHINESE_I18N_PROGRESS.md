@@ -2,8 +2,8 @@
 
 > 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 本轮最新代码/语言资源提交：`adb061d240bf5e1e5fd7e850d89e8da488b5342b`  
-> 语言资源：`resources/locales/zh-CN.json`，2,024 个 key  
+> 本轮最新代码/语言资源提交：`1470803387ce13485aef0715d57c8349b31132c4`  
+> 语言资源：`resources/locales/zh-CN.json`，2,063 个 key  
 > 日期：2026-11-30
 
 ## 结论
@@ -228,7 +228,7 @@
 ## 阶段状态
 
 - **第一阶段：完成。** 已完成仓库规模基线、模块分区、主要遗漏区域盘点和第二阶段优先级清单。
-- **第二阶段：进行中。** 已完成主菜单、Scrapbook、Notebook、LVGL 动作帮助说明和样式属性说明、BB3 字段、字体编辑器、跨项目粘贴冲突界面、原生确认框及部分工具提示；LVGL 控件元数据与剩余模块仍需二次回扫。
+- **第二阶段：进行中。** 已完成主菜单、Scrapbook、Notebook、LVGL 动作帮助说明和样式属性说明、BB3 字段、字体编辑器、跨项目粘贴冲突界面、原生确认框及部分工具提示；LVGL 42 个控件定义文件的属性显示名已完成一轮扫描并补齐发现项；其余模块仍需二次回扫。
 - **第三阶段：未开始。** 当前基准提交没有对应的新 Windows x64 Actions 成功记录，也没有可交付的新 EXE。
 
 
@@ -282,3 +282,15 @@
 - `packages/basic-measurements/basic-measurements-extension.ts`：X/Y 轴显示名称以及 Logarithmic、Linear、Harmonics、Decibel 选项标签接入翻译；枚举 ID（`logarithmic`、`linear`、`harmonics`、`decibel`）保持不变。
 - 本批语言包累计 **2,024 个 key**（含补齐的“谐波数量”字段标签）。扩展管理文件 37 处翻译调用、示例目录 8 处翻译调用，均已检查 key 存在；Basic Measurements 的新增显示名与选项也接入统一 helper。
 - 当前阶段仍未完成：LVGL 其余 widget 定义文件尚需逐一核对；BB3 除已处理字段单位外的其他字段/枚举需复查；扩展管理和运行时还有未覆盖界面；之后还需进行全项目二次回扫。
+
+
+## 第二阶段追加记录：LVGL 控件定义全量清单复核（2026-11-30）
+
+- 根据 `packages/project-editor/lvgl/widgets/internal.ts` 的导出清单，逐个核对其中 **42 个控件定义文件**的静态 `displayName`。
+- 此轮在先前 10 个代表控件之外，继续覆盖 AnimationImage、Arc、Bar、Calendar、Canvas、Chart、Colorwheel、Image、Keyboard、Line、List、Menu、Roller、Spinbox、Spinner、Switch、Table、Tabview、Textarea、Window、Container、Imgbutton、Led、Lottie、MessageBox、MessageBoxButton、Panel、QRCode、Screen、Span、Tab、TileView、UserWidget 等控件定义。
+- 新发现并补入 39 个属性显示名 key（含本轮前后各批次），累计语言包 **2,063 个 key**。补齐项包括图像按钮各状态图像、消息框关闭按钮、Span 文本样式、动画图像数量/重复次数，以及 Arc、Calendar、Chart、Image、Line、Table、Tabview 等控件属性。
+- 技术常量、枚举 ID 和 LVGL 代码标识仍保留原文；属性显示名由 `getObjectPropertyDisplayName()` 的中央翻译机制读取。
+- 对完整语言 JSON 做了占位符审计：JSON 解析有效、空 key/value 为 0、`{0}` / `{1}` 等占位符不匹配为 0。
+- BB3 仪器侧 7 个重点 UI/对象文件复核：BB3Instrument、List、FirmwareVersionSection、LatestHistoryItemSection、ListsSection、ListsSectionGlobalActions、ListActions、ListsSectionListItem、ModulesSection、ScriptsSection、ScriptsSectionGlobalActions、SelectScriptVersion、ScriptActions、ScriptsSectionSelectView、ShortcutsSection；翻译调用均无缺失 key。补齐了 `ModulesSection` 标题“Modules”。
+- 扩展管理与运行时复核：扩展管理 37 处调用、扩展目录 9 处、仪器扩展详情 11 处、远程 Flow 运行时 8 处、WASM 运行时 1 处、示例目录 8 处，已检查翻译 key 均存在。项目扩展选择对话框原本使用 `t()`，不是未翻译文件。
+- 本轮未执行本地 TypeScript 编译或 Windows 打包；第二阶段仍需对 LVGL 动作/样式元数据以外的直接 UI 字符串、扩展/运行时剩余路径和全项目其余模块进行最终回扫。
