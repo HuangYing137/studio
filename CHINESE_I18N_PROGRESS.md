@@ -365,3 +365,13 @@
 **范围说明：** 这是对第一阶段明确列出的重点遗漏模块完成集中汉化和定向复核，不等于对仓库 685 个 TS/TSX/JS/JSX 文件逐字符扫描后能保证全软件不存在任何英文。技术标识、协议命令、枚举 ID、用户项目内容等继续保留原文。
 
 **第三阶段尚未开始：** 当前没有基于本次最新源码的 Windows x64 构建结果或新 EXE。下一步才是运行 CI、检查打包后的外置 JSON 资源，并在构建成功后安装验证。
+
+
+## 动态文本漏译修复记录（2026-12-01）
+
+根据实际安装界面截图，确认 LVGL 样式编辑器仍存在动态生成英文未接入翻译的问题。本轮已修复：
+- `packages/project-editor/lvgl/LVGLStylesDefinitionProperty.tsx`：样式分类标题、动态部件名称（如 Main part / Scrollbar part）和样式状态名称改为显示时调用统一翻译接口；内部 part/state 标识和持久化分组键保持原样。
+- `packages/project-editor/lvgl/widgets/Base.tsx`：控件标志及状态的 `humanize()` 动态显示文本接入统一翻译；Hidden、Clickable、Scrollbar mode、Scroll direction 属性标签接入统一翻译。
+- `resources/locales/zh-CN.json`：补充上述动态显示所需的分类、部件、状态、标志和属性标签词条，并修正 Adv hittest / Focus key 等实际 humanize 输出对应项。
+
+本轮语言包共 **2149 个 key**，JSON 重新解析有效。注意：这是针对截图暴露的 LVGL 动态文本修复批次，不代表 LVGL 全部界面或全软件审计已经完成；事件处理器一行等其他截图内容仍需逐项追踪实际渲染源码。
