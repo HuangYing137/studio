@@ -1104,5 +1104,14 @@
     "Newline": "换行",
     "Carriage return": "回车",
     "Both NL & CR": "换行和回车",
-    "Run command": "运行命令"
+    "Run command": "运行命令",
+    "Clear Points": "清除数据点",
+    "Clear points": "清除数据点",
+    "Clear All Points": "清除所有数据点",
+    "Clear All Voltage Points": "清除所有电压数据点",
+    "Clear All Current Points": "清除所有电流数据点",
+    "Scripts": "脚本",
+    "Shortcuts": "快捷操作",
+    "Lists": "列表",
+    "Start Page": "起始页"
 }
