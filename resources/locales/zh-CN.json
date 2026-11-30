@@ -1995,5 +1995,8 @@
     "Major tick line width": "主刻度线宽度",
     "Major tick label": "主刻度标签",
     "Major Tick label gap": "主刻度标签间距",
-    "Use static text": "使用静态文本"
+    "Use static text": "使用静态文本",
+    "Create the screen (\"Screens lifetime support\" should be enabled in Settings - Build)\"": "创建屏幕（需在“设置 - 构建”中启用“屏幕生命周期支持”）",
+    "Delete the screen (\"Screens lifetime support\" should be enabled in Settings - Build)\"": "删除屏幕（需在“设置 - 构建”中启用“屏幕生命周期支持”）",
+    "Check if screen is created (\"Screens lifetime support\" should be enabled in Settings - Build)\"": "检查屏幕是否已创建（需在“设置 - 构建”中启用“屏幕生命周期支持”）"
 }
