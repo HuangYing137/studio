@@ -2,7 +2,7 @@
 
 > 审计状态：第一阶段完成；第二阶段进行中  
 > 审计分支：`chinese-i18n-integration`  
-> 本轮最新代码提交：`caa6dd75a884958be69104dadb20cab972441607`；最新语言资源提交：`31b0e0a215dca0ef90926c7d6fafa7d147179694`  
+> 本轮最新代码提交：`eec022c0267097a620992575d8491be30631ecd0`；最新语言资源提交：`31b0e0a215dca0ef90926c7d6fafa7d147179694`  
 > 语言资源：`resources/locales/zh-CN.json`，2,078 个 key  
 > 日期：2026-11-30
 
@@ -327,3 +327,14 @@
 - `packages/project-editor/features/font/font-extract/lvgl.ts`：字体提取开始、成功、失败 3 处动态提示均接入翻译，key 检查无缺失。
 - 本轮复核 JSON 语言包累计 **2,078 个 key**，占位符不匹配 0；上述目标文件翻译 key 缺失 0。
 - 第一阶段审计列出的 P0/P1 重点模块已完成对应汉化和定向复核；第二阶段最后仍需对非重点区域做剩余 UI 回扫。未运行 TypeScript 完整编译，未生成 Windows EXE。
+
+
+## 第二阶段追加记录：仪器窗口错误通知定向回扫（2026-11-30）
+
+- `packages/instrument/window/lists/lists.tsx`：补齐列表读取失败、列表发送失败两处动态错误通知。
+- `packages/instrument/window/terminal/terminal.tsx`：终端命令执行异常统一使用“错误：{0}”翻译。
+- `packages/instrument/window/history/items/file.tsx`：文件导出/转换异常统一使用通用错误翻译。
+- `packages/instrument/window/connection-dialog.tsx`：连接对话框异常统一使用通用错误翻译。
+- 上述四个文件分别有 28、7、18、33 处翻译调用；helper import 各 1 次，语言 key 缺失均为 0。
+- 仪器窗口本轮还抽查了 app、dashboard、app-store、scripts、media、note、lists/envelope、lists/table、file upload 和 waveform；已发现的原始错误通知均已补齐或确认原文是异常详情/技术数据。
+- 语言包保持 **2,078 个 key**；JSON 有效，动态占位符审计不匹配为 0。
