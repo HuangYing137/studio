@@ -1,4 +1,5 @@
 import { humanize } from "eez-studio-shared/string";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { observer } from "mobx-react";
 import { computed, makeObservable, runInAction } from "mobx";
 import classNames from "classnames";
@@ -304,14 +305,14 @@ export const LVGLStylesDefinitionTree = observer(
 
             return {
                 id: "root",
-                label: "Root",
+                label: translateProjectEditorLabel("Root"),
                 children: parts
                     ? [
                           ...(totalModifications > 0 ? [{
                             id: "_totalModifications",
                             label: (
                                 <span className="EezStudio_LVGLStyle_PartLabel">
-                                    {`Changed (${totalModifications})`}
+                                    {translateProjectEditorLabel("Changed ({0})").replace("{0}", totalModifications.toString())}
                                 </span>
                             ),
                             children: [],
