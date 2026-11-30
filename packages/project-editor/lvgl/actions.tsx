@@ -1,3 +1,4 @@
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import React from "react";
 import { computed, makeObservable, observable, runInAction } from "mobx";
 
@@ -1824,11 +1825,11 @@ export class LVGLActionType extends EezObject {
 
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "New LVGL Action",
+                    title: translateProjectEditorLabel("New LVGL Action"),
                     fields: [
                         {
                             name: "action",
-                            displayName: "Action type",
+                            displayName: translateProjectEditorLabel("Action type"),
                             type: "enum",
                             enumItems: Object.keys(LVGL_ACTIONS).map(id => ({
                                 id,
@@ -1999,7 +2000,7 @@ export class LVGLChangeScreenActionType extends LVGLActionType {
         properties: [
             {
                 name: "showPreviousScreen",
-                displayName: "Previous screen",
+                displayName: translateProjectEditorLabel("Previous screen"),
                 type: PropertyType.Boolean,
                 checkboxStyleSwitch: true
             },
@@ -2020,12 +2021,12 @@ export class LVGLChangeScreenActionType extends LVGLActionType {
             },
             {
                 name: "speed",
-                displayName: "Speed (ms)",
+                displayName: translateProjectEditorLabel("Speed (ms)"),
                 type: PropertyType.Number
             },
             {
                 name: "delay",
-                displayName: "Delay (ms)",
+                displayName: translateProjectEditorLabel("Delay (ms)"),
                 type: PropertyType.Number
             }
         ],
@@ -2170,12 +2171,12 @@ export class LVGLPlayAnimationActionType extends LVGLActionType {
             },
             {
                 name: "delay",
-                displayName: "Delay (ms)",
+                displayName: translateProjectEditorLabel("Delay (ms)"),
                 type: PropertyType.Number
             },
             {
                 name: "time",
-                displayName: "Time (ms)",
+                displayName: translateProjectEditorLabel("Time (ms)"),
                 type: PropertyType.Number
             },
             {
@@ -2495,7 +2496,7 @@ export class LVGLSetPropertyActionType extends LVGLActionType {
             },
             {
                 name: "target",
-                displayName: "Target",
+                displayName: translateProjectEditorLabel("Target"),
                 type: PropertyType.Enum,
                 enumItems: (actionType: LVGLSetPropertyActionType) => {
                     const lvglIdentifiers = ProjectEditor.getProjectStore(
@@ -2830,7 +2831,7 @@ export class LVGLAddStyleActionType extends LVGLActionType {
         properties: [
             {
                 name: "target",
-                displayName: "Target",
+                displayName: translateProjectEditorLabel("Target"),
                 type: PropertyType.Enum,
                 enumItems: (actionType: LVGLAddStyleActionType) => {
                     const lvglIdentifiers = ProjectEditor.getProjectStore(
@@ -2958,7 +2959,7 @@ export class LVGLRemoveStyleActionType extends LVGLActionType {
         properties: [
             {
                 name: "target",
-                displayName: "Target",
+                displayName: translateProjectEditorLabel("Target"),
                 type: PropertyType.Enum,
                 enumItems: (actionType: LVGLRemoveStyleActionType) => {
                     const lvglIdentifiers = ProjectEditor.getProjectStore(
@@ -3084,7 +3085,7 @@ export class LVGLAddFlagActionType extends LVGLActionType {
         properties: [
             {
                 name: "target",
-                displayName: "Target",
+                displayName: translateProjectEditorLabel("Target"),
                 type: PropertyType.Enum,
                 enumItems: (actionType: LVGLAddFlagActionType) => {
                     const lvglIdentifiers = ProjectEditor.getProjectStore(
@@ -3187,7 +3188,7 @@ export class LVGLClearFlagActionType extends LVGLActionType {
         properties: [
             {
                 name: "target",
-                displayName: "Target",
+                displayName: translateProjectEditorLabel("Target"),
                 type: PropertyType.Enum,
                 enumItems: (actionType: LVGLClearFlagActionType) => {
                     const lvglIdentifiers = ProjectEditor.getProjectStore(
@@ -3290,7 +3291,7 @@ export class LVGLAddStateActionType extends LVGLActionType {
         properties: [
             {
                 name: "target",
-                displayName: "Target",
+                displayName: translateProjectEditorLabel("Target"),
                 type: PropertyType.Enum,
                 enumItems: (actionType: LVGLAddStateActionType) => {
                     const lvglIdentifiers = ProjectEditor.getProjectStore(
@@ -3391,7 +3392,7 @@ export class LVGLClearStateActionType extends LVGLActionType {
         properties: [
             {
                 name: "target",
-                displayName: "Target",
+                displayName: translateProjectEditorLabel("Target"),
                 type: PropertyType.Enum,
                 enumItems: (actionType: LVGLClearStateActionType) => {
                     const lvglIdentifiers = ProjectEditor.getProjectStore(
