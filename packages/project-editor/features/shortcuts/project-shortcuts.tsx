@@ -287,7 +287,7 @@ export class Shortcuts extends EezObject {
     shortcuts: Shortcut[];
 
     static classInfo: ClassInfo = {
-        label: () => "Shortcuts",
+        label: () => t("Shortcuts"),
         properties: [
             {
                 name: "shortcuts",
@@ -317,10 +317,10 @@ const feature: ProjectEditorFeature = {
     name: "eezstudio-project-feature-shortcuts",
     version: "0.1.0",
     description:
-        "This feature adds support for shortcut definitions into your project",
+        t("This feature adds support for shortcut definitions into your project"),
     author: "EEZ",
     authorLogo: "../eez-studio-ui/_images/eez_logo.png",
-    displayName: "Shortcuts",
+    displayName: t("Shortcuts"),
     mandatory: false,
     key: "shortcuts",
     type: PropertyType.Object,
