@@ -1240,7 +1240,10 @@ export const TimelineKeyframePropertyUI = observer(
                 }
             }
 
-            const label = `Control pt ${index + 1}`;
+            const label = translateProjectEditorLabel("Control pt {0}").replace(
+                "{0}",
+                (index + 1).toString()
+            );
 
             return (
                 <tr>
