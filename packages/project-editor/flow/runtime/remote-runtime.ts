@@ -218,7 +218,7 @@ export class RemoteRuntime extends RuntimeBase {
         if (!acquired) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: `Error: ${acquireError.toString()}`,
+                render: translateProjectEditorLabel("Error: {0}").replace("{0}", acquireError.toString()),
                 autoClose: 1000
             });
             this.projectStore.setEditorMode();
@@ -295,7 +295,7 @@ export class RemoteRuntime extends RuntimeBase {
         } catch (err: any) {
             notification.update(toastId, {
                 type: notification.ERROR,
-                render: `Error: ${err.toString()}`,
+                render: translateProjectEditorLabel("Error: {0}").replace("{0}", err.toString()),
                 autoClose: 1000
             });
 
