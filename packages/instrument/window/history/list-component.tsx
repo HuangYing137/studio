@@ -1,6 +1,7 @@
 import { Menu, MenuItem } from "@electron/remote";
 import { clipboard } from "electron";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { IObservableValue, action, makeObservable, runInAction } from "mobx";
 import { observer } from "mobx-react";
 import classNames from "classnames";
@@ -289,7 +290,7 @@ export const HistoryItems = observer(
                             if (this.props.isDeletedItemsHistory) {
                                 menu.append(
                                     new MenuItem({
-                                        label: "Restore",
+                                        label: translateProjectEditorLabel("Restore"),
                                         click: () => {
                                             this.props.appStore.deletedItemsHistory.restoreSelectedHistoryItems();
                                         }
@@ -297,7 +298,7 @@ export const HistoryItems = observer(
                                 );
                                 menu.append(
                                     new MenuItem({
-                                        label: "Purge",
+                                        label: translateProjectEditorLabel("Purge"),
                                         click: () => {
                                             this.props.appStore.deletedItemsHistory.deleteSelectedHistoryItems();
                                         }
@@ -320,7 +321,7 @@ export const HistoryItems = observer(
                                 ) {
                                     menu.append(
                                         new MenuItem({
-                                            label: "Show in History",
+                                            label: translateProjectEditorLabel("Show in History"),
                                             click: this.props.showInHistory
                                         })
                                     );
@@ -328,7 +329,7 @@ export const HistoryItems = observer(
 
                                 menu.append(
                                     new MenuItem({
-                                        label: "Delete",
+                                        label: translateProjectEditorLabel("Delete"),
                                         click: () => {
                                             this.props.deleteSelectedHistoryItems();
                                         }
