@@ -1,4 +1,5 @@
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import { action } from "mobx";
 import { observer } from "mobx-react";
 import classNames from "classnames";
@@ -25,7 +26,7 @@ export const Day = observer(
 
             let activityInfo;
             if (activityCount > 0) {
-                activityInfo = `${activityCount} log items`;
+                activityInfo = translateProjectEditorLabel("{0} log items").replace("{0}", activityCount.toString());
                 if (activityCount < 25) {
                     activityLevel = 1;
                 } else if (activityCount < 75) {
@@ -36,7 +37,7 @@ export const Day = observer(
                     activityLevel = 4;
                 }
             } else {
-                activityInfo = "No activity";
+                activityInfo = translateProjectEditorLabel("No activity");
                 activityLevel = 0;
             }
 
@@ -44,7 +45,7 @@ export const Day = observer(
                 selected: this.props.history.calendar.isSelectedDay(day)
             });
 
-            const tooltip = `${activityInfo} on ${formatDate(day)}`;
+            const tooltip = translateProjectEditorLabel("{0} on {1}").replace("{0}", activityInfo).replace("{1}", formatDate(day));
 
             return (
                 <div
