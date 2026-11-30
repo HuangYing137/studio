@@ -1,5 +1,6 @@
 import { dialog, getCurrentWindow } from "@electron/remote";
 import React from "react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     observable,
     computed,
@@ -222,7 +223,7 @@ export const FileHistoryItemComponent = observer(
                 });
             }
 
-            filters.push({ name: "All Files", extensions: ["*"] });
+            filters.push({ name: translateProjectEditorLabel("All Files"), extensions: ["*"] });
 
             let options: SaveDialogOptions = { filters };
             if (this.props.historyItem.sourceFilePath) {
@@ -246,7 +247,7 @@ export const FileHistoryItemComponent = observer(
                 }
 
                 await writeBinaryData(filePath, this.props.historyItem.data);
-                notification.success(`Saved as "${filePath}"`);
+                notification.success(translateProjectEditorLabel('Saved as "{0}"').replace("{0}", filePath));
             }
         };
 
@@ -267,7 +268,7 @@ export const FileHistoryItemComponent = observer(
             let data = await convertToCsv();
 
             if (!data) {
-                notification.error(`Failed to convert to CSV!`);
+                notification.error(translateProjectEditorLabel("Failed to convert to CSV!"));
                 runInAction(() => (this.onSaveAsCsvInProgress = false));
                 return;
             }
@@ -314,10 +315,10 @@ export const FileHistoryItemComponent = observer(
             const image = this.props.historyItem.getClipboardImage();
             if (image) {
                 clipboard.writeImage(image);
-                notification.success("Image copied to the clipboard");
+                notification.success(translateProjectEditorLabel("Image copied to the clipboard"));
             } else if (this.props.historyItem.isText) {
                 clipboard.writeText(this.props.historyItem.data.toString());
-                notification.success("Text copied to the clipboard");
+                notification.success(translateProjectEditorLabel("Text copied to the clipboard"));
             }
         };
 
@@ -334,13 +335,13 @@ export const FileHistoryItemComponent = observer(
 
         getDirectionInfo() {
             if (this.props.historyItem.direction === "upload") {
-                return "Sending file ...";
+                return translateProjectEditorLabel("Sending file ...");
             } else if (this.props.historyItem.direction === "download") {
-                return "Receiving file ...";
+                return translateProjectEditorLabel("Receiving file ...");
             } else if (this.props.historyItem.direction === "plotter") {
-                return "Waiting for data ...";
+                return translateProjectEditorLabel("Waiting for data ...");
             } else {
-                return "Attaching file ...";
+                return translateProjectEditorLabel("Attaching file ...");
             }
         }
 
@@ -376,8 +377,8 @@ export const FileHistoryItemComponent = observer(
                         {this.props.historyItem.direction === "upload" && (
                             <Toolbar>
                                 <TextAction
-                                    text="Abort"
-                                    title="Abort file transfer"
+                                    text={translateProjectEditorLabel("Abort")}
+                                    title={translateProjectEditorLabel("Abort file transfer")}
                                     onClick={this.onAbortFileTransfer}
                                 />
                             </Toolbar>
@@ -390,20 +391,20 @@ export const FileHistoryItemComponent = observer(
             ) {
                 body = (
                     <div className="text-danger">
-                        <div>Failed!</div>
+                        <div>{translateProjectEditorLabel("Failed!")}</div>
                         <div>{this.props.historyItem.error}</div>
                     </div>
                 );
             } else if (this.props.historyItem.state === "timeout") {
                 body = (
                     <div className="text-danger">
-                        <div>Timeout!</div>
+                        <div>{translateProjectEditorLabel("Timeout!")}</div>
                     </div>
                 );
             } else if (this.props.historyItem.state === "abort") {
                 body = (
                     <div className="text-danger">
-                        <div>Aborted!</div>
+                        <div>{translateProjectEditorLabel("Aborted!")}</div>
                     </div>
                 );
             } else if (this.props.historyItem.transferSucceeded) {
@@ -422,14 +423,14 @@ export const FileHistoryItemComponent = observer(
                                     "plotter" && (
                                     <IconAction
                                         icon="material:save"
-                                        title="Save file"
+                                        title={translateProjectEditorLabel("Save file")}
                                         onClick={this.onSave}
                                     />
                                 )}
                                 {this.props.historyItem.convertToCsv && (
                                     <IconAction
                                         icon="material:save"
-                                        title="Save as CSV file"
+                                        title={translateProjectEditorLabel("Save as CSV file")}
                                         onClick={this.onSaveAsCsv}
                                         overlayText={"CSV"}
                                         enabled={!this.onSaveAsCsvInProgress}
@@ -439,7 +440,7 @@ export const FileHistoryItemComponent = observer(
                                     this.props.historyItem.isText) && (
                                     <IconAction
                                         icon="material:content_copy"
-                                        title="Copy to clipboard"
+                                        title={translateProjectEditorLabel("Copy to clipboard")}
                                         onClick={this.onCopy}
                                     />
                                 )}
