@@ -301,7 +301,7 @@ export const FileHistoryItemComponent = observer(
 
                 try {
                     await writeBinaryData(filePath, data);
-                    notification.success(`Saved as "${filePath}"`);
+                    notification.success(translateProjectEditorLabel('Saved as "{0}"').replace("{0}", filePath));
                 } catch (err: any) {
                     console.error(err);
                     notification.error(err.toString());
