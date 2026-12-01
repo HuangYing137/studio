@@ -1,5 +1,6 @@
 import React from "react";
 import { observer } from "mobx-react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { Icon } from "eez-studio-ui/icon";
 import { IconAction } from "eez-studio-ui/action";
@@ -63,7 +64,7 @@ export const DockerSimulatorPreviewPanel = observer(
                             <div className="actions">
                                 <IconAction
                                     icon="material:refresh"
-                                    title="Refresh preview"
+                                    title={translateProjectEditorLabel("Refresh preview")}
                                     onClick={this.handleRefresh}
                                 />
                             </div>
@@ -75,10 +76,7 @@ export const DockerSimulatorPreviewPanel = observer(
                             role="alert"
                         >
                             <Icon icon="material:warning" size={18} />
-                            <span className="ms-2">
-                                Preview may be out of date. Rebuild to see
-                                latest changes.
-                            </span>
+                            <span className="ms-2">{translateProjectEditorLabel("Preview may be out of date. Rebuild to see latest changes.")}</span>
                         </div>
                     )}
                     <div className="EezStudio_DockerSimulatorPreviewPanel_Content">
@@ -88,14 +86,14 @@ export const DockerSimulatorPreviewPanel = observer(
                                     icon="material:play_circle_outline"
                                     size={64}
                                 />
-                                <p>Click "Run in Full Simulator" to start</p>
+                                <p>{translateProjectEditorLabel('Click "Run in Full Simulator" to start')}</p>
                             </div>
                         )}
 
                         {projectState.state === "building" && (
                             <div className="EezStudio_DockerSimulatorPreviewPanel_Building">
                                 <Loader />
-                                <p>Building...</p>
+                                <p>{translateProjectEditorLabel("Building...")}</p>
                                 <p className="phase">{projectState.buildPhase}</p>
                             </div>
                         )}
@@ -103,7 +101,7 @@ export const DockerSimulatorPreviewPanel = observer(
                         {projectState.state === "error" && (
                             <div className="EezStudio_DockerSimulatorPreviewPanel_Error">
                                 <Icon icon="material:error_outline" size={64} />
-                                <p>Build Failed</p>
+                                <p>{translateProjectEditorLabel("Build Failed")}</p>
                                 <p className="error-message">
                                     {projectState.errorMessage}
                                 </p>
@@ -116,7 +114,7 @@ export const DockerSimulatorPreviewPanel = observer(
                                     ref={this.iframeRef}
                                     src={projectState.previewUrl}
                                     className="EezStudio_DockerSimulatorPreviewPanel_Iframe"
-                                    title="LVGL Full Simulator"
+                                    title={translateProjectEditorLabel("LVGL Full Simulator")}
                                     sandbox="allow-scripts allow-same-origin"
                                 />
                             )}

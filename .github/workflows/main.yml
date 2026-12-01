@@ -58,7 +58,7 @@ jobs:
                   ## If the commit is tagged with a version (e.g. "v1.0.0"),
                   ## release the app after building
                   #release: ${{ startsWith(github.ref, 'refs/tags/v') }}
-                  release: 1
+                  release: ${{ github.repository == 'eez-open/studio' && startsWith(github.ref, 'refs/tags/v') }}
               #env:
               ## macOS notarization API key
               #API_KEY_ID: ${{ secrets.api_key_id }}
@@ -96,6 +96,11 @@ jobs:
               run: npm run build
 
             - name: Build/release Electron app
-              run: npx electron-builder --linux deb AppImage --publish always
+              run: |
+                  if [ "${{ github.repository }}" = "eez-open/studio" ] && [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+                      npx electron-builder --linux deb AppImage --publish always
+                  else
+                      npx electron-builder --linux deb AppImage --publish never
+                  fi
               env:
                   GH_TOKEN: ${{ secrets.github_token }}

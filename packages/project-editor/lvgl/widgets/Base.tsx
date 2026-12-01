@@ -220,7 +220,7 @@ export const GeometryProperties = observer(
                         updateObject={this.props.updateObject}
                     />
 
-                    <div title="Width">W</div>
+                    <div title={translateProjectEditorLabel("Width")}>W</div>
                     <Property
                         propertyInfo={
                             findPropertyByNameInClassInfo(
@@ -244,7 +244,7 @@ export const GeometryProperties = observer(
                         updateObject={this.props.updateObject}
                     />
 
-                    <div title="Height">H</div>
+                    <div title={translateProjectEditorLabel("Height")}>H</div>
                     <Property
                         propertyInfo={
                             findPropertyByNameInClassInfo(

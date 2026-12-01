@@ -171,20 +171,17 @@ export const GroupImplementationInfoPropertyUI = observer(
                     <div className="EezStudio_PropertyGrid_TipBox_Description">
                         <div className="EezStudio_PropertyGrid_TipBox_Header">
                             <Icon icon="material:lightbulb_outline" />
-                            <span>TIP</span>
+                            <span>{translateProjectEditorLabel("TIP")}</span>
                         </div>
                         <div className="EezStudio_PropertyGrid_TipBox_DescriptionText">
-                            From your code you neeed to set a destination group
-                            for a particular input device using
-                            <i> lv_indev_set_group</i>. Below is an example code
-                            that does that.
+                            {translateProjectEditorLabel("From your code you need to set a destination group for a particular input device using lv_indev_set_group. Below is an example code that does that.")}
                         </div>
                         <div className="EezStudio_PropertyGrid_TipBox_Toolbar">
                             <div />
                             <IconAction
                                 icon="material:content_copy"
                                 iconSize={20}
-                                title="Copy to Clipboard"
+                                title={translateProjectEditorLabel("Copy to Clipboard")}
                                 onClick={() => {
                                     clipboard.writeText(code);
                                 }}

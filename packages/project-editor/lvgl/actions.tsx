@@ -31,6 +31,7 @@ import { COMPONENT_TYPE_LVGL_ACTION_API } from "project-editor/flow/components/c
 import type { IFlowContext } from "project-editor/flow/flow-interfaces";
 import { specificGroup } from "project-editor/ui-components/PropertyGrid/groups";
 import { humanize } from "eez-studio-shared/string";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 import {
     createObject,
     getAncestorOfType,
@@ -147,12 +148,13 @@ const actionNameToActionId = new Map<string, number>();
 const actionIdToActionName = new Map<number, string>();
 
 function getActionDisplayName(actionDefinition: IActionDefinition) {
-    return (actionDefinition.displayName || humanize(actionDefinition.name))
+    const displayName = (actionDefinition.displayName || humanize(actionDefinition.name))
         .split(" ")
         .map(word =>
             word == "to" ? word : word[0].toUpperCase() + word.substring(1)
         )
         .join(" ");
+    return translateProjectEditorLabel(displayName);
 }
 
 function getStyleProperties(actionType: LVGLActionType): EnumItem[] {
@@ -174,7 +176,7 @@ function getStyleProperties(actionType: LVGLActionType): EnumItem[] {
 
             styleProperties.push({
                 id: styleProperty.name,
-                label: `${propertiesGroup.groupName} / ${propertyName}`
+                label: `${translateProjectEditorLabel(propertiesGroup.groupName)} / ${propertyName}`
             });
         }
     }
@@ -234,7 +236,7 @@ export function registerAction(actionDefinition: IActionDefinition) {
                 makeAssignableExpressionProperty(
                     {
                         name: actionProperty.name,
-                        displayName: `Store ${actionProperty.name} into`,
+                        displayName: translateProjectEditorLabel("Store {0} into").replace("{0}", translateProjectEditorLabel(humanize(actionProperty.name))),
                         type: PropertyType.MultilineText
                     },
                     expressionType
@@ -424,7 +426,7 @@ export function registerAction(actionDefinition: IActionDefinition) {
                     return actionDisplayName;
                 }
 
-                const propertyNames = actionDefinition.properties.map(actionProperty => humanize(actionProperty.name));
+                const propertyNames = actionDefinition.properties.map(actionProperty => translateProjectEditorLabel(humanize(actionProperty.name)));
                 const propertyValues = actionDefinition.properties.map(actionProperty => {
                     let value = (action as any)[actionProperty.name];
 
@@ -1015,9 +1017,9 @@ export class LVGLActionType extends EezObject {
                 displayName: (object: LVGLActionType) => {
                     const actions = getParent(object) as LVGLActionType[];
                     if (actions.length < 2) {
-                        return "Action";
+                        return translateProjectEditorLabel("Action");
                     }
-                    return `Action #${actions.indexOf(object) + 1}`;
+                    return translateProjectEditorLabel("Action #{0}").replace("{0}", String(actions.indexOf(object) + 1));
                 },
                 type: PropertyType.Enum,
                 enumItems: [...actionClasses.keys()].map(id => ({
@@ -1728,7 +1730,7 @@ registerClass("LVGLActionComponent", LVGLActionComponent);
 
 export function generateLVGLActionsMarkdown() {
     let result =
-        "List of actions to be executed. The following actions are available:\n\n";
+        translateProjectEditorLabel("List of actions to be executed. The following actions are available:") + "\n\n";
 
     for (const actionDefinition of actionDefinitions) {
         result += `- **${getActionDisplayName(actionDefinition)}**: ${
@@ -1738,8 +1740,8 @@ export function generateLVGLActionsMarkdown() {
         for (const actionProperty of actionDefinition.properties) {
             result += `  - *${
                 actionProperty.isAssignable
-                    ? `Store ${actionProperty.name} into`
-                    : humanize(actionProperty.name)
+                    ? translateProjectEditorLabel("Store {0} into").replace("{0}", translateProjectEditorLabel(humanize(actionProperty.name)))
+                    : translateProjectEditorLabel(humanize(actionProperty.name))
             }*: ${actionProperty.helpText}\n`;
         }
 
@@ -1832,7 +1834,7 @@ export class LVGLActionType extends EezObject {
                             type: "enum",
                             enumItems: Object.keys(LVGL_ACTIONS).map(id => ({
                                 id,
-                                label: humanize(id)
+                                label: translateProjectEditorLabel(humanize(id))
                             }))
                         }
                     ]
@@ -2600,15 +2602,16 @@ export class LVGLSetPropertyActionType extends LVGLActionType {
         },
         listLabel: (action: LVGLSetPropertyActionType, collapsed: boolean) => {
             if (!collapsed) {
-                return "Set property";
+                return translateProjectEditorLabel("Set property");
             }
             let singleItem =
                 (getParent(action) as LVGLActionType[]).length == 1;
+            const propertyPrefix = singleItem ? "" : `${translateProjectEditorLabel("Set property")}: `;
             return (
                 <>
-                    {`${singleItem ? "" : "Set property: "}${action.target}.${
+                    {`${propertyPrefix}${action.target}.${
                         action.propertyInfo.code != PropertyCode.NONE
-                            ? humanize(action.property)
+                            ? translateProjectEditorLabel(humanize(action.property))
                             : "<not set>"
                     }`}
                     <LeftArrow />
@@ -3656,7 +3659,7 @@ export class LVGLActionComponent extends ActionComponent {
             projectType === ProjectType.LVGL,
         label: (component: LVGLActionComponent) => {
             if (component.actions.length == 1) {
-                return `LVGL ${humanize(component.actions[0].action)}`;
+                return `LVGL ${translateProjectEditorLabel(humanize(component.actions[0].action))}`;
             }
             return "LVGL";
         },

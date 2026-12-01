@@ -185,7 +185,7 @@ export const LVGLStylesDefinitionProperty = observer(
                                             size={18}
                                             className="triangle"
                                         />
-                                        {propertiesGroup.groupName}
+                                        {translateProjectEditorLabel(propertiesGroup.groupName)}
                                         {numModifications > 0
                                             ? ` (${numModifications})`
                                             : ""}

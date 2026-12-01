@@ -1,5 +1,6 @@
 import React from "react";
 import { observer } from "mobx-react";
+import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { IconAction } from "eez-studio-ui/action";
 import { ProjectContext } from "project-editor/project/context";
@@ -54,7 +55,7 @@ export const PreviewLogsPanel = observer(
                         <div className="actions">
                             <IconAction
                                 icon="material:clear_all"
-                                title="Clear logs"
+                                title={translateProjectEditorLabel("Clear logs")}
                                 onClick={this.handleClear}
                             />
                         </div>
