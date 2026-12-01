@@ -3036,14 +3036,19 @@ export class EventHandler extends EezObject {
             }
         ],
 
-        listLabel: (eventHandler: EventHandler, collapsed) =>
-            !collapsed
-                ? ""
-                : `${eventHandler.eventName} ${eventHandler.handlerType}${
-                      eventHandler.handlerType == "action"
-                          ? `: ${eventHandler.action}`
-                          : ""
-                  }`,
+        listLabel: (eventHandler: EventHandler, collapsed) => {
+            if (!collapsed) {
+                return "";
+            }
+            const handlerTypeLabel = translateProjectEditorLabel(
+                eventHandler.handlerType == "action" ? "Action" : "Flow"
+            );
+            return `${eventHandler.eventName} ${handlerTypeLabel}${
+                eventHandler.handlerType == "action"
+                    ? `: ${eventHandler.action}`
+                    : ""
+            }`;
+        },
 
         updateObjectValueHook: (
             eventHandler: EventHandler,
