@@ -391,3 +391,5 @@
 - 定位并修复此前截图所指的事件处理器列表行：`flow/component.tsx` 现在将 `flow` / `action` 类型标签映射为“流程”/“动作”，LVGL 事件名和用户配置的动作标识仍保持原样。
 
 - Windows x64 与 Build/release 的首次编译日志定位到本轮样式错误提示新增代码的 TS2345：`PropertyInfo.displayName` 可能是回调函数，不能直接作为字符串。已改用项目现有的 `getObjectPropertyDisplayName(this, propertyInfo)`，由它统一处理静态/动态名称并完成翻译；正在重新构建验证。
+
+- 同一事件处理器属性面板的动态字段名也已核对：补入 `Handler type`（处理方式）和 `User data`（用户数据），事件 ID 和用户动作名仍不翻译。
