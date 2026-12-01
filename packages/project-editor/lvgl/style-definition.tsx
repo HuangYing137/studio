@@ -3,6 +3,7 @@ import { makeObservable, observable, toJS } from "mobx";
 import {
     ClassInfo,
     EezObject,
+    getObjectPropertyDisplayName,
     IMessage,
     MessageType,
     PropertyType,
@@ -10,7 +11,6 @@ import {
     setKey
 } from "project-editor/core/object";
 
-import { humanize } from "eez-studio-shared/string";
 import { translateProjectEditorLabel } from "eez-studio-shared/i10n";
 
 import { ProjectEditor } from "project-editor/project-editor-interface";
@@ -391,7 +391,7 @@ export class LVGLStylesDefinition extends EezObject {
                                             translateProjectEditorLabel("Bitmap not found for style property {0} - {1} - {2}")
                                                 .replace("{0}", part)
                                                 .replace("{1}", state)
-                                                .replace("{2}", translateProjectEditorLabel(propertyInfo.displayName || humanize(propertyInfo.name))),
+                                                .replace("{2}", getObjectPropertyDisplayName(this, propertyInfo)),
                                             valueObject
                                         )
                                     );
@@ -429,7 +429,7 @@ export class LVGLStylesDefinition extends EezObject {
                                             translateProjectEditorLabel("Font not found for style property {0} - {1} - {2}")
                                                 .replace("{0}", part)
                                                 .replace("{1}", state)
-                                                .replace("{2}", translateProjectEditorLabel(propertyInfo.displayName || humanize(propertyInfo.name))),
+                                                .replace("{2}", getObjectPropertyDisplayName(this, propertyInfo)),
                                             valueObject
                                         )
                                     );
