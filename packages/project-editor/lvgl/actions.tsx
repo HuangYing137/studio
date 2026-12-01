@@ -1808,9 +1808,12 @@ export class LVGLActionType extends EezObject {
                 displayName: (object: LVGLActionType) => {
                     const actions = getParent(object) as LVGLActionType[];
                     if (actions.length < 2) {
-                        return "Action";
+                        return translateProjectEditorLabel("Action");
                     }
-                    return `Action #${actions.indexOf(object) + 1}`;
+                    return translateProjectEditorLabel("Action #{0}").replace(
+                        "{0}",
+                        String(actions.indexOf(object) + 1)
+                    );
                 },
                 type: PropertyType.Enum,
                 enumItems: Object.keys(LVGL_ACTIONS).map(id => ({

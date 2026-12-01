@@ -385,3 +385,5 @@
 - 本批语言包累计 **2264 个 key**；JSON 解析有效，动态占位符按集合核验（允许翻译语序调整）。
 - `.github/workflows/main.yml`：修正 Fork 推送时无条件尝试向上游 `eez-open/studio` 发布 Release 的配置。日志已确认失败点是 GitHub API 403（Fork token 无权创建上游 Release），不是编译失败；现在仅在上游仓库的 `v*` 标签构建时发布，Fork/普通分支仍执行构建但跳过发布。
 - 本次提交将触发专用 Windows x64 工作流；本地没有 Windows 构建环境，故不声称本地安装包/EXE 已验证，改由该提交对应的 GitHub Actions 和 artifact 检查验收。
+
+- 追加复核动作列表实际渲染路径，补齐 `Action` / `Action #n` 行标题的运行时翻译，避免仅翻译动作类别而漏掉事件动作列表本身的行标签。
