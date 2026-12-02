@@ -128,7 +128,7 @@ export const HistoryTools = observer(
             if (filePaths) {
                 filePaths.forEach(async filePath => {
                     const progressToastId = notification.info(
-                        "Loading file ...",
+                        translateProjectEditorLabel("Loading file ..."),
                         {
                             autoClose: false,
                             closeButton: false,
@@ -148,7 +148,7 @@ export const HistoryTools = observer(
 
                     if (filePath.toLowerCase().endsWith(".csv")) {
                         notification.update(progressToastId, {
-                            render: "Importing CSV ..."
+                            render: translateProjectEditorLabel("Importing CSV ...")
                         });
 
                         await new Promise(resolve => setTimeout(resolve, 300));
@@ -251,7 +251,7 @@ export const HistoryTools = observer(
                     }
 
                     notification.update(progressToastId, {
-                        render: "Importing to database ..."
+                        render: translateProjectEditorLabel("Importing to database ...")
                     });
                     await new Promise(resolve => setTimeout(resolve, 300));
 
@@ -269,7 +269,7 @@ export const HistoryTools = observer(
                     );
 
                     notification.update(progressToastId, {
-                        render: "Import done.",
+                        render: translateProjectEditorLabel("Import done."),
                         type: notification.SUCCESS,
                         closeButton: true,
                         closeOnClick: true,
@@ -286,7 +286,7 @@ export const HistoryTools = observer(
                     historyItemType: "chart",
                     message: translateProjectEditorLabel("Select two or more waveform data items"),
                     okButtonText: "Add Chart",
-                    okButtonTitle: "Add chart",
+                    okButtonTitle: translateProjectEditorLabel("Add chart"),
                     loading: true,
                     onOk: () => {
                         const multiWaveformDefinition = {
