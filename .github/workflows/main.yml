@@ -71,6 +71,11 @@ jobs:
                   path: dist/*.exe
                   if-no-files-found: error
                   retention-days: 14
+            # - name: Archive production artifacts
+            #   uses: actions/upload-artifact@v2
+            #   with:
+            #       name: "dist_$RUNNER_OS"
+            #       path: dist
 
     # Raspberry Pi (64-bit Raspberry Pi OS) and other Linux ARM64 systems: .deb and .AppImage
     release-linux-arm64:
