@@ -2309,5 +2309,10 @@
     "Failed to create a new project{0}!": "创建新项目失败{0}！",
     " at: \"{0}\"": "（发生于“{0}”）",
     "Overwrite?": "覆盖？",
-    "Failed to read description": "读取描述失败"
+    "Failed to read description": "读取描述失败",
+    "Loading file ...": "正在加载文件…",
+    "Importing CSV ...": "正在导入 CSV…",
+    "Importing to database ...": "正在导入数据库…",
+    "Import done.": "导入完成。",
+    "Add chart": "添加图表"
 }
