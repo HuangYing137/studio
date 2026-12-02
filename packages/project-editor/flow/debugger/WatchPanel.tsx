@@ -94,7 +94,7 @@ export const WatchPanel = observer(
 
             const result = await showGenericDialog({
                 dialogDefinition: {
-                    title: "Edit Watch Expression",
+                    title: translateProjectEditorLabel("Edit Watch Expression"),
                     fields: [
                         {
                             name: "expression",
@@ -239,17 +239,17 @@ const WatchTable = observer(
 
             result.push({
                 name: "name",
-                title: "Name"
+                title: translateProjectEditorLabel("Name")
             });
 
             result.push({
                 name: "value",
-                title: "Value"
+                title: translateProjectEditorLabel("Value")
             });
 
             result.push({
                 name: "type",
-                title: "Type"
+                title: translateProjectEditorLabel("Type")
             });
 
             return result;
@@ -468,7 +468,7 @@ const WatchTable = observer(
 
             return observable({
                 id: "expressions",
-                name: "Expressions",
+                name: translateProjectEditorLabel("Expressions"),
                 value: undefined,
                 type: "",
                 children: () =>
@@ -594,7 +594,7 @@ const WatchTable = observer(
         get globalVariables() {
             return observable({
                 id: "global-variables",
-                name: "Global variables",
+                name: translateProjectEditorLabel("Global variables"),
                 value: undefined,
                 type: "",
                 children: () =>
@@ -620,7 +620,7 @@ const WatchTable = observer(
 
             return observable({
                 id: "local-variables",
-                name: "Local variables",
+                name: translateProjectEditorLabel("Local variables"),
                 value: undefined,
                 type: "",
                 children: () =>
@@ -739,7 +739,7 @@ const WatchTable = observer(
 
             return observable({
                 id: "component-inputs",
-                name: "Component inputs",
+                name: translateProjectEditorLabel("Component inputs"),
                 value: undefined,
                 type: "",
                 children: () =>

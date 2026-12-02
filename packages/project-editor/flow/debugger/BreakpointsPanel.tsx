@@ -97,8 +97,8 @@ export const BreakpointsPanel = observer(
                     iconSize={16}
                     title={
                         this.allBreakpointsEnabled
-                            ? "Disable all breakpoints"
-                            : "Enable all breakpoints"
+                            ? translateProjectEditorLabel("Disable all breakpoints")
+                            : translateProjectEditorLabel("Enable all breakpoints")
                     }
                     onClick={this.toggleEnableAll}
                     enabled={this.context.uiStateStore.breakpoints.size > 0}
@@ -237,7 +237,7 @@ const BreakpointItem = observer(
                         checked={checked}
                         onChange={this.onChange}
                         title={
-                            checked ? "Disable breakpoint" : "Enable breakpoint"
+                            checked ? translateProjectEditorLabel("Disable breakpoint") : translateProjectEditorLabel("Enable breakpoint")
                         }
                     />
                     <label className="form-check-label">

@@ -393,3 +393,11 @@
 - Windows x64 与 Build/release 的首次编译日志定位到本轮样式错误提示新增代码的 TS2345：`PropertyInfo.displayName` 可能是回调函数，不能直接作为字符串。已改用项目现有的 `getObjectPropertyDisplayName(this, propertyInfo)`，由它统一处理静态/动态名称并完成翻译；正在重新构建验证。
 
 - 同一事件处理器属性面板的动态字段名也已核对：补入 `Handler type`（处理方式）和 `User data`（用户数据），事件 ID 和用户动作名仍不翻译。
+
+
+## 第三阶段追加记录：调试监视面板与断点工具提示补齐（2026-12-02）
+
+- `packages/project-editor/flow/debugger/WatchPanel.tsx`：将“编辑监视表达式”对话框标题、名称/值/类型列标题，以及表达式、全局变量、局部变量、控件输入分组标题接入 `translateProjectEditorLabel`。表达式内容、变量名、变量值和运行时类型仍保持原样。
+- `packages/project-editor/flow/debugger/BreakpointsPanel.tsx`：将启用/禁用单个断点和全部断点的工具提示接入现有翻译机制，不改变断点 ID、组件标签或调试行为。
+- `resources/locales/zh-CN.json`：新增 5 个 key（“监视表达式”及 4 条断点提示），累计 **2,271 个 key**；JSON 解析有效、重复 key 为 0。
+- 本批只对上述两个调试面板做静态字符串定向扫描；尚未完成其余调试器及全仓 UI 的最终回扫。提交后由 Windows x64 Actions 验证 TypeScript 编译和安装包。

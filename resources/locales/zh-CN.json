@@ -2264,5 +2264,10 @@
     "Font not found for style property {0} - {1} - {2}": "未找到样式属性 {2}（{0} - {1}）对应的字体",
     "List of actions to be executed. The following actions are available:": "以下是可执行的动作列表：",
     "Handler type": "处理方式",
-    "User data": "用户数据"
+    "User data": "用户数据",
+    "Expressions": "监视表达式",
+    "Disable all breakpoints": "禁用所有断点",
+    "Enable all breakpoints": "启用所有断点",
+    "Disable breakpoint": "禁用断点",
+    "Enable breakpoint": "启用断点"
 }
