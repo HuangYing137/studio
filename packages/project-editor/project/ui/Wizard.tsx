@@ -628,7 +628,7 @@ export class WizardModel {
     get exampleFolders(): ITreeNode {
         const rootNode: ITreeNode = {
             id: "_root",
-            label: "Root",
+            label: translateProjectEditorLabel("Root"),
             children: [],
             selected: false,
             expanded: true
@@ -637,7 +637,7 @@ export class WizardModel {
         if (this.exampleProjectTypes.get("_newExamples")!.length > 0) {
             rootNode.children.push({
                 id: "_newExamples",
-                label: "New Examples",
+                label: translateProjectEditorLabel("New Examples"),
                 children: [],
                 selected: this.folder == "_newExamples",
                 expanded: true
@@ -646,7 +646,7 @@ export class WizardModel {
 
         rootNode.children.push({
             id: "_allExamples",
-            label: "All Examples",
+            label: translateProjectEditorLabel("All Examples"),
             children: [],
             selected: this.folder == "_allExamples",
             expanded: true
@@ -983,7 +983,7 @@ export class WizardModel {
 
             return {
                 id: "_root",
-                label: "Root",
+                label: translateProjectEditorLabel("Root"),
                 children,
                 selected: false,
                 expanded: false,
@@ -1309,7 +1309,7 @@ export class WizardModel {
                     if (!commandExists("git")) {
                         this.projectCreationError = (
                             <div>
-                                Git not installed. Install Git from{" "}
+                                {translateProjectEditorLabel("Git not installed. Install Git from")}{" "}
                                 <a
                                     href="#"
                                     onClick={event => {
@@ -1333,7 +1333,7 @@ export class WizardModel {
                         if (fs.existsSync(projectDirPath)) {
                             if (
                                 !(await confirmOverwrite(
-                                    `Folder already exists:\n${projectDirPath}`
+                                    translateProjectEditorLabel("Folder already exists:\n{0}").replace("{0}", projectDirPath)
                                 ))
                             ) {
                                 return false;
@@ -1346,7 +1346,7 @@ export class WizardModel {
                     const { simpleGit } = await import("simple-git");
 
                     runInAction(
-                        () => (this.progress = "Cloning repository ...")
+                        () => (this.progress = translateProjectEditorLabel("Cloning repository ..."))
                     );
 
                     const onGitProgress = ({
@@ -1356,7 +1356,10 @@ export class WizardModel {
                     }: SimpleGitProgressEvent) => {
                         runInAction(
                             () =>
-                                (this.progress = `git.${method} ${stage} stage ${progress}% complete`)
+                                (this.progress = translateProjectEditorLabel("Git {0} {1} stage {2}% complete")
+                                    .replace("{0}", method)
+                                    .replace("{1}", stage)
+                                    .replace("{2}", progress.toString()))
                         );
                     };
 
@@ -1445,7 +1448,7 @@ export class WizardModel {
                         this.gitInit &&
                         !this.isSelectedExampleWithGitRepository
                     ) {
-                        runInAction(() => (this.progress = "Git init ..."));
+                        runInAction(() => (this.progress = translateProjectEditorLabel("Git init ...")));
                         if (manifestJson["submodules"] != undefined) {
                             const submodules: {
                                 name: string;
@@ -1465,13 +1468,15 @@ export class WizardModel {
                                 const NUM_RETRIES = 3;
 
                                 for (let i = 0; i <= NUM_RETRIES; i++) {
-                                    const message = `Adding submodule ${
-                                        submodule.name
-                                    } ${
+                                    const retryMessage =
                                         i > 0
-                                            ? `retry ${i} of ${NUM_RETRIES}`
-                                            : ""
-                                    } ...`;
+                                            ? ` (${translateProjectEditorLabel("Retry {0} of {1}")
+                                                  .replace("{0}", i.toString())
+                                                  .replace("{1}", NUM_RETRIES.toString())})`
+                                            : "";
+                                    const message = translateProjectEditorLabel("Adding submodule {0}{1} ...")
+                                        .replace("{0}", submodule.name)
+                                        .replace("{1}", retryMessage);
 
                                     runInAction(
                                         () => (this.progress = message)
@@ -1533,7 +1538,9 @@ export class WizardModel {
                         } else {
                             runInAction(
                                 () =>
-                                    (this.progress = `Adding submodule eez-framework ...`)
+                                    (this.progress = translateProjectEditorLabel("Adding submodule {0}{1} ...")
+                                        .replace("{0}", "eez-framework")
+                                        .replace("{1}", ""))
                             );
 
                             await fs.promises.rm(
@@ -1780,9 +1787,17 @@ export class WizardModel {
                 return true;
             } catch (err) {
                 console.error(err);
-                this.projectCreationError = `Failed to create a new project${
-                    this.progress ? ' at: "' + this.progress + '"' : ""
-                }!`;
+                this.projectCreationError = translateProjectEditorLabel(
+                    "Failed to create a new project{0}!"
+                ).replace(
+                    "{0}",
+                    this.progress
+                        ? translateProjectEditorLabel(' at: "{0}"').replace(
+                              "{0}",
+                              this.progress
+                          )
+                        : ""
+                );
             } finally {
                 runInAction(() => {
                     this.progress = "";
@@ -2737,7 +2752,7 @@ export function showNewProjectWizard() {
         {
             jsPanel: {
                 id: "new-project-wizard",
-                title: "New Project",
+                title: translateProjectEditorLabel("New Project"),
                 width: 1280,
                 height: 800
             }
@@ -2815,8 +2830,8 @@ class FileBrowserInput extends React.Component<{
         const result = await dialog.showOpenDialog(getCurrentWindow(), {
             properties: ["openFile"],
             filters: [
-                { name: "EEZ Project", extensions: ["eez-project"] },
-                { name: "All Files", extensions: ["*"] }
+                { name: translateProjectEditorLabel("EEZ Project"), extensions: ["eez-project"] },
+                { name: translateProjectEditorLabel("All Files"), extensions: ["*"] }
             ]
         });
 
@@ -2856,10 +2871,10 @@ function openLink(url: string) {
 
 export async function confirmOverwrite(description: string) {
     const yesButton = {
-        label: "Yes",
+        label: translateProjectEditorLabel("Yes"),
         result: true
     };
-    const noButton = { label: "No", result: false };
+    const noButton = { label: translateProjectEditorLabel("No"), result: false };
 
     const os = require("os");
 
@@ -2875,7 +2890,7 @@ export async function confirmOverwrite(description: string) {
     let opts: Electron.MessageBoxOptions = {
         type: "warning",
         title: "EEZ Studio",
-        message: "Overwite?",
+        message: translateProjectEditorLabel("Overwrite?"),
         detail: description,
         noLink: true,
         buttons: buttons.map(b => b.label),

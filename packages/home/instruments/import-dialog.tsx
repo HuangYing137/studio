@@ -30,7 +30,7 @@ const ImportDialog = observer(
                     db.prepare("SELECT description FROM settings").get() as any
                 ).description;
             } catch (e) {
-                description = "Failed to read description";
+                description = translateProjectEditorLabel("Failed to read description");
                 className = "text-danger";
             }
 

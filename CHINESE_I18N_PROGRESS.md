@@ -411,3 +411,11 @@
 - `packages/project-editor/flow/debugger/QueuePanel.tsx`：内存使用标题改为带占位符的翻译，数值和百分比保持动态原样。
 - `resources/locales/zh-CN.json`：新增 27 个 key，累计 **2,298 个 key**；JSON 有效、重复 key 为 0、全部占位符集合一致。
 - 本批仍为重点界面定向回扫；TypeScript/JSX 完整语法与打包结果以本提交的 Windows x64 Actions 为准。
+
+
+## 第三阶段追加记录：新建项目向导提示与导入错误补齐（2026-12-02）
+
+- `packages/project-editor/project/ui/Wizard.tsx`：补齐示例目录分类、项目向导标题、文件筛选器、覆盖确认按钮/提示、Git 未安装提示、仓库克隆/初始化/子模块进度及新建项目失败提示。目录路径、子模块名称、Git 方法/阶段和错误详情均通过占位符保留，不翻译项目内容或 Git 技术标识。
+- `packages/home/instruments/import-dialog.tsx`：数据库描述读取失败时的界面提示接入翻译。
+- `resources/locales/zh-CN.json`：新增 13 个 key，累计 **2,311 个 key**；JSON 有效、重复 key 为 0、全部占位符集合一致。
+- 本批的 TypeScript/JSX 完整编译和 Windows 安装包由本提交对应的 Actions 验证；本地运行环境没有仓库工作树，未声称执行本地 npm build。

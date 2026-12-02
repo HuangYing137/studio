@@ -2296,5 +2296,18 @@
     "{0} in {1}": "位于 {1} 中的 {0}",
     "Show finished flows": "显示已结束流程",
     "Memory usage: {0}": "内存使用量：{0}",
-    "Memory usage: {0} of {1} ({2}%)": "内存使用量：{0} / {1}（{2}%）"
+    "Memory usage: {0} of {1} ({2}%)": "内存使用量：{0} / {1}（{2}%）",
+    "New Examples": "新示例",
+    "All Examples": "全部示例",
+    "Git not installed. Install Git from": "未检测到 Git。请从以下地址安装 Git：",
+    "Folder already exists:\n{0}": "文件夹已存在：\n{0}",
+    "Cloning repository ...": "正在克隆仓库…",
+    "Git init ...": "正在初始化 Git…",
+    "Git {0} {1} stage {2}% complete": "Git {0} 阶段 {1}：已完成 {2}%",
+    "Adding submodule {0}{1} ...": "正在添加子模块 {0}{1}…",
+    "Retry {0} of {1}": "重试 {0}/{1}",
+    "Failed to create a new project{0}!": "创建新项目失败{0}！",
+    " at: \"{0}\"": "（发生于“{0}”）",
+    "Overwrite?": "覆盖？",
+    "Failed to read description": "读取描述失败"
 }
