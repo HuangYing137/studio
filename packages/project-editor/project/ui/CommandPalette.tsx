@@ -567,8 +567,13 @@ function getObjectItems(projectStore: ProjectStore) {
                 id: "object:" + items.length,
                 label: objectToString(object),
                 description: owner
-                    ? `${collection.typeName} in ${objectToString(owner)}`
-                    : collection.typeName,
+                    ? translateProjectEditorLabel("{0} in {1}")
+                          .replace(
+                              "{0}",
+                              translateProjectEditorLabel(collection.typeName)
+                          )
+                          .replace("{1}", objectToString(owner))
+                    : translateProjectEditorLabel(collection.typeName),
                 icon: getObjectIcon(object),
                 run: () => showObject(projectStore, collection, object)
             });
@@ -581,10 +586,10 @@ function getObjectItems(projectStore: ProjectStore) {
 ////////////////////////////////////////////////////////////////////////////////
 
 const OUTPUT_PANELS = [
-    { tabId: LayoutModels.CHECKS_TAB_ID, title: "Checks" },
-    { tabId: LayoutModels.OUTPUT_TAB_ID, title: "Output" },
-    { tabId: LayoutModels.SEARCH_TAB_ID, title: "Search" },
-    { tabId: LayoutModels.REFERENCES_TAB_ID, title: "References" }
+    { tabId: LayoutModels.CHECKS_TAB_ID, title: translateProjectEditorLabel("Checks") },
+    { tabId: LayoutModels.OUTPUT_TAB_ID, title: translateProjectEditorLabel("Output") },
+    { tabId: LayoutModels.SEARCH_TAB_ID, title: translateProjectEditorLabel("Search") },
+    { tabId: LayoutModels.REFERENCES_TAB_ID, title: translateProjectEditorLabel("References") }
 ];
 
 // undefined if the tab is not in the current layout
@@ -679,7 +684,10 @@ function getCommandItems(projectStore: ProjectStore) {
             if (parent && canAdd(parent)) {
                 items.push({
                     id: "new:" + collection.typeName,
-                    label: `New ${collection.typeName}...`,
+                    label: translateProjectEditorLabel("New {0}...").replace(
+                        "{0}",
+                        translateProjectEditorLabel(collection.typeName)
+                    ),
                     icon: "material:add",
                     run: () => addNewObject(projectStore, collection)
                 });
@@ -692,7 +700,7 @@ function getCommandItems(projectStore: ProjectStore) {
         if (projectStore.isModified) {
             items.push({
                 id: "save",
-                label: "Save",
+                label: translateProjectEditorLabel("Save"),
                 icon: "material:save",
                 keybinding: "CmdOrCtrl+S",
                 run: () => projectStore.save()
@@ -703,7 +711,7 @@ function getCommandItems(projectStore: ProjectStore) {
             if (!projectStore.projectTypeTraits.isDashboard) {
                 items.push({
                     id: "check",
-                    label: "Check",
+                    label: translateProjectEditorLabel("Check"),
                     icon: "material:check",
                     keybinding: "CmdOrCtrl+K",
                     run: () => projectStore.check()
@@ -718,7 +726,7 @@ function getCommandItems(projectStore: ProjectStore) {
             ) {
                 items.push({
                     id: "build",
-                    label: "Build",
+                    label: translateProjectEditorLabel("Build"),
                     icon: "material:build",
                     keybinding: "CmdOrCtrl+B",
                     run: () => projectStore.build()
@@ -729,13 +737,13 @@ function getCommandItems(projectStore: ProjectStore) {
                 items.push(
                     {
                         id: "build-extensions",
-                        label: "Build Extensions",
+                        label: translateProjectEditorLabel("Build Extensions"),
                         icon: "material:build",
                         run: () => projectStore.buildExtensions()
                     },
                     {
                         id: "build-and-install-extensions",
-                        label: "Build and Install Extensions",
+                        label: translateProjectEditorLabel("Build and Install Extensions"),
                         icon: "material:build",
                         run: () => projectStore.buildAndInstallExtensions()
                     }
@@ -745,7 +753,7 @@ function getCommandItems(projectStore: ProjectStore) {
             if (project.settings.general.projectType == ProjectType.FIRMWARE) {
                 items.push({
                     id: "exported-items",
-                    label: "Exported Items...",
+                    label: translateProjectEditorLabel("Exported Items..."),
                     icon: "material:publish",
                     run: () => showExportedItemsDialog(projectStore)
                 });
@@ -757,7 +765,7 @@ function getCommandItems(projectStore: ProjectStore) {
             ) {
                 items.push({
                     id: "run-micropython-script",
-                    label: "Run MicroPython Script",
+                    label: translateProjectEditorLabel("Run MicroPython Script"),
                     icon: RUN_ICON,
                     run: () => project.micropython.runScript()
                 });
@@ -775,8 +783,8 @@ function getCommandItems(projectStore: ProjectStore) {
         if (runtime || isDockerSimulatorMode) {
             items.push({
                 id: "edit-mode",
-                label: "Edit",
-                description: "Enter edit mode",
+                label: translateProjectEditorLabel("Edit"),
+                description: translateProjectEditorLabel("Enter edit mode"),
                 icon: "material:mode_edit",
                 keybinding: "Shift+F5",
                 run: () => projectStore.onSetEditorMode()
@@ -786,8 +794,8 @@ function getCommandItems(projectStore: ProjectStore) {
         if (!(runtime && !runtime.isDebuggerActive) || isDockerSimulatorMode) {
             items.push({
                 id: "run-mode",
-                label: "Run",
-                description: "Enter run mode",
+                label: translateProjectEditorLabel("Run"),
+                description: translateProjectEditorLabel("Enter run mode"),
                 icon: RUN_ICON,
                 keybinding: "F5",
                 run: () => projectStore.onSetRuntimeMode()
@@ -797,8 +805,8 @@ function getCommandItems(projectStore: ProjectStore) {
         if (!runtime?.isDebuggerActive || isDockerSimulatorMode) {
             items.push({
                 id: "debug-mode",
-                label: "Debug",
-                description: "Enter debug mode",
+                label: translateProjectEditorLabel("Debug"),
+                description: translateProjectEditorLabel("Enter debug mode"),
                 icon: "material:bug_report",
                 keybinding: "Ctrl+F5",
                 run: () => projectStore.onSetDebuggerMode()
@@ -812,7 +820,7 @@ function getCommandItems(projectStore: ProjectStore) {
         ) {
             items.push({
                 id: "full-simulator-mode",
-                label: "Run in Full Simulator",
+                label: translateProjectEditorLabel("Run in Full Simulator"),
                 icon: "material:computer",
                 keybinding: "F7",
                 run: () => projectStore.onSetFullSimulatorMode()
@@ -826,25 +834,25 @@ function getCommandItems(projectStore: ProjectStore) {
             items.push(
                 {
                     id: "debugger-resume",
-                    label: "Debugger: Resume",
+                    label: translateProjectEditorLabel("Debugger: Resume"),
                     keybinding: "F5",
                     run: () => runtime.resume()
                 },
                 {
                     id: "debugger-step-over",
-                    label: "Debugger: Step Over",
+                    label: translateProjectEditorLabel("Debugger: Step Over"),
                     keybinding: "F10",
                     run: () => runtime.runSingleStep("step-over")
                 },
                 {
                     id: "debugger-step-into",
-                    label: "Debugger: Step Into",
+                    label: translateProjectEditorLabel("Debugger: Step Into"),
                     keybinding: "F11",
                     run: () => runtime.runSingleStep("step-into")
                 },
                 {
                     id: "debugger-step-out",
-                    label: "Debugger: Step Out",
+                    label: translateProjectEditorLabel("Debugger: Step Out"),
                     keybinding: "Shift+F11",
                     run: () => runtime.runSingleStep("step-out")
                 }
@@ -852,7 +860,7 @@ function getCommandItems(projectStore: ProjectStore) {
         } else {
             items.push({
                 id: "debugger-pause",
-                label: "Debugger: Pause",
+                label: translateProjectEditorLabel("Debugger: Pause"),
                 keybinding: "F6",
                 run: () => runtime.pause()
             });
@@ -871,8 +879,8 @@ function getCommandItems(projectStore: ProjectStore) {
         if (panel.tabId == LayoutModels.SEARCH_TAB_ID) {
             items.push({
                 id: "search",
-                label: "Search",
-                description: "Search the project",
+                label: translateProjectEditorLabel("Search"),
+                description: translateProjectEditorLabel("Search the project"),
                 icon: "material:search",
                 run: () => {
                     layoutModels.selectTab(layoutModels.root, panel.tabId);
@@ -882,7 +890,7 @@ function getCommandItems(projectStore: ProjectStore) {
         } else if (!isSelected) {
             items.push({
                 id: "show-panel:" + panel.tabId,
-                label: `Show ${panel.title}`,
+                label: translateProjectEditorLabel("Show {0}").replace("{0}", panel.title),
                 run: () =>
                     layoutModels.selectTab(layoutModels.root, panel.tabId)
             });
@@ -892,7 +900,7 @@ function getCommandItems(projectStore: ProjectStore) {
         if (isSelected && node.getParent() instanceof FlexLayout.BorderNode) {
             items.push({
                 id: "hide-panel:" + panel.tabId,
-                label: `Hide ${panel.title}`,
+                label: translateProjectEditorLabel("Hide {0}").replace("{0}", panel.title),
                 run: () => {
                     const node = getTabNode(projectStore, panel.tabId);
                     if (node && isTabSelected(node)) {
@@ -908,7 +916,7 @@ function getCommandItems(projectStore: ProjectStore) {
     if (getTabNode(projectStore, LayoutModels.REFERENCES_TAB_ID)) {
         items.push({
             id: "find-unused-objects",
-            label: "Search for Unused Items",
+            label: translateProjectEditorLabel("Search for Unused Items"),
             icon: "material:search",
             run: () => projectStore.findUnusedObjects()
         });
@@ -917,7 +925,7 @@ function getCommandItems(projectStore: ProjectStore) {
     if (!(runtime && !runtime.isDebuggerActive)) {
         items.push({
             id: "find-project-component",
-            label: "Find Project Component...",
+            label: translateProjectEditorLabel("Find Project Component..."),
             icon: "material:search",
             keybinding: "CmdOrCtrl+Shift+F",
             run: () => projectStore.findProjectComponent()
@@ -933,7 +941,10 @@ function getCommandItems(projectStore: ProjectStore) {
                     group.tabId +
                     "/" +
                     (group.variablesSubNavigationItem ?? ""),
-                label: `Show ${group.title}`,
+                label: translateProjectEditorLabel("Show {0}").replace(
+                    "{0}",
+                    translateProjectEditorLabel(group.title)
+                ),
                 icon: group.icon,
                 run: () => showProjectExplorerGroup(projectStore, group)
             });
@@ -948,7 +959,7 @@ function getCommandItems(projectStore: ProjectStore) {
                 const title = objectToString(featureItem);
                 items.push({
                     id: "open-feature:" + title,
-                    label: `Open ${title}`,
+                    label: translateProjectEditorLabel("Open {0}").replace("{0}", title),
                     icon: getObjectIcon(featureItem),
                     run: () =>
                         projectStore.editorsStore.openEditor(
@@ -962,7 +973,7 @@ function getCommandItems(projectStore: ProjectStore) {
 
     items.push({
         id: "scrapbook",
-        label: "Open Scrapbook",
+        label: translateProjectEditorLabel("Open Scrapbook"),
         run: () => showScrapbookManager()
     });
 
@@ -971,15 +982,15 @@ function getCommandItems(projectStore: ProjectStore) {
             items.push({
                 id: "toggle-components-palette",
                 label: settingsController.showComponentsPaletteInProjectEditor
-                    ? "Hide Components Palette"
-                    : "Show Components Palette",
+                    ? translateProjectEditorLabel("Hide Components Palette")
+                    : translateProjectEditorLabel("Show Components Palette"),
                 run: () => layoutModels.toggleComponentsPalette()
             });
         }
 
         items.push({
             id: "reset-layout",
-            label: "Reset Layout",
+            label: translateProjectEditorLabel("Reset Layout"),
             run: () => layoutModels.reset()
         });
     }

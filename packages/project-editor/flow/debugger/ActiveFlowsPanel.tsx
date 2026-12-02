@@ -55,7 +55,7 @@ export const ActiveFlowsPanel = observer(
                                     className="form-check-label"
                                     htmlFor="EezStudio_DebuggerPanel_ActiveFlows_ShowFinishedFlows"
                                 >
-                                    Show finished flows
+                                    t("Show finished flows")
                                 </label>
                             </div>
                         ]}

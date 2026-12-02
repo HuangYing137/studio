@@ -401,3 +401,13 @@
 - `packages/project-editor/flow/debugger/BreakpointsPanel.tsx`：将启用/禁用单个断点和全部断点的工具提示接入现有翻译机制，不改变断点 ID、组件标签或调试行为。
 - `resources/locales/zh-CN.json`：新增 5 个 key（“监视表达式”及 4 条断点提示），累计 **2,271 个 key**；JSON 解析有效、重复 key 为 0。
 - 本批只对上述两个调试面板做静态字符串定向扫描；尚未完成其余调试器及全仓 UI 的最终回扫。提交后由 Windows x64 Actions 验证 TypeScript 编译和安装包。
+
+
+## 第三阶段追加记录：命令面板与调试运行状态文本补齐（2026-12-02）
+
+- `packages/project-editor/project/ui/CommandPalette.tsx`：命令面板的保存/检查/构建、编辑/运行/调试、调试器单步操作、搜索、面板显示/隐藏、扩展和剪贴簿命令接入统一翻译。内置对象类型名和“新建/打开/显示”命令前缀使用占位符翻译；项目对象名称及用户内容不翻译。
+- `packages/project-editor/project/ui/ExportedItemsDialog.tsx`：导出项目项对话框标题接入翻译。
+- `packages/project-editor/flow/debugger/ActiveFlowsPanel.tsx`：补齐“显示已结束流程”选项。
+- `packages/project-editor/flow/debugger/QueuePanel.tsx`：内存使用标题改为带占位符的翻译，数值和百分比保持动态原样。
+- `resources/locales/zh-CN.json`：新增 27 个 key，累计 **2,298 个 key**；JSON 有效、重复 key 为 0、全部占位符集合一致。
+- 本批仍为重点界面定向回扫；TypeScript/JSX 完整语法与打包结果以本提交的 Windows x64 Actions 为准。

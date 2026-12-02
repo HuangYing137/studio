@@ -768,7 +768,7 @@ export function showExportedItemsDialog(projectStore: ProjectStore) {
         {
             jsPanel: {
                 id: "exported-items-dialog",
-                title: "Exported Items",
+                title: translateProjectEditorLabel("Exported Items"),
                 width: 960,
                 height: 800
             }

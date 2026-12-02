@@ -28,12 +28,18 @@ export const QueuePanel = observer(
                                 this.props.runtime.projectStore.project
                             )
                                 ? this.props.runtime.totalMemory != 0
-                                    ? `Memory usage: ${memAlloc}`
+                                    ? translateProjectEditorLabel("Memory usage: {0}").replace("{0}", memAlloc.toString())
                                     : ""
                                 : this.props.runtime.totalMemory != 0
-                                  ? `Memory usage: ${memAlloc} of ${memTotal} (${Math.round(
-                                        (memAlloc * 100) / memTotal
-                                    )}%)`
+                                  ? translateProjectEditorLabel("Memory usage: {0} of {1} ({2}%)")
+                                      .replace("{0}", memAlloc.toString())
+                                      .replace("{1}", memTotal.toString())
+                                      .replace(
+                                          "{2}",
+                                          Math.round(
+                                              (memAlloc * 100) / memTotal
+                                          ).toString()
+                                      )
                                   : ""
                         }
                         buttons={
