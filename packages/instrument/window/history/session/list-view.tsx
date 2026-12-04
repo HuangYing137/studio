@@ -216,7 +216,7 @@ export const SessionList = observer(
             const session = historySessions.selectedSession;
             if (session) {
                 confirm(
-                    "Are you sure?",
+                    translateProjectEditorLabel("Are you sure?"),
                     translateProjectEditorLabel("This will irrevocably delete the selected session and all history items belonging to the session."),
                     () => {
                         historySessions.deleteForeverSession(session);
