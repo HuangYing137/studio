@@ -333,7 +333,7 @@ export const SessionList = observer(
                                                 }
                                             })}
                                         >
-                                            Name
+                                            {translateProjectEditorLabel("Name")}
                                         </th>
                                         <th
                                             className={classNames(
@@ -360,7 +360,7 @@ export const SessionList = observer(
                                                 }
                                             })}
                                         >
-                                            Last Activity
+                                            {translateProjectEditorLabel("Last Activity")}
                                         </th>
                                     </tr>
                                 </thead>
