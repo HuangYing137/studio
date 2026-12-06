@@ -76,8 +76,8 @@ export const DeletedHistoryItemsTools = observer(
                     } deleted ${
                         this.props.appStore.deletedItemsHistory.deletedCount !==
                         1
-                            ? "items"
-                            : "item"
+                            ? translateProjectEditorLabel("items")
+                            : translateProjectEditorLabel("item")
                     }`}
                 </span>
             );
