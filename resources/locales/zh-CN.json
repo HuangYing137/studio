@@ -2315,5 +2315,7 @@
     "Importing to database ...": "正在导入数据库…",
     "Import done.": "导入完成。",
     "Add chart": "添加图表",
-    "Last Activity": "最近活动"
+    "Last Activity": "最近活动",
+    "items": "项",
+    "item": "项"
 }
