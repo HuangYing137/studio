@@ -56,7 +56,7 @@ export class ErrorBoundary extends React.Component<
         if (this.state.hasError) {
             return (
                 <div className="EezStudio_HistoryItemRenderError">
-                    Error while rendering history item {this.props.id}!
+                    {translateProjectEditorLabel("Error while rendering history item {0}!").replace("{0}", this.props.id)}
                 </div>
             );
         }
