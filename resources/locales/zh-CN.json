@@ -2317,5 +2317,7 @@
     "Add chart": "添加图表",
     "Last Activity": "最近活动",
     "items": "项",
-    "item": "项"
+    "item": "项",
+    "Error while rendering history item {0}!": "渲染历史记录项 {0} 时出错！",
+    "{0} log items found": "找到 {0} 条日志记录"
 }
