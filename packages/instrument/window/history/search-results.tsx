@@ -66,7 +66,7 @@ export const SearchResults = observer(
             let info;
 
             if (this.props.history.search.searchResults.length > 0) {
-                info = `${this.props.history.search.searchResults.length} log items found`;
+                info = translateProjectEditorLabel("{0} log items found").replace("{0}", this.props.history.search.searchResults.length.toString());
             } else if (!this.props.history.search.searchInProgress) {
                 info = translateProjectEditorLabel("No log item found.");
             }
