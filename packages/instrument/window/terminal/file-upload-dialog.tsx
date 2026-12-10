@@ -61,7 +61,7 @@ const FileUploadSettingsDialog = observer(
                 <Dialog onOk={this.handleSubmit} size="medium">
                     <PropertyList>
                         <BooleanProperty
-                            name="Use short (8.3) file names"
+                            name={translateProjectEditorLabel("Use short (8.3) file names")}
                             value={this.instructions.shortFileName}
                             onChange={action(
                                 (value: boolean) =>
@@ -70,7 +70,7 @@ const FileUploadSettingsDialog = observer(
                         />
 
                         <TextInputProperty
-                            name="Start command"
+                            name={translateProjectEditorLabel("Start command")}
                             value={this.instructions.startCommandTemplate}
                             onChange={action(
                                 (value: string) =>
@@ -81,7 +81,7 @@ const FileUploadSettingsDialog = observer(
                         />
 
                         <TextInputProperty
-                            name="File size command"
+                            name={translateProjectEditorLabel("File size command")}
                             value={
                                 this.instructions.fileSizeCommandTemplate || ""
                             }
@@ -93,7 +93,7 @@ const FileUploadSettingsDialog = observer(
                         />
 
                         <TextInputProperty
-                            name="Send one chunk command"
+                            name={translateProjectEditorLabel("Send one chunk command")}
                             value={this.instructions.sendChunkCommandTemplate}
                             onChange={action(
                                 (value: string) =>
@@ -106,7 +106,7 @@ const FileUploadSettingsDialog = observer(
                         />
 
                         <TextInputProperty
-                            name="Finish command"
+                            name={translateProjectEditorLabel("Finish command")}
                             value={
                                 this.instructions.finishCommandTemplate || ""
                             }
@@ -118,7 +118,7 @@ const FileUploadSettingsDialog = observer(
                         />
 
                         <TextInputProperty
-                            name="Abort command"
+                            name={translateProjectEditorLabel("Abort command")}
                             value={this.instructions.abortCommandTemplate || ""}
                             onChange={action(
                                 (value: string) =>
@@ -128,7 +128,7 @@ const FileUploadSettingsDialog = observer(
                         />
 
                         <NumberInputProperty
-                            name="Chunk size"
+                            name={translateProjectEditorLabel("Chunk size")}
                             value={this.instructions.chunkSize}
                             onChange={action(
                                 (value: number) =>
@@ -315,7 +315,7 @@ const FileUploadDialog = observer(
                 >
                     <PropertyList>
                         <FileInputProperty
-                            name="Source file path"
+                            name={translateProjectEditorLabel("Source file path")}
                             value={this.instructions.sourceFilePath || ""}
                             onChange={action((value: string) => {
                                 this.instructions.sourceFilePath = value;
@@ -352,7 +352,7 @@ const FileUploadDialog = observer(
                         />
 
                         <TextInputProperty
-                            name="Destination file name"
+                            name={translateProjectEditorLabel("Destination file name")}
                             value={this.instructions.destinationFileName}
                             onChange={action((value: string) => {
                                 this.instructions.destinationFileName = value;
@@ -362,7 +362,7 @@ const FileUploadDialog = observer(
                         />
 
                         <TextInputProperty
-                            name="Destination folder path"
+                            name={translateProjectEditorLabel("Destination folder path")}
                             value={this.instructions.destinationFolderPath}
                             onChange={action((value: string) => {
                                 this.instructions.destinationFolderPath = value;
