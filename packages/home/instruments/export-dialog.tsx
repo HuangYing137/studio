@@ -531,27 +531,27 @@ const ExportDialog = observer(
         onOK = action(() => {
             if (this.mode == "instruments") {
                 if (this.exportModel.selectedInstruments.size == 0) {
-                    this.error = "At least one instrument must be selected.";
+                    this.error = translateProjectEditorLabel("At least one instrument must be selected.");
                     return false;
                 }
             }
 
             if (this.mode == "sessions") {
                 if (this.exportModel.selectedSessions.size == 0) {
-                    this.error = "At least one session must be selected.";
+                    this.error = translateProjectEditorLabel("At least one session must be selected.");
                     return false;
                 }
             }
 
             if (this.mode == "shortcuts") {
                 if (this.exportModel.selectedShortcuts.size == 0) {
-                    this.error = "At least one shortcut must be selected.";
+                    this.error = translateProjectEditorLabel("At least one shortcut must be selected.");
                     return false;
                 }
             }
 
             if (this.description.trim() == "") {
-                this.error = "Description is required.";
+                this.error = translateProjectEditorLabel("Description is required.");
                 return false;
             }
 
