@@ -2319,5 +2319,19 @@
     "items": "项",
     "item": "项",
     "Error while rendering history item {0}!": "渲染历史记录项 {0} 时出错！",
-    "{0} log items found": "找到 {0} 条日志记录"
+    "{0} log items found": "找到 {0} 条日志记录",
+    "Use short (8.3) file names": "使用短文件名（8.3 格式）",
+    "Start command": "开始命令",
+    "File size command": "文件大小查询命令",
+    "Send one chunk command": "发送单个数据块命令",
+    "Finish command": "结束命令",
+    "Abort command": "中止命令",
+    "Chunk size": "数据块大小",
+    "Source file path": "源文件路径",
+    "Destination file name": "目标文件名",
+    "Destination folder path": "目标文件夹路径",
+    "At least one instrument must be selected.": "请至少选择一台仪器。",
+    "At least one session must be selected.": "请至少选择一个会话。",
+    "At least one shortcut must be selected.": "请至少选择一个快捷方式。",
+    "Description is required.": "必须填写描述。"
 }
