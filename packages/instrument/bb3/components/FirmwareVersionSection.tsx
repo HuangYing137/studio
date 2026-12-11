@@ -144,7 +144,7 @@ export const ReleaseInfo = observer(
                         <span className="badge rounded-pill bg-warning text-dark fs-5 me-3">{translateProjectEditorLabel("New release!")}</span>
                         <span>
                             {translateProjectEditorLabel("A new firmware version")}{" "}
-                            <b>{latestFirmwareVersion}</b> is available (
+                            <b>{latestFirmwareVersion}</b> {translateProjectEditorLabel("is available (")}
                             <a
                                 href="#"
                                 onClick={() =>
@@ -155,7 +155,7 @@ export const ReleaseInfo = observer(
                                     )
                                 }
                             >{translateProjectEditorLabel("release notes")}</a>
-                            ).
+                            {translateProjectEditorLabel(").")}
                             {compareVersions(firmwareVersion, "1.7.1") < 0 && (
                                 <span>
                                     {" "}
