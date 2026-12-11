@@ -2333,5 +2333,7 @@
     "At least one instrument must be selected.": "请至少选择一台仪器。",
     "At least one session must be selected.": "请至少选择一个会话。",
     "At least one shortcut must be selected.": "请至少选择一个快捷方式。",
-    "Description is required.": "必须填写描述。"
+    "Description is required.": "必须填写描述。",
+    "is available (": "可用（",
+    ").": "）。"
 }
