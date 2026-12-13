@@ -197,14 +197,18 @@ export const CommandSyntax = observer(
                 return [null, parameterValue];
             }
 
-            if (types.length === 1) {
-                return [`Expected ${types[0]} value`];
-            }
+            const expectedTypes =
+                types.length === 1
+                    ? types[0]
+                    : `${types.slice(0, types.length - 1).join(", ")} or ${
+                          types[types.length - 1]
+                      }`;
 
             return [
-                `Expected ${types.slice(0, types.length - 1).join(", ")} or ${
-                    types[types.length - 1]
-                } value`
+                translateProjectEditorLabel("Expected {0} value").replace(
+                    "{0}",
+                    expectedTypes
+                )
             ];
         }
 
