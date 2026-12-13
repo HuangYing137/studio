@@ -2335,5 +2335,6 @@
     "At least one shortcut must be selected.": "请至少选择一个快捷方式。",
     "Description is required.": "必须填写描述。",
     "is available (": "可用（",
-    ").": "）。"
+    ").": "）。",
+    "Expected {0} value": "期望输入 {0} 类型的值"
 }
