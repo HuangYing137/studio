@@ -65,8 +65,8 @@ export async function importNotebook(
         });
 
         confirm(
-            `Notebook with the name "${notebookName}" already exists.`,
-            "Do you want to enter a different name?",
+            translateProjectEditorLabel('Notebook with the name "{0}" already exists.', notebookName),
+            translateProjectEditorLabel("Do you want to enter a different name?"),
             () => {
                 showGenericDialog({
                     dialogDefinition: {
@@ -154,13 +154,13 @@ export async function importNotebook(
             notification.update(progressToastId, {
                 render: (
                     <div>
-                        <p>Notebook imported!</p>
+                        <p>{translateProjectEditorLabel("Notebook imported!")}</p>
                         {!(options && options.showNotebook) && (
                             <button
                                 className="btn btn-sm"
                                 onClick={() => showNotebook(notebookId)}
                             >
-                                Show Notebook
+                                {translateProjectEditorLabel("Show Notebook")}
                             </button>
                         )}
                     </div>
@@ -177,7 +177,7 @@ export async function importNotebook(
             db.exec(`ROLLBACK TRANSACTION`);
 
             notification.update(progressToastId, {
-                render: `Import failed (${err})`,
+                render: translateProjectEditorLabel("Import failed ({0})", String(err)),
                 type: notification.ERROR,
                 autoClose: 5000
             });
