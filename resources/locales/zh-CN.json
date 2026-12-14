@@ -2336,5 +2336,13 @@
     "Description is required.": "必须填写描述。",
     "is available (": "可用（",
     ").": "）。",
-    "Expected {0} value": "期望输入 {0} 类型的值"
+    "Expected {0} value": "期望输入 {0} 类型的值",
+    "Export succeeded!": "导出成功！",
+    "Items added to notebook!": "已将项目添加到笔记本！",
+    "Show Notebook": "显示笔记本",
+    "Failed to add items to notebook ({0})": "将项目添加到笔记本失败（{0}）",
+    "Notebook with the name \"{0}\" already exists.": "名为“{0}”的笔记本已存在。",
+    "Do you want to enter a different name?": "是否要输入其他名称？",
+    "Notebook imported!": "笔记本导入成功！",
+    "Import failed ({0})": "导入失败（{0}）"
 }
