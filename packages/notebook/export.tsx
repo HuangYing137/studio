@@ -238,7 +238,7 @@ export async function exportActivityLogItems(
                 notification.update(progressToastId, {
                     render: (
                         <div>
-                            <p>Export succeeded!</p>
+                            <p>{translateProjectEditorLabel("Export succeeded!")}</p>
                             <button
                                 className="btn btn-sm"
                                 onClick={() => {
@@ -312,12 +312,12 @@ async function addItemsToNotebook(
         notification.update(progressToastId, {
             render: (
                 <div>
-                    <p>Items added to notebook!</p>
+                    <p>{translateProjectEditorLabel("Items added to notebook!")}</p>
                     <button
                         className="btn btn-sm"
                         onClick={() => showNotebook(notebookId)}
                     >
-                        Show Notebook
+                        {translateProjectEditorLabel("Show Notebook")}
                     </button>
                 </div>
             ),
@@ -331,7 +331,7 @@ async function addItemsToNotebook(
         db.exec(`ROLLBACK TRANSACTION`);
 
         notification.update(progressToastId, {
-            render: `Failed to add items to notebook (${err})`,
+            render: translateProjectEditorLabel("Failed to add items to notebook ({0})", String(err)),
             type: notification.ERROR,
             autoClose: 5000
         });
