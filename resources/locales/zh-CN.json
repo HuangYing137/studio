@@ -2344,5 +2344,6 @@
     "Notebook with the name \"{0}\" already exists.": "名为“{0}”的笔记本已存在。",
     "Do you want to enter a different name?": "是否要输入其他名称？",
     "Notebook imported!": "笔记本导入成功！",
-    "Import failed ({0})": "导入失败（{0}）"
+    "Import failed ({0})": "导入失败（{0}）",
+    "Exporting item {0} of {1} ...": "正在导出第 {0}/{1} 项……"
 }
