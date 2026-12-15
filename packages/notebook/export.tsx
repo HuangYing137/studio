@@ -331,7 +331,7 @@ async function addItemsToNotebook(
         db.exec(`ROLLBACK TRANSACTION`);
 
         notification.update(progressToastId, {
-            render: translateProjectEditorLabel("Failed to add items to notebook ({0})", String(err)),
+            render: translateProjectEditorLabel("Failed to add items to notebook ({0})").replace("{0}", String(err)),
             type: notification.ERROR,
             autoClose: 5000
         });
