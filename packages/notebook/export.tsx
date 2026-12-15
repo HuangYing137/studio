@@ -245,7 +245,7 @@ export async function exportActivityLogItems(
                                     shell.showItemInFolder(filePath);
                                 }}
                             >
-                                Show in Folder
+                                {translateProjectEditorLabel("Show in Folder")}
                             </button>
                         </div>
                     ),
