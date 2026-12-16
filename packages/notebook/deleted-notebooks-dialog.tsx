@@ -63,8 +63,8 @@ const DeletedNotebooksDialog = observer(
                                     title={translateProjectEditorLabel("Delete notebook permanently including all the items")}
                                     onClick={() => {
                                         confirm(
-                                            "Are you sure?",
-                                            translateProjectEditorLabel("It will also delete all the items in the notebbok."),
+                                            translateProjectEditorLabel("Are you sure?"),
+                                            translateProjectEditorLabel("It will also delete all the items in the notebook."),
                                             () => {
                                                 itemsStore.deleteObject(
                                                     { oid: notebook.id },
@@ -98,7 +98,7 @@ const DeletedNotebooksDialog = observer(
 
         deleteAllPermanently() {
             confirm(
-                "Are you sure?",
+                translateProjectEditorLabel("Are you sure?"),
                 translateProjectEditorLabel("It will also delete all the items."),
                 () => {
                     let deletedNotebooks = this.deletedNotebooks.slice();
