@@ -2345,5 +2345,6 @@
     "Do you want to enter a different name?": "是否要输入其他名称？",
     "Notebook imported!": "笔记本导入成功！",
     "Import failed ({0})": "导入失败（{0}）",
-    "Exporting item {0} of {1} ...": "正在导出第 {0}/{1} 项……"
+    "Exporting item {0} of {1} ...": "正在导出第 {0}/{1} 项……",
+    "It will also delete all the items in the notebook.": "同时也会删除笔记本中的所有项目。"
 }
