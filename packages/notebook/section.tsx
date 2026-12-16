@@ -210,7 +210,7 @@ const MasterView = observer(
         };
 
         removeNotebook = () => {
-            confirm("Are you sure?", undefined, () => {
+            confirm(translateProjectEditorLabel("Are you sure?"), undefined, () => {
                 beginTransaction(translateProjectEditorLabel("Remove notebook"));
                 deleteNotebook(
                     toJS(notebooksHomeSectionStore.selectedNotebook!)
