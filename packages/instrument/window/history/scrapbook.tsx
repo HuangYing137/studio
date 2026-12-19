@@ -345,7 +345,7 @@ export const Scrapbook = observer(
                                                         event.target.checked)
                                             )}
                                         />
-                                        Show all instruments
+                                        {translateProjectEditorLabel("Show all instruments")}
                                     </label>
                                 </div>
                             )}
