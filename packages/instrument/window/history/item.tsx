@@ -208,7 +208,7 @@ export class HistoryItem implements IHistoryItem {
             if (source) {
                 return (
                     <p>
-                        <small className="EezStudio_HistoryItemDate">{`Source: ${source}`}</small>
+                        <small className="EezStudio_HistoryItemDate">{translateProjectEditorLabel("Source: {0}").replace("{0}", source)}</small>
                     </p>
                 );
             }
