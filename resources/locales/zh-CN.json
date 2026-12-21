@@ -2347,5 +2347,10 @@
     "Import failed ({0})": "导入失败（{0}）",
     "Exporting item {0} of {1} ...": "正在导出第 {0}/{1} 项……",
     "It will also delete all the items in the notebook.": "同时也会删除笔记本中的所有项目。",
-    "Source: {0}": "来源：{0}"
+    "Source: {0}": "来源：{0}",
+    "Unknown style property \"{0}\"": "未知的样式属性“{0}”",
+    "Style property \"{0} / {1}\" doesn't exist in LVGL version {2}": "LVGL {2} 版本中不存在样式属性“{0} / {1}”",
+    "Multiple widgets with the same name": "存在多个同名控件",
+    "Invalid widget type": "控件类型无效",
+    "Add a New LVGL Action": "添加新的 LVGL 动作"
 }
