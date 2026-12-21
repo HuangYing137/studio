@@ -581,7 +581,7 @@ export function registerAction(actionDefinition: IActionDefinition) {
                                     messages.push(
                                         new Message(
                                             MessageType.ERROR,
-                                            `Unknown style property "${value}"`,
+                                            translateProjectEditorLabel('Unknown style property "{0}"').replace("{0}", value),
                                             getChildOfObject(object, propertyInfo.name)
                                         )
                                     );
@@ -593,7 +593,7 @@ export function registerAction(actionDefinition: IActionDefinition) {
                                     messages.push(
                                         new Message(
                                             MessageType.ERROR,
-                                            `Style property "${propertiesGroup.groupName} / ${propertyName}" doesn't exists in LVGL version ${project.settings.general.lvglVersion}`,
+                                            translateProjectEditorLabel('Style property "{0} / {1}" doesn\'t exist in LVGL version {2}').replace("{0}", propertiesGroup.groupName).replace("{1}", propertyName).replace("{2}", project.settings.general.lvglVersion),
                                             getChildOfObject(object, propertyInfo.name)
                                         )
                                     );
@@ -621,7 +621,7 @@ export function registerAction(actionDefinition: IActionDefinition) {
                                         messages.push(
                                             new Message(
                                                 MessageType.ERROR,
-                                                `Multiple widgets with the same name`,
+                                                translateProjectEditorLabel("Multiple widgets with the same name"),
                                                 getChildOfObject(object, propertyInfo.name)
                                             )
                                         );
@@ -640,7 +640,7 @@ export function registerAction(actionDefinition: IActionDefinition) {
                                                 messages.push(
                                                     new Message(
                                                         MessageType.ERROR,
-                                                        `Invalid widget type`,
+                                                        translateProjectEditorLabel("Invalid widget type"),
                                                         getChildOfObject(widget, propertyInfo.name)
                                                     )
                                                 );
@@ -931,7 +931,7 @@ const NewLVGLActionDialog = observer(
                     open={this.open}
                     modal={true}
                     backdrop="static"
-                    title={"Add a New LVGL Action"}
+                    title={translateProjectEditorLabel("Add a New LVGL Action")}
                     okEnabled={this.onOkEnabled}
                     onOk={this.onOk}
                     onCancel={this.props.onCancel}
