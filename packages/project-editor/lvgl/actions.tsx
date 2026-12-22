@@ -2042,13 +2042,13 @@ export class LVGLChangeScreenActionType extends LVGLActionType {
         },
         listLabel: (action: LVGLChangeScreenActionType, collapsed: boolean) => {
             if (!collapsed) {
-                return "Change screen";
+                return translateProjectEditorLabel("Change screen");
             }
             let singleItem =
                 (getParent(action) as LVGLActionType[]).length == 1;
             return `${singleItem ? "" : "Change screen: "}${
                 action.showPreviousScreen
-                    ? "Previous Screen"
+                    ? translateProjectEditorLabel("Previous Screen")
                     : `Screen=${action.screen}`
             }, Speed=${action.speed} ms, Delay=${action.delay} ms`;
         },
@@ -2215,7 +2215,7 @@ export class LVGLPlayAnimationActionType extends LVGLActionType {
             collapsed: boolean
         ) => {
             if (!collapsed) {
-                return "Play animation";
+                return translateProjectEditorLabel("Play animation");
             }
             let singleItem =
                 (getParent(action) as LVGLActionType[]).length == 1;
@@ -2559,9 +2559,9 @@ export class LVGLSetPropertyActionType extends LVGLActionType {
                     },
                     displayName: (actionType: LVGLSetPropertyActionType) => {
                         if (actionType.propertyInfo.type == "image") {
-                            return "Image";
+                            return translateProjectEditorLabel("Image");
                         }
-                        return "Value";
+                        return translateProjectEditorLabel("Value");
                     },
                     disabled: (actionType: LVGLSetPropertyActionType) =>
                         actionType.propertyInfo.type == "textarea"
@@ -2672,7 +2672,7 @@ export class LVGLSetPropertyActionType extends LVGLActionType {
                         messages.push(
                             new Message(
                                 MessageType.ERROR,
-                                `Invalid target type`,
+                                translateProjectEditorLabel("Invalid target type"),
                                 getChildOfObject(object, "target")
                             )
                         );
@@ -2726,7 +2726,7 @@ export class LVGLSetPropertyActionType extends LVGLActionType {
                             messages.push(
                                 new Message(
                                     MessageType.ERROR,
-                                    `Not a textarea widget`,
+                                    translateProjectEditorLabel("Not a textarea widget"),
                                     getChildOfObject(object, "textarea")
                                 )
                             );
@@ -2860,7 +2860,7 @@ export class LVGLAddStyleActionType extends LVGLActionType {
         defaultValue: {},
         listLabel: (action: LVGLAddStyleActionType, collapsed: boolean) => {
             if (!collapsed) {
-                return "Add style";
+                return translateProjectEditorLabel("Add style");
             }
             let singleItem =
                 (getParent(action) as LVGLActionType[]).length == 1;
@@ -2988,7 +2988,7 @@ export class LVGLRemoveStyleActionType extends LVGLActionType {
         defaultValue: {},
         listLabel: (action: LVGLRemoveStyleActionType, collapsed: boolean) => {
             if (!collapsed) {
-                return "Remove style";
+                return translateProjectEditorLabel("Remove style");
             }
             let singleItem =
                 (getParent(action) as LVGLActionType[]).length == 1;
@@ -3121,7 +3121,7 @@ export class LVGLAddFlagActionType extends LVGLActionType {
         defaultValue: {},
         listLabel: (action: LVGLAddFlagActionType, collapsed: boolean) => {
             if (!collapsed) {
-                return "Add flag";
+                return translateProjectEditorLabel("Add flag");
             }
             let singleItem =
                 (getParent(action) as LVGLActionType[]).length == 1;
@@ -3224,7 +3224,7 @@ export class LVGLClearFlagActionType extends LVGLActionType {
         defaultValue: {},
         listLabel: (action: LVGLClearFlagActionType, collapsed: boolean) => {
             if (!collapsed) {
-                return "Clear flag";
+                return translateProjectEditorLabel("Clear flag");
             }
             let singleItem =
                 (getParent(action) as LVGLActionType[]).length == 1;
@@ -3325,7 +3325,7 @@ export class LVGLAddStateActionType extends LVGLActionType {
         defaultValue: {},
         listLabel: (action: LVGLAddStateActionType, collapsed: boolean) => {
             if (!collapsed) {
-                return "Add state";
+                return translateProjectEditorLabel("Add state");
             }
             let singleItem =
                 (getParent(action) as LVGLActionType[]).length == 1;
@@ -3426,7 +3426,7 @@ export class LVGLClearStateActionType extends LVGLActionType {
         defaultValue: {},
         listLabel: (action: LVGLClearStateActionType, collapsed: boolean) => {
             if (!collapsed) {
-                return "Clear state";
+                return translateProjectEditorLabel("Clear state");
             }
             let singleItem =
                 (getParent(action) as LVGLActionType[]).length == 1;
@@ -3519,8 +3519,8 @@ export class LVGLGroupActionType extends LVGLActionType {
                 name: "target",
                 displayName: (actionType: LVGLGroupActionType) =>
                     actionType.groupAction == "FOCUS_OBJ"
-                        ? "Target widget"
-                        : "Target group",
+                        ? translateProjectEditorLabel("Target widget")
+                        : translateProjectEditorLabel("Target group"),
                 type: PropertyType.Enum,
                 enumItems: (actionType: LVGLGroupActionType) => {
                     const projectStore =
@@ -3562,7 +3562,7 @@ export class LVGLGroupActionType extends LVGLActionType {
         },
         listLabel: (action: LVGLGroupActionType, collapsed: boolean) => {
             if (!collapsed) {
-                return "Group";
+                return translateProjectEditorLabel("Group");
             }
             if (action.groupAction == "SET_WRAP") {
                 return (
