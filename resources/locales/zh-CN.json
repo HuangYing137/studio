@@ -2352,5 +2352,10 @@
     "Style property \"{0} / {1}\" doesn't exist in LVGL version {2}": "LVGL {2} 版本中不存在样式属性“{0} / {1}”",
     "Multiple widgets with the same name": "存在多个同名控件",
     "Invalid widget type": "控件类型无效",
-    "Add a New LVGL Action": "添加新的 LVGL 动作"
+    "Add a New LVGL Action": "添加新的 LVGL 动作",
+    "Previous Screen": "上一屏",
+    "Invalid target type": "目标类型无效",
+    "Not a textarea widget": "目标不是文本区域控件",
+    "Target widget": "目标控件",
+    "Target group": "目标分组"
 }
