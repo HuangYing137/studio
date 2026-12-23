@@ -104,8 +104,10 @@ registerAction({
     helpText: translateProjectEditorLabel("Change to the previous screen")
 });
 
-const SCREENS_LIFETIME_SUPPORT_DISABLED_MESSAGE =
-    " action is not available if 'Screens lifetime support' is not enabled in Settings - Build";
+const screensLifetimeSupportDisabledMessage = (actionName: string) =>
+    translateProjectEditorLabel(
+        "The '{0}' action is unavailable because 'Screens lifetime support' is disabled in Settings - Build"
+    ).replace("{0}", translateProjectEditorLabel(actionName));
 
 registerAction({
     id: 47,
@@ -124,7 +126,7 @@ registerAction({
     disabled: (project: Project) =>
         project.settings.build.screensLifetimeSupport
             ? false
-            : "'Create Screen' " + SCREENS_LIFETIME_SUPPORT_DISABLED_MESSAGE
+            : screensLifetimeSupportDisabledMessage("Create Screen")
 });
 
 registerAction({
@@ -144,7 +146,7 @@ registerAction({
     disabled: (project: Project) =>
         project.settings.build.screensLifetimeSupport
             ? false
-            : "'Delete Screen' " + SCREENS_LIFETIME_SUPPORT_DISABLED_MESSAGE
+            : screensLifetimeSupportDisabledMessage("Delete Screen")
 });
 
 registerAction({
@@ -178,8 +180,7 @@ registerAction({
     disabled: (project: Project) =>
         project.settings.build.screensLifetimeSupport
             ? false
-            : "'Is Screen Created' action " +
-              SCREENS_LIFETIME_SUPPORT_DISABLED_MESSAGE
+            : screensLifetimeSupportDisabledMessage("Is Screen Created")
 });
 
 ////////////////////////////////////////////////////////////////////////////////
