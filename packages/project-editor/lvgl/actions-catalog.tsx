@@ -17,7 +17,7 @@ import type { Project } from "project-editor/project/project";
 registerAction({
     id: 0,
     name: "changeScreen",
-    group: "Screen",
+    group: translateProjectEditorLabel("Screen"),
     properties: [
         {
             name: "screen",
@@ -73,7 +73,7 @@ registerAction({
 registerAction({
     id: 1,
     name: "changeToPreviousScreen",
-    group: "Screen",
+    group: translateProjectEditorLabel("Screen"),
     properties: [
         {
             name: "fadeMode",
@@ -112,7 +112,7 @@ const screensLifetimeSupportDisabledMessage = (actionName: string) =>
 registerAction({
     id: 47,
     name: "createScreen",
-    group: "Screen",
+    group: translateProjectEditorLabel("Screen"),
     properties: [
         {
             name: "screen",
@@ -132,7 +132,7 @@ registerAction({
 registerAction({
     id: 48,
     name: "deleteScreen",
-    group: "Screen",
+    group: translateProjectEditorLabel("Screen"),
     properties: [
         {
             name: "screen",
@@ -152,7 +152,7 @@ registerAction({
 registerAction({
     id: 49,
     name: "isScreenCreated",
-    group: "Screen",
+    group: translateProjectEditorLabel("Screen"),
     properties: [
         {
             name: "screen",
@@ -188,7 +188,7 @@ registerAction({
 registerAction({
     id: 2,
     name: "objSetX",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -215,7 +215,7 @@ registerAction({
 registerAction({
     id: 3,
     name: "objGetX",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -245,7 +245,7 @@ registerAction({
 registerAction({
     id: 4,
     name: "objSetY",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -272,7 +272,7 @@ registerAction({
 registerAction({
     id: 5,
     name: "objGetY",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -302,7 +302,7 @@ registerAction({
 registerAction({
     id: 63,
     name: "objGetDisplayX",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -332,7 +332,7 @@ registerAction({
 registerAction({
     id: 64,
     name: "objGetDisplayY",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -362,7 +362,7 @@ registerAction({
 registerAction({
     id: 6,
     name: "objSetWidth",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -389,7 +389,7 @@ registerAction({
 registerAction({
     id: 7,
     name: "objGetWidth",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -419,7 +419,7 @@ registerAction({
 registerAction({
     id: 8,
     name: "objSetHeight",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -446,7 +446,7 @@ registerAction({
 registerAction({
     id: 9,
     name: "objGetHeight",
-    group: "Widget - Position and Size",
+    group: translateProjectEditorLabel("Widget - Position and Size"),
     properties: [
         {
             name: "object",
@@ -477,7 +477,7 @@ registerAction({
     id: 59,
     name: "objStyleSetProperty",
     displayName: translateProjectEditorLabel("Set Obj Style Prop"),
-    group: "Widget - Styles",
+    group: translateProjectEditorLabel("Widget - Styles"),
     properties: [
         {
             name: "object",
@@ -522,7 +522,7 @@ registerAction({
 registerAction({
     id: 10,
     name: "objSetStyleOpa",
-    group: "Widget - Styles",
+    group: translateProjectEditorLabel("Widget - Styles"),
     properties: [
         {
             name: "object",
@@ -549,7 +549,7 @@ registerAction({
 registerAction({
     id: 11,
     name: "objGetStyleOpa",
-    group: "Widget - Styles",
+    group: translateProjectEditorLabel("Widget - Styles"),
     properties: [
         {
             name: "object",
@@ -579,7 +579,7 @@ registerAction({
 registerAction({
     id: 12,
     name: "objAddStyle",
-    group: "Widget - Styles",
+    group: translateProjectEditorLabel("Widget - Styles"),
     properties: [
         {
             name: "object",
@@ -606,7 +606,7 @@ registerAction({
 registerAction({
     id: 13,
     name: "objRemoveStyle",
-    group: "Widget - Styles",
+    group: translateProjectEditorLabel("Widget - Styles"),
     properties: [
         {
             name: "object",
@@ -633,7 +633,7 @@ registerAction({
 registerAction({
     id: 14,
     name: "objSetFlagHidden",
-    group: "Widget - Flags",
+    group: translateProjectEditorLabel("Widget - Flags"),
     properties: [
         {
             name: "object",
@@ -662,7 +662,7 @@ registerAction({
 registerAction({
     id: 15,
     name: "objAddFlag",
-    group: "Widget - Flags",
+    group: translateProjectEditorLabel("Widget - Flags"),
     properties: [
         {
             name: "object",
@@ -691,7 +691,7 @@ registerAction({
 registerAction({
     id: 16,
     name: "objClearFlag",
-    group: "Widget - Flags",
+    group: translateProjectEditorLabel("Widget - Flags"),
     properties: [
         {
             name: "object",
@@ -720,7 +720,7 @@ registerAction({
 registerAction({
     id: 17,
     name: "objHasFlag",
-    group: "Widget - Flags",
+    group: translateProjectEditorLabel("Widget - Flags"),
     properties: [
         {
             name: "object",
@@ -757,7 +757,7 @@ registerAction({
 registerAction({
     id: 18,
     name: "objSetStateChecked",
-    group: "Widget - Flags",
+    group: translateProjectEditorLabel("Widget - Flags"),
     properties: [
         {
             name: "object",
@@ -786,7 +786,7 @@ registerAction({
 registerAction({
     id: 19,
     name: "objSetStateDisabled",
-    group: "Widget - States",
+    group: translateProjectEditorLabel("Widget - States"),
     properties: [
         {
             name: "object",
@@ -815,7 +815,7 @@ registerAction({
 registerAction({
     id: 20,
     name: "objAddState",
-    group: "Widget - States",
+    group: translateProjectEditorLabel("Widget - States"),
     properties: [
         {
             name: "object",
@@ -844,7 +844,7 @@ registerAction({
 registerAction({
     id: 21,
     name: "objClearState",
-    group: "Widget - States",
+    group: translateProjectEditorLabel("Widget - States"),
     properties: [
         {
             name: "object",
@@ -873,7 +873,7 @@ registerAction({
 registerAction({
     id: 22,
     name: "objHasState",
-    group: "Widget - States",
+    group: translateProjectEditorLabel("Widget - States"),
     properties: [
         {
             name: "object",
@@ -910,7 +910,7 @@ registerAction({
 registerAction({
     id: 23,
     name: "arcSetValue",
-    group: "Arc",
+    group: translateProjectEditorLabel("Arc"),
     properties: [
         {
             name: "object",
@@ -937,7 +937,7 @@ registerAction({
 registerAction({
     id: 62,
     name: "arcRotateObjToAngle",
-    group: "Arc",
+    group: translateProjectEditorLabel("Arc"),
     properties: [
         {
             name: "object",
@@ -969,7 +969,7 @@ registerAction({
 registerAction({
     id: 24,
     name: "barSetValue",
-    group: "Bar",
+    group: translateProjectEditorLabel("Bar"),
     properties: [
         {
             name: "object",
@@ -1001,7 +1001,7 @@ registerAction({
 registerAction({
     id: 54,
     name: "buttonMatrixSetButtonCtrl",
-    group: "ButtonMatrix",
+    group: translateProjectEditorLabel("ButtonMatrix"),
     properties: [
         {
             name: "object",
@@ -1031,7 +1031,7 @@ registerAction({
 registerAction({
     id: 55,
     name: "buttonMatrixClearButtonCtrl",
-    group: "ButtonMatrix",
+    group: translateProjectEditorLabel("ButtonMatrix"),
     properties: [
         {
             name: "object",
@@ -1061,7 +1061,7 @@ registerAction({
 registerAction({
     id: 50,
     name: "calendarSetTodayDate",
-    group: "Calendar",
+    group: translateProjectEditorLabel("Calendar"),
     properties: [
         {
             name: "object",
@@ -1098,7 +1098,7 @@ registerAction({
 registerAction({
     id: 51,
     name: "calendarSetShowedDate",
-    group: "Calendar",
+    group: translateProjectEditorLabel("Calendar"),
     properties: [
         {
             name: "object",
@@ -1130,7 +1130,7 @@ registerAction({
 registerAction({
     id: 52,
     name: "calendarSetHighlightedDate",
-    group: "Calendar",
+    group: translateProjectEditorLabel("Calendar"),
     properties: [
         {
             name: "object",
@@ -1167,7 +1167,7 @@ registerAction({
 registerAction({
     id: 53,
     name: "calendarGetPressedDate",
-    group: "Calendar",
+    group: translateProjectEditorLabel("Calendar"),
     properties: [
         {
             name: "object",
@@ -1211,7 +1211,7 @@ registerAction({
 registerAction({
     id: 25,
     name: "dropdownSetSelected",
-    group: "Dropdown",
+    group: translateProjectEditorLabel("Dropdown"),
     properties: [
         {
             name: "object",
@@ -1238,7 +1238,7 @@ registerAction({
 registerAction({
     id: 26,
     name: "imageSetSrc",
-    group: "Image",
+    group: translateProjectEditorLabel("Image"),
     properties: [
         {
             name: "object",
@@ -1265,7 +1265,7 @@ registerAction({
 registerAction({
     id: 27,
     name: "imageSetAngle",
-    group: "Image",
+    group: translateProjectEditorLabel("Image"),
     properties: [
         {
             name: "object",
@@ -1292,7 +1292,7 @@ registerAction({
 registerAction({
     id: 28,
     name: "imageSetZoom",
-    group: "Image",
+    group: translateProjectEditorLabel("Image"),
     properties: [
         {
             name: "object",
@@ -1319,7 +1319,7 @@ registerAction({
 registerAction({
     id: 32,
     name: "keyboardSetTextarea",
-    group: "Keyboard",
+    group: translateProjectEditorLabel("Keyboard"),
     properties: [
         {
             name: "object",
@@ -1346,7 +1346,7 @@ registerAction({
 registerAction({
     id: 29,
     name: "labelSetText",
-    group: "Label",
+    group: translateProjectEditorLabel("Label"),
     properties: [
         {
             name: "object",
@@ -1374,7 +1374,7 @@ registerAction({
     id: 58,
     name: "qrCodeUpdate",
     displayName: translateProjectEditorLabel("QR code update"),
-    group: "QRCode",
+    group: translateProjectEditorLabel("QRCode"),
     properties: [
         {
             name: "object",
@@ -1401,7 +1401,7 @@ registerAction({
 registerAction({
     id: 30,
     name: "rollerSetSelected",
-    group: "Roller",
+    group: translateProjectEditorLabel("Roller"),
     properties: [
         {
             name: "object",
@@ -1435,7 +1435,7 @@ registerAction({
 registerAction({
     id: 31,
     name: "sliderSetValue",
-    group: "Slider",
+    group: translateProjectEditorLabel("Slider"),
     properties: [
         {
             name: "object",
@@ -1467,7 +1467,7 @@ registerAction({
 registerAction({
     id: 56,
     name: "sliderSetValueLeft",
-    group: "Slider",
+    group: translateProjectEditorLabel("Slider"),
     properties: [
         {
             name: "object",
@@ -1499,7 +1499,7 @@ registerAction({
 registerAction({
     id: 57,
     name: "sliderSetRange",
-    group: "Slider",
+    group: translateProjectEditorLabel("Slider"),
     properties: [
         {
             name: "object",
@@ -1531,7 +1531,7 @@ registerAction({
 registerAction({
     id: 60,
     name: "tabviewSetActiveTab",
-    group: "Tabview",
+    group: translateProjectEditorLabel("Tabview"),
     properties: [
         {
             name: "object",
@@ -1565,7 +1565,7 @@ registerAction({
 registerAction({
     id: 61,
     name: "tabviewGetActiveTab",
-    group: "Tabview",
+    group: translateProjectEditorLabel("Tabview"),
     properties: [
         {
             name: "object",
@@ -1595,7 +1595,7 @@ registerAction({
 registerAction({
     id: 33,
     name: "groupFocusObj",
-    group: "Group",
+    group: translateProjectEditorLabel("Group"),
     properties: [
         {
             name: "object",
@@ -1613,7 +1613,7 @@ registerAction({
 registerAction({
     id: 34,
     name: "groupFocusNext",
-    group: "Group",
+    group: translateProjectEditorLabel("Group"),
     properties: [
         {
             name: "group",
@@ -1631,7 +1631,7 @@ registerAction({
 registerAction({
     id: 35,
     name: "groupFocusPrev",
-    group: "Group",
+    group: translateProjectEditorLabel("Group"),
     properties: [
         {
             name: "group",
@@ -1649,7 +1649,7 @@ registerAction({
 registerAction({
     id: 36,
     name: "groupGetFocused",
-    group: "Group",
+    group: translateProjectEditorLabel("Group"),
     properties: [
         {
             name: "group",
@@ -1681,7 +1681,7 @@ registerAction({
 registerAction({
     id: 37,
     name: "groupFocusFreeze",
-    group: "Group",
+    group: translateProjectEditorLabel("Group"),
     properties: [
         {
             name: "group",
@@ -1710,7 +1710,7 @@ registerAction({
 registerAction({
     id: 38,
     name: "groupSetWrap",
-    group: "Group",
+    group: translateProjectEditorLabel("Group"),
     properties: [
         {
             name: "group",
@@ -1739,7 +1739,7 @@ registerAction({
 registerAction({
     id: 39,
     name: "groupSetEditing",
-    group: "Group",
+    group: translateProjectEditorLabel("Group"),
     properties: [
         {
             name: "group",
@@ -1869,7 +1869,7 @@ const animLabel = (
 registerAction({
     id: 40,
     name: "animX",
-    group: "Animation",
+    group: translateProjectEditorLabel("Animation"),
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
@@ -1879,7 +1879,7 @@ registerAction({
 registerAction({
     id: 41,
     name: "animY",
-    group: "Animation",
+    group: translateProjectEditorLabel("Animation"),
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
@@ -1889,7 +1889,7 @@ registerAction({
 registerAction({
     id: 42,
     name: "animWidth",
-    group: "Animation",
+    group: translateProjectEditorLabel("Animation"),
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
@@ -1899,7 +1899,7 @@ registerAction({
 registerAction({
     id: 43,
     name: "animHeight",
-    group: "Animation",
+    group: translateProjectEditorLabel("Animation"),
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
@@ -1909,7 +1909,7 @@ registerAction({
 registerAction({
     id: 44,
     name: "animOpacity",
-    group: "Animation",
+    group: translateProjectEditorLabel("Animation"),
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
@@ -1919,7 +1919,7 @@ registerAction({
 registerAction({
     id: 45,
     name: "animImageZoom",
-    group: "Animation",
+    group: translateProjectEditorLabel("Animation"),
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
@@ -1929,7 +1929,7 @@ registerAction({
 registerAction({
     id: 46,
     name: "animImageAngle",
-    group: "Animation",
+    group: translateProjectEditorLabel("Animation"),
     properties: ANIM_PROPERTIES,
     defaults: ANIM_DEFAULTS,
     label: animLabel,
