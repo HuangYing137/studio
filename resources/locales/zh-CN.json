@@ -2358,5 +2358,16 @@
     "Not a textarea widget": "目标不是文本区域控件",
     "Target widget": "目标控件",
     "Target group": "目标分组",
-    "The '{0}' action is unavailable because 'Screens lifetime support' is disabled in Settings - Build": "未启用“屏幕生命周期支持”时，无法使用“{0}”动作（设置 - 构建）。"
+    "The '{0}' action is unavailable because 'Screens lifetime support' is disabled in Settings - Build": "未启用“屏幕生命周期支持”时，无法使用“{0}”动作（设置 - 构建）。",
+    "Widget - Position and Size": "控件 - 位置和尺寸",
+    "Widget - Styles": "控件 - 样式",
+    "Widget - Flags": "控件 - 标志",
+    "Widget - States": "控件 - 状态",
+    "Bar": "条形图",
+    "ButtonMatrix": "按钮矩阵",
+    "Keyboard": "键盘",
+    "QRCode": "二维码",
+    "Roller": "滚轮选择器",
+    "Tabview": "选项卡视图",
+    "Animation": "动画"
 }
