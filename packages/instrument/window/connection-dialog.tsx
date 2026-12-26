@@ -617,7 +617,7 @@ export const ConnectionProperties = observer(
                                               );
                                           }}
                                       >
-                                          this page
+                                          {translateProjectEditorLabel("this page")}
                                       </a>
                                       .
                                   </div>
