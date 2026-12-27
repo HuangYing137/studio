@@ -662,7 +662,7 @@ export const ConnectionProperties = observer(
                         {this.props.availableConnections.indexOf(
                             "web-simulator"
                         ) !== -1 && (
-                            <option value="web-simulator">WebSimulator</option>
+                            <option value="web-simulator">{translateProjectEditorLabel("Web Simulator")}</option>
                         )}
                         <option value="visa">VISA</option>
                     </SelectProperty>
